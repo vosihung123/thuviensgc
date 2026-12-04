@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#145b3c">
 <title>Phòng Thiết kế Dịch vụ | SGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#145b3c;--green2:#1d704b;--deep:#103e2c;--lime:#b8cf83;
   --cream:#f1f0e5;--paper:#fbfbf6;--ink:#173b2d;--muted:#718276;
   --line:#dce4d8;--gold:#d6b54d;--shadow:0 14px 36px rgba(20,63,43,.10);
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,"Arial",Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 .topbar{height:62px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 5vw;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0b352633}
 .nav{width:min(1240px,100%);display:flex;align-items:center;gap:34px}
@@ -66,6 +69,34 @@ h2{font:500 clamp(26px,3vw,36px) Georgia,serif;margin:8px 0 0;color:var(--deep)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#123e2b;color:#fff;padding:12px 18px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:800px){.nav{gap:16px}.nav a{font-size:10px}.quickbar{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #cdd9ca}.species-grid,.activity-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.topbar{height:56px;padding:0 5%}.nav a,.nav-cta{display:none}.menu-btn{display:block}.brand{font-size:14px}.hero{min-height:380px}.hero-inner{padding:65px 0 82px}.hero p{font-size:13px}.quickbar{width:92%;gap:9px}.quick-card{padding:15px;min-height:120px}.quick-card h3{font-size:12px}main{width:92%}.section{padding-top:52px}.section-head{align-items:start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:17px}.stat-value{font-size:28px}.species-grid,.activity-grid{grid-template-columns:1fr 1fr;gap:9px}.species-photo{height:105px}.species-info{padding:11px}.species-info h4{font-size:11px}.panel{padding:17px}.project{grid-template-columns:48px 1fr}.project-thumb{height:48px}.status{grid-column:2;justify-self:start}.footer-inner{align-items:start;flex-direction:column}}
+
+.admin-nav{border:1px solid #b9d0bd;background:#ffffff12;color:#fff;border-radius:22px;padding:9px 14px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.admin-nav:hover{background:#ffffff25}
+.admin-overlay{position:fixed;inset:0;background:#071d14b8;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.admin-overlay.show{display:flex}
+.admin-dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 25px 80px #0005;color:#173b2d}
+.admin-head{background:#103e2c;color:#fff;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.admin-head h3{margin:0;font-size:16px}.admin-head p{margin:5px 0 0;color:#c6d9c8;font-size:11px}
+.admin-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:32px;height:32px;font-size:19px;cursor:pointer}
+.admin-body{padding:22px;display:grid;gap:17px}
+.admin-note{background:#fff7df;border:1px solid #f0dfa9;border-radius:7px;padding:11px 13px;color:#755b17;font-size:11px;line-height:1.55}
+.admin-block{border:1px solid #e2e9df;border-radius:8px;padding:15px}
+.admin-block h4{margin:0 0 12px;font-size:13px}
+.admin-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.admin-field label{display:block;font-size:10px;font-weight:800;color:#617469;margin-bottom:5px}
+.admin-field input,.admin-field textarea{width:100%;border:1px solid #d8e2d7;border-radius:6px;padding:10px;font-size:12px;color:#173b2d;outline-color:#1d704b}
+.admin-field textarea{min-height:145px;resize:vertical;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5}
+.admin-switches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.admin-switches label{font-size:12px;display:flex;gap:8px;align-items:center}
+.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.admin-btn{border:0;border-radius:24px;padding:11px 17px;font-size:11px;font-weight:800;cursor:pointer}
+.admin-save{background:#145b3c;color:white}.admin-secondary{background:#edf2e9;color:#234b36}
+.login-box{width:min(360px,100%);background:white;border-radius:12px;padding:24px;box-shadow:0 20px 70px #0005}
+.login-box h3{margin:0 0 8px;color:#103e2c}.login-box p{font-size:12px;color:#6d7e72;margin:0 0 16px}
+.login-box input{width:100%;padding:12px;border:1px solid #d8e2d7;border-radius:7px;margin-bottom:12px}
+.login-actions{display:flex;gap:8px}.login-error{color:#b00020;font-size:11px;min-height:16px;margin-bottom:8px}
+@media(max-width:560px){.admin-fields,.admin-switches{grid-template-columns:1fr}.admin-body{padding:14px}.admin-head{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -73,12 +104,12 @@ h2{font:500 clamp(26px,3vw,36px) Georgia,serif;margin:8px 0 0;color:var(--deep)}
   <nav class="nav">
     <a class="brand" href="#home"><span class="brand-mark">✦</span><span>SUN GREEN <small style="font-size:9px;display:block;letter-spacing:.18em;font-weight:500">DESIGN SERVICE</small></span></a>
     <a href="#home">TRANG CHỦ</a><a href="#budget">NGÂN SÁCH</a><a href="#projects">DỰ ÁN</a><a href="#trees">CÂY XANH</a><a href="#culture">VĂN HÓA</a>
-    <a class="nav-cta" href="#contact">LIÊN HỆ PHÒNG</a>
+    <a class="nav-cta" href="#contact">LIÊN HỆ PHÒNG</a><button class="admin-nav" type="button" onclick="openAdminLogin()">⚙ ADMIN</button>
     <button class="menu-btn" aria-label="Mở menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
   </nav>
 </header>
 <div class="mobile-menu" style="display:none;background:#103e2c;padding:12px 6%;color:white" >
-<a href="#budget">Ngân sách</a>　<a href="#projects">Dự án</a>　<a href="#trees">Cây xanh</a>　<a href="#culture">Văn hóa</a>
+<a href="#budget">Ngân sách</a>　<a href="#projects">Dự án</a>　<a href="#trees">Cây xanh</a>　<a href="#culture">Văn hóa</a>　<button class="admin-nav" type="button" onclick="openAdminLogin()">⚙ Admin</button>
 </div>
 <section class="hero" id="home">
  <div class="hero-inner">
@@ -222,6 +253,45 @@ h2{font:500 clamp(26px,3vw,36px) Georgia,serif;margin:8px 0 0;color:var(--deep)}
 </section>
 </main>
 <footer class="footer" id="contact"><div class="footer-inner"><div><strong>SUN GREEN · DESIGN SERVICE</strong><p>Phòng Thiết kế Dịch vụ — Công ty TNHH Kiến trúc Cảnh quan Sun Green</p></div><small>INTERNAL INFORMATION PORTAL · SGC</small></div></footer>
+
+<div class="admin-overlay" id="adminLogin" role="dialog" aria-modal="true" aria-label="Đăng nhập quản trị">
+ <div class="login-box">
+  <h3>Đăng nhập Admin</h3><p>Nhập mật khẩu để mở công cụ quản trị nội dung SGC.</p>
+  <input id="adminPassword" type="password" placeholder="Mật khẩu quản trị" autocomplete="current-password">
+  <div class="login-error" id="loginError"></div>
+  <div class="login-actions"><button class="admin-btn admin-save" onclick="verifyAdmin()">ĐĂNG NHẬP</button><button class="admin-btn admin-secondary" onclick="closeAdminLogin()">HỦY</button></div>
+ </div>
+</div>
+<div class="admin-overlay" id="adminEditor" role="dialog" aria-modal="true" aria-label="Bảng quản trị">
+ <div class="admin-dialog">
+  <div class="admin-head"><div><h3>⚙ Quản trị nội dung SGC</h3><p>Cập nhật số liệu và cấu hình hiển thị trên website</p></div><button class="admin-close" onclick="closeAdminEditor()">×</button></div>
+  <div class="admin-body">
+   <div class="admin-note"><b>Lưu ý:</b> Dữ liệu được lưu trên trình duyệt đang sử dụng (localStorage), chưa đồng bộ cho người dùng khác. Mật khẩu đặt trong mã HTML chỉ là lớp khóa giao diện, không phải bảo mật máy chủ. Không dùng cho dữ liệu mật hoặc môi trường công khai.</div>
+   <div class="admin-block"><h4>1. Số liệu kế hoạch ngân sách</h4><div class="admin-fields">
+    <div class="admin-field"><label>Ngân sách kế hoạch</label><input id="aBudget0" placeholder="Ví dụ: 12,5 tỷ"></div>
+    <div class="admin-field"><label>Đã thực hiện</label><input id="aBudget1" placeholder="Ví dụ: 8,2 tỷ"></div>
+    <div class="admin-field"><label>Tỷ lệ thực hiện</label><input id="aBudget2" placeholder="Ví dụ: 65%"></div>
+    <div class="admin-field"><label>Số hạng mục</label><input id="aBudget3" placeholder="Ví dụ: 24"></div>
+   </div></div>
+   <div class="admin-block"><h4>2. Chỉ số khối lượng cây xanh</h4><div class="admin-fields">
+    <div class="admin-field"><label>Tổng dự án</label><input id="aTree0" placeholder="Ví dụ: 12"></div>
+    <div class="admin-field"><label>Cây bóng mát</label><input id="aTree1" placeholder="Ví dụ: 3.250 cây"></div>
+    <div class="admin-field"><label>Cây bụi & thảm</label><input id="aTree2" placeholder="Ví dụ: 45.000 cây"></div>
+    <div class="admin-field"><label>Cỏ & phủ nền</label><input id="aTree3" placeholder="Ví dụ: 18.500 m²"></div>
+   </div></div>
+   <div class="admin-block"><h4>3. Danh mục dự án thi công (JSON)</h4><div class="admin-field"><label>Mỗi dự án gồm: name, detail, status</label><textarea id="aProjects" spellcheck="false"></textarea></div></div>
+   <div class="admin-block"><h4>4. Hoạt động tư tưởng văn hóa (JSON)</h4><div class="admin-field"><label>Mỗi hoạt động gồm: category, title, description</label><textarea id="aCulture" spellcheck="false"></textarea></div></div>
+   <div class="admin-block"><h4>5. Tùy chỉnh hiển thị phân hệ</h4><div class="admin-switches">
+    <label><input type="checkbox" id="showBudget"> Kế hoạch ngân sách</label>
+    <label><input type="checkbox" id="showTrees"> Khối lượng cây xanh</label>
+    <label><input type="checkbox" id="showProjects"> Các dự án thi công</label>
+    <label><input type="checkbox" id="showCulture"> Tư tưởng văn hóa</label>
+   </div></div>
+   <div class="admin-actions"><button class="admin-btn admin-secondary" onclick="resetAdminData()">Khôi phục mặc định</button><button class="admin-btn admin-save" onclick="saveAdminData()">LƯU & CẬP NHẬT WEBSITE</button></div>
+  </div>
+ </div>
+</div>
+
 <div class="toast" id="toast">Không tìm thấy nội dung phù hợp.</div>
 <script>
 function filterItems(inputId, selector){
@@ -236,5 +306,83 @@ document.querySelectorAll('.search-strip input').forEach(input=>input.addEventLi
 document.querySelector('.menu-btn').addEventListener('click',()=>{const m=document.querySelector('.mobile-menu');m.style.display=m.style.display==='block'?'none':'block'});
 document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-menu').style.display='none'));
 </script>
+
+<script>
+(function(){
+ const KEY='sgc_design_service_admin_v1';
+ const defaults={
+  budget:['—','—','—%','—'], trees:['—','—','—','—'],
+  projects:[
+   {name:'Dự án cảnh quan 01',detail:'Địa điểm: — | Hạng mục: Thi công cảnh quan',status:'ĐANG TRIỂN KHAI'},
+   {name:'Dự án cảnh quan 02',detail:'Địa điểm: — | Hạng mục: Cây xanh & hạ tầng cảnh quan',status:'CHUẨN BỊ'},
+   {name:'Dự án cảnh quan 03',detail:'Địa điểm: — | Hạng mục: Trồng cây & hoàn thiện',status:'THEO DÕI'}
+  ],
+  culture:[
+   {category:'VĂN HÓA DOANH NGHIỆP',title:'Học tập & lan tỏa văn hóa',description:'Chương trình đào tạo, tìm hiểu giá trị cốt lõi và thực hành văn hóa trong công việc.'},
+   {category:'HOẠT ĐỘNG NỘI BỘ',title:'Gắn kết đội ngũ',description:'Các hoạt động tập thể, phong trào thi đua và xây dựng môi trường làm việc tích cực.'},
+   {category:'TRÁCH NHIỆM CỘNG ĐỒNG',title:'Vì môi trường xanh',description:'Hoạt động trồng cây, chăm sóc cảnh quan và các chương trình vì cộng đồng.'}
+  ],
+  visibility:{budget:true,trees:true,projects:true,culture:true}
+ };
+ let current=structuredClone(defaults);
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function read(){try{const raw=localStorage.getItem(KEY);if(raw)current={...structuredClone(defaults),...JSON.parse(raw)};}catch(e){current=structuredClone(defaults)}}
+ function apply(){
+  const budget=document.querySelectorAll('#budget .stat-value');
+  const trees=document.querySelectorAll('#trees .stat-value');
+  current.budget.forEach((v,i)=>{if(budget[i])budget[i].textContent=v||'—'});
+  current.trees.forEach((v,i)=>{if(trees[i])trees[i].textContent=v||'—'});
+  const projectList=$('projectList');
+  if(projectList)projectList.innerHTML=current.projects.map(p=>`<article class="project project-card"><div class="project-thumb">⌂</div><div><h4>${esc(p.name)}</h4><p>${esc(p.detail)}</p></div><span class="status">${esc(p.status)}</span></article>`).join('');
+  const activityGrid=document.querySelector('#culture .activity-grid');
+  if(activityGrid)activityGrid.innerHTML=current.culture.map(c=>`<article class="activity"><div class="date">${esc(c.category)}</div><h4>${esc(c.title)}</h4><p>${esc(c.description)}</p></article>`).join('');
+  [['budget','budget'],['trees','trees'],['projects','projects'],['culture','culture']].forEach(([section,key])=>{
+    const el=document.getElementById(section);if(el)el.style.display=current.visibility[key]?'':'none';
+  });
+ }
+ function fillEditor(){
+  current.budget.forEach((v,i)=>$('aBudget'+i).value=v==='—'||v==='—%'?'':v);
+  current.trees.forEach((v,i)=>$('aTree'+i).value=v==='—'?'':v);
+  $('aProjects').value=JSON.stringify(current.projects,null,2);
+  $('aCulture').value=JSON.stringify(current.culture,null,2);
+  $('showBudget').checked=current.visibility.budget;
+  $('showTrees').checked=current.visibility.trees;
+  $('showProjects').checked=current.visibility.projects;
+  $('showCulture').checked=current.visibility.culture;
+ }
+ window.openAdminLogin=()=>{$('adminLogin').classList.add('show');$('adminPassword').value='';$('loginError').textContent='';setTimeout(()=>$('adminPassword').focus(),50)};
+ window.closeAdminLogin=()=>$('adminLogin').classList.remove('show');
+ window.verifyAdmin=()=>{
+  if($('adminPassword').value==='admin'){window.closeAdminLogin();fillEditor();$('adminEditor').classList.add('show');}
+  else $('loginError').textContent='Mật khẩu không đúng. Vui lòng thử lại.';
+ };
+ window.closeAdminEditor=()=>$('adminEditor').classList.remove('show');
+ window.saveAdminData=()=>{
+  try{
+   const projects=JSON.parse($('aProjects').value);
+   const culture=JSON.parse($('aCulture').value);
+   if(!Array.isArray(projects)||!Array.isArray(culture))throw new Error('Dữ liệu dự án và văn hóa phải là JSON dạng mảng.');
+   if(projects.some(x=>!x.name||!x.detail||!x.status))throw new Error('Mỗi dự án cần có name, detail, status.');
+   if(culture.some(x=>!x.category||!x.title||!x.description))throw new Error('Mỗi hoạt động cần có category, title, description.');
+   current={
+    budget:[0,1,2,3].map(i=>$('aBudget'+i).value.trim()||['—','—','—%','—'][i]),
+    trees:[0,1,2,3].map(i=>$('aTree'+i).value.trim()||'—'),
+    projects,culture,
+    visibility:{budget:$('showBudget').checked,trees:$('showTrees').checked,projects:$('showProjects').checked,culture:$('showCulture').checked}
+   };
+   localStorage.setItem(KEY,JSON.stringify(current));apply();window.closeAdminEditor();showToast('Đã lưu và cập nhật nội dung trên trình duyệt này.');
+  }catch(err){alert('Không thể lưu dữ liệu: '+err.message);}
+ };
+ window.resetAdminData=()=>{
+  if(!confirm('Khôi phục dữ liệu mặc định? Dữ liệu đã lưu trên trình duyệt sẽ bị ghi đè.'))return;
+  current=structuredClone(defaults);localStorage.removeItem(KEY);fillEditor();apply();showToast('Đã khôi phục dữ liệu mặc định.');
+ };
+ $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')window.verifyAdmin()});
+ ['adminLogin','adminEditor'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)e.currentTarget.classList.remove('show')}));
+ read();apply();
+})();
+</script>
+
 </body>
 </html>
