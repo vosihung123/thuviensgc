@@ -91,7 +91,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <header>
     <div>
       <h1>Tiến độ thi công PLG</h1>
-      <p class="sub" id="today"></p>
+      <p class="sub"><span id="today"></span> · <span id="sync">Đang kết nối…</span></p>
     </div>
     <div class="overall" id="overall"></div>
     <div class="tools"><button class="btn ghost" id="bCsv">Xuất bảng tiến độ (CSV)</button><button class="btn ghost" id="bJson">Sao lưu</button><button class="btn ghost" id="bImp">Nhập sao lưu</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
@@ -118,9 +118,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   var KEY='plg-tien-do-v1',mem=null;
   function loadStore(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.items&&o.logs)return o}}catch(e){}return JSON.parse(JSON.stringify(SEED))}
   function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){return false}}
+  var FB='https://cap-nhat-tien-do-default-rtdb.asia-southeast1.firebasedatabase.app',ROOT='/plg';
+  var root={items:{},logs:{}},es=null,gotFirst=false;
+  function setSync(t,ok){var e=document.getElementById('sync');e.textContent=t;e.style.color=ok?'var(--accent)':'var(--warn)'}
+  function showBanner(t){var b=document.getElementById('banner');b.hidden=false;b.textContent=t}
+  function fbReq(method,path,body,headers){
+    var o={method:method,headers:headers||{}};if(body!==undefined)o.body=JSON.stringify(body);
+    return fetch(FB+ROOT+path+'.json',o).then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e}return r})}
+  function fbPut(path,body){return fbReq('PUT',path,body)}
+  function putAt(path,data){
+    if(path==='/'){root=data||{};return}
+    var segs=path.split('/').filter(Boolean),o=root;
+    for(var i=0;i<segs.length-1;i++){if(typeof o[segs[i]]!=='object'||o[segs[i]]===null)o[segs[i]]={};o=o[segs[i]]}
+    var last=segs[segs.length-1];if(data===null)delete o[last];else o[last]=data}
+  function sync(){root=root||{};mem={items:root.items||{},logs:root.logs||{}};items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;saveStore();render()}
+  function connect(){
+    try{es=new EventSource(FB+ROOT+'.json')}catch(e){setSync('Không kết nối được realtime',false);return}
+    es.addEventListener('open',function(){setSync('Realtime: đã kết nối',true)});
+    es.addEventListener('put',function(ev){
+      var m=JSON.parse(ev.data);setSync('Realtime: đã kết nối',true);
+      if(m.path==='/'&&m.data===null&&!gotFirst){ /* database trống: nạp dữ liệu ban đầu, chỉ thành công nếu vẫn trống */
+        gotFirst=true;fbReq('PUT','',SEED,{'If-Match':'null_etag'}).catch(function(){});return}
+      gotFirst=true;putAt(m.path,m.data);sync()});
+    es.addEventListener('patch',function(ev){
+      var m=JSON.parse(ev.data);Object.keys(m.data||{}).forEach(function(k){putAt((m.path==='/'?'':m.path)+'/'+k,m.data[k])});sync()});
+    es.addEventListener('cancel',function(){setSync('Firebase từ chối đọc',false);showBanner('Firebase không cho đọc dữ liệu. Vào Realtime Database > Rules và cho phép đọc, ghi vào nhánh plg.')});
+    es.addEventListener('auth_revoked',function(){setSync('Hết quyền truy cập',false)});
+    es.onerror=function(){
+      setSync(navigator.onLine?'Đang kết nối lại…':'Mất mạng, đang hiện bản lưu gần nhất',false);
+      if(!gotFirst)fetch(FB+ROOT+'.json?shallow=true').then(function(r){if(r.status===401)showBanner('Firebase từ chối truy cập (401). Vào Realtime Database > Rules và cho phép đọc, ghi vào nhánh plg.')}).catch(function(){})}}
   var store={
-    addLog:function(d){var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);mem.logs[id]=d;if(!saveStore())warn();logs=mem.logs;render();return Promise.resolve()},
-    delLog:function(id){delete mem.logs[id];if(!saveStore())warn();logs=mem.logs;render()}};
+    addLog:function(d){var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+      mem.logs[id]=d;root.logs=root.logs||{};root.logs[id]=d;logs=mem.logs;render();
+      return fbPut('/logs/'+id,d).catch(function(e){delete mem.logs[id];if(root.logs)delete root.logs[id];logs=mem.logs;render();throw e})},
+    delLog:function(id){var old=mem.logs[id];delete mem.logs[id];if(root.logs)delete root.logs[id];logs=mem.logs;render();
+      fbReq('DELETE','/logs/'+id).catch(function(){mem.logs[id]=old;if(root.logs)root.logs[id]=old;logs=mem.logs;render();showBanner('Không xóa được trên Firebase. Kiểm tra mạng hoặc Rules.')})}};
   function warn(){var b=document.getElementById('banner');b.hidden=false;b.textContent='Trình duyệt không cho lưu dữ liệu. Bấm Sao lưu để tải file về trước khi đóng trang.'}
   function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
   function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
@@ -130,9 +162,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     download('tien-do-PLG-'+todayStr+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n'),'text/csv;charset=utf-8')};
   document.getElementById('bJson').onclick=function(){download('sao-luu-tien-do-PLG-'+todayStr+'.json',JSON.stringify(mem,null,1),'application/json')};
   document.getElementById('bImp').onclick=function(){document.getElementById('fImp').click()};
-  document.getElementById('fImp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var b=document.getElementById('banner');b.hidden=false;try{var o=JSON.parse(r.result);if(!o.items||!o.logs)throw 0;mem=o;saveStore();items=mem.items;logs=mem.logs;render();b.textContent='Đã nhập sao lưu '+f.name+'.'}catch(x){b.textContent='File sao lưu không hợp lệ.'}};r.readAsText(f);e.target.value=''};
+  document.getElementById('fImp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var b=document.getElementById('banner');b.hidden=false;try{var o=JSON.parse(r.result);if(!o.items||!o.logs)throw 0;fbPut('',o).then(function(){b.textContent='Đã nhập '+f.name+' và đồng bộ lên Firebase.'}).catch(function(){b.textContent='Nhập thất bại: không ghi được lên Firebase.'});return}catch(x){b.textContent='File sao lưu không hợp lệ.'}};r.readAsText(f);e.target.value=''};
   var todayStr=iso(new Date());
-  document.getElementById('today').textContent='Hôm nay '+dmy(todayStr)+' · số liệu lưu trên trình duyệt này, nhớ bấm Sao lưu định kỳ';
+  document.getElementById('today').textContent='Hôm nay '+dmy(todayStr)+'';
 
   function doneOf(id){var s=0;Object.keys(logs).forEach(function(k){var l=logs[k];if(l.item===id)s+=Number(l.qty)||0});return s}
   function progOf(it){if(!it.plan)return null;return Math.min(doneOf(it.id)/it.plan,1)}
@@ -205,7 +237,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       if(!date.value){setMsg('Chọn ngày thi công.',true);return}
       save.disabled=true;
       store.addLog({item:id,date:date.value,qty:q,note:note.value.trim()}).then(function(){qty.value='';note.value='';setMsg('Đã lưu '+fmt(q)+' '+it.unit+' ngày '+dmy(date.value)+'.',false);save.disabled=false})
-        .catch(function(){setMsg('Không lưu được. Tài khoản cần quyền chỉnh sửa trang này.',true);save.disabled=false})}});
+        .catch(function(){setMsg('Không lưu được lên Firebase. Kiểm tra mạng và Rules.',true);save.disabled=false})}});
     host.appendChild(h('div',{class:'scrim',onclick:closeSheet}));
     host.appendChild(h('aside',{class:'sheet',role:'dialog','aria-label':'Cập nhật khối lượng'},[
       h('div',{},[h('h3',{text:it.name}),h('div',{class:'sub',text:it.groupName+(it.owner?' · '+it.owner:'')+' · đơn vị: '+it.unit})]),
@@ -223,7 +255,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       h('button',{class:'btn danger',text:'Xóa',onclick:function(){store.delLog(l._id)}})]))})}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetItem)closeSheet()});
 
-  mem=loadStore();items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;render();
+  mem=loadStore();items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;render();connect();
 })();
 </script>
 </body></html>
