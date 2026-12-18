@@ -1,388 +1,229 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#145b3c">
-<title>Phòng Thiết kế Dịch vụ | SGC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiến độ thi công PLG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
+/* Layout: sticky header with overall figures, group tabs, one table-like list per group, side sheet for logging a day's work. */
 :root{
-  --green:#145b3c;--green2:#1d704b;--deep:#103e2c;--lime:#b8cf83;
-  --cream:#f1f0e5;--paper:#fbfbf6;--ink:#173b2d;--muted:#718276;
-  --line:#dce4d8;--gold:#d6b54d;--shadow:0 14px 36px rgba(20,63,43,.10);
+  --bg:#f3f4f1; --surface:#ffffff; --fg:#1d2420; --muted:#66706a; --line:#dcdfd8;
+  --accent:#2c6e4f; --accent-fg:#ffffff; --accent-soft:#e0eee6;
+  --warn:#b45309; --warn-soft:#fbeed8; --bad:#b42318; --track:#e4e7e1;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Roboto,"Arial",Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}
-.topbar{height:62px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 5vw;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0b352633}
-.nav{width:min(1240px,100%);display:flex;align-items:center;gap:34px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:900;letter-spacing:.08em;font-size:17px}
-.brand-mark{width:34px;height:34px;border:1.5px solid #d6e5c3;border-radius:50%;display:grid;place-items:center;color:#d6e5c3;font-size:19px}
-.nav a{font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.9;transition:.2s}.nav a:hover{color:#d6e5c3}
-.nav-cta{border:1px solid #9fbe9f;border-radius:30px;padding:10px 16px}
-.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px}
-.hero{min-height:410px;position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(8,55,37,.91),rgba(20,91,60,.72) 48%,rgba(17,64,43,.48)),radial-gradient(ellipse at 80% 20%,#b9ca8c 0,transparent 35%),linear-gradient(135deg,#244d37,#77916c 55%,#d0d4b2)}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #d9e5bd33;border-radius:50%;width:520px;height:520px;right:-70px;top:-210px;box-shadow:0 0 0 35px #d9e5bd0d,0 0 0 75px #d9e5bd0a}
-.hero:after{width:350px;height:350px;right:20%;top:150px}
-.leaf-art{position:absolute;inset:auto 0 0;height:115px;opacity:.45;background:linear-gradient(0deg,#e6e6d7 0 22%,transparent 22%),repeating-linear-gradient(115deg,transparent 0 35px,#d8e8bd 36px 38px,transparent 39px 68px);clip-path:polygon(0 30%,8% 8%,17% 38%,27% 4%,36% 35%,47% 0,57% 36%,69% 3%,80% 30%,91% 0,100% 27%,100% 100%,0 100%)}
-.hero-inner{width:min(1160px,90%);margin:auto;position:relative;z-index:1;padding:72px 0 96px;color:#fff;text-align:center}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#dce9c9;font-weight:800}
-h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,5vw,62px);letter-spacing:.025em;margin:13px 0 12px}
-.hero p{margin:0 auto 26px;color:#eef5e9;font-size:15px;max-width:650px;line-height:1.7}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{border:0;border-radius:28px;padding:13px 22px;font-size:12px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:.2s}
-.btn-primary{background:#f1e8c7;color:var(--deep)}.btn-outline{background:#ffffff12;color:white;border:1px solid #ffffff80}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.quickbar{width:min(1160px,90%);margin:-38px auto 0;position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.quick-card{background:white;border:1px solid #e8ebdf;border-radius:5px;padding:20px 20px 18px;box-shadow:var(--shadow);min-height:128px;transition:.25s}
-.quick-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #173b2d20}
-.quick-icon{width:37px;height:37px;border-radius:50%;background:#eaf1e4;color:var(--green);display:grid;place-items:center;font-size:18px;margin-bottom:13px}
-.quick-card h3{font-size:14px;margin:0 0 7px}.quick-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
-main{width:min(1160px,90%);margin:0 auto}
-.section{padding:68px 0 8px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
-.kicker{font-size:10px;color:var(--green2);font-weight:900;letter-spacing:.2em;text-transform:uppercase}
-h2{font:500 clamp(26px,3vw,36px) Georgia,serif;margin:8px 0 0;color:var(--deep)}
-.section-desc{color:var(--muted);font-size:13px;line-height:1.6;max-width:500px;margin:9px 0 0}
-.text-link{font-size:11px;font-weight:800;color:var(--green2);border-bottom:1px solid var(--lime);padding-bottom:5px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#e9eee2;border:1px solid #dce5d7;margin:0 0 20px}
-.stat{padding:22px 24px;border-right:1px solid #cdd9ca}.stat:last-child{border:0}
-.stat-label{font-size:11px;color:#627568;font-weight:700}.stat-value{font:600 34px Georgia,serif;color:var(--green);margin:8px 0 3px}.stat-note{font-size:10px;color:#7b8a7e}
-.content-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
-.panel{background:white;border:1px solid #e5e9df;border-radius:5px;padding:23px;box-shadow:0 7px 22px #153e2c08}
-.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-title h3{font-size:15px;margin:0}.tag{font-size:10px;padding:6px 9px;background:#edf3e8;color:var(--green);border-radius:20px;font-weight:800}
-.budget-total{display:flex;align-items:end;gap:9px;margin-bottom:18px}.budget-total strong{font:600 34px Georgia,serif;color:var(--green)}.budget-total span{font-size:11px;color:var(--muted);padding-bottom:6px}
-.progress-row{margin:15px 0}.progress-meta{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.progress-meta span:last-child{color:var(--muted)}.progress{height:8px;border-radius:20px;background:#edf0e8;overflow:hidden}.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#1a6845,#a9c57c)}
-.budget-foot{display:flex;gap:12px;margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}.mini{flex:1}.mini b{display:block;font-size:18px;color:var(--green)}.mini small{font-size:10px;color:var(--muted)}
-.project-list{display:grid;gap:12px}.project{display:grid;grid-template-columns:64px 1fr auto;gap:13px;align-items:center;padding-bottom:12px;border-bottom:1px solid #edf0e9}.project:last-child{border:0;padding:0}
-.project-thumb{height:58px;border-radius:3px;background:linear-gradient(145deg,#73936d,#d5d9b4);display:grid;place-items:center;color:white;font-size:23px}
-.project h4{font-size:12px;margin:0 0 5px}.project p{font-size:10px;color:var(--muted);margin:0}.status{font-size:9px;font-weight:800;color:#286b48;background:#e8f2e7;padding:6px 8px;border-radius:20px}
-.species-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.species{background:white;border:1px solid #e5e9df;overflow:hidden}
-.species-photo{height:132px;position:relative;background:linear-gradient(135deg,#204e35,#83a26d 50%,#d3d7a9);display:grid;place-items:center;color:#e6f0d7;font-size:45px}
-.species-photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#ffffff25,transparent 40%),repeating-linear-gradient(125deg,transparent 0 24px,#ffffff16 25px 27px,transparent 28px 46px)}
-.species-info{padding:14px}.species-info h4{font-size:12px;margin:0 0 6px}.species-info p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
-.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.activity{padding:20px;background:#f0f2e8;border-left:3px solid #9eb97c;min-height:145px}.activity .date{font-size:10px;color:var(--green2);font-weight:900;letter-spacing:.1em}.activity h4{font-size:13px;margin:11px 0 7px}.activity p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
-.search-strip{display:flex;gap:8px;align-items:center;background:white;border:1px solid var(--line);padding:7px 8px;border-radius:30px;max-width:360px}.search-strip input{border:0;outline:0;min-width:0;flex:1;padding:5px 10px;font-size:11px}.search-strip button{border:0;border-radius:50%;width:31px;height:31px;background:var(--green);color:white;cursor:pointer}
-.footer{margin-top:75px;background:var(--deep);color:#e8f0e3;padding:35px 5vw}.footer-inner{width:min(1160px,100%);margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.footer strong{letter-spacing:.12em;font-size:14px}.footer p{font-size:10px;color:#b7c9b9;margin:7px 0 0}.footer small{font-size:10px;color:#b7c9b9}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#123e2b;color:#fff;padding:12px 18px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:800px){.nav{gap:16px}.nav a{font-size:10px}.quickbar{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #cdd9ca}.species-grid,.activity-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.topbar{height:56px;padding:0 5%}.nav a,.nav-cta{display:none}.menu-btn{display:block}.brand{font-size:14px}.hero{min-height:380px}.hero-inner{padding:65px 0 82px}.hero p{font-size:13px}.quickbar{width:92%;gap:9px}.quick-card{padding:15px;min-height:120px}.quick-card h3{font-size:12px}main{width:92%}.section{padding-top:52px}.section-head{align-items:start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:17px}.stat-value{font-size:28px}.species-grid,.activity-grid{grid-template-columns:1fr 1fr;gap:9px}.species-photo{height:105px}.species-info{padding:11px}.species-info h4{font-size:11px}.panel{padding:17px}.project{grid-template-columns:48px 1fr}.project-thumb{height:48px}.status{grid-column:2;justify-self:start}.footer-inner{align-items:start;flex-direction:column}}
-
-.admin-nav{border:1px solid #b9d0bd;background:#ffffff12;color:#fff;border-radius:22px;padding:9px 14px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.admin-nav:hover{background:#ffffff25}
-.admin-overlay{position:fixed;inset:0;background:#071d14b8;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
-.admin-overlay.show{display:flex}
-.admin-dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 25px 80px #0005;color:#173b2d}
-.admin-head{background:#103e2c;color:#fff;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
-.admin-head h3{margin:0;font-size:16px}.admin-head p{margin:5px 0 0;color:#c6d9c8;font-size:11px}
-.admin-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:32px;height:32px;font-size:19px;cursor:pointer}
-.admin-body{padding:22px;display:grid;gap:17px}
-.admin-note{background:#fff7df;border:1px solid #f0dfa9;border-radius:7px;padding:11px 13px;color:#755b17;font-size:11px;line-height:1.55}
-.admin-block{border:1px solid #e2e9df;border-radius:8px;padding:15px}
-.admin-block h4{margin:0 0 12px;font-size:13px}
-.admin-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.admin-field label{display:block;font-size:10px;font-weight:800;color:#617469;margin-bottom:5px}
-.admin-field input,.admin-field textarea{width:100%;border:1px solid #d8e2d7;border-radius:6px;padding:10px;font-size:12px;color:#173b2d;outline-color:#1d704b}
-.admin-field textarea{min-height:145px;resize:vertical;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5}
-.admin-switches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.admin-switches label{font-size:12px;display:flex;gap:8px;align-items:center}
-.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
-.admin-btn{border:0;border-radius:24px;padding:11px 17px;font-size:11px;font-weight:800;cursor:pointer}
-.admin-save{background:#145b3c;color:white}.admin-secondary{background:#edf2e9;color:#234b36}
-.login-box{width:min(360px,100%);background:white;border-radius:12px;padding:24px;box-shadow:0 20px 70px #0005}
-.login-box h3{margin:0 0 8px;color:#103e2c}.login-box p{font-size:12px;color:#6d7e72;margin:0 0 16px}
-.login-box input{width:100%;padding:12px;border:1px solid #d8e2d7;border-radius:7px;margin-bottom:12px}
-.login-actions{display:flex;gap:8px}.login-error{color:#b00020;font-size:11px;min-height:16px;margin-bottom:8px}
-@media(max-width:560px){.admin-fields,.admin-switches{grid-template-columns:1fr}.admin-body{padding:14px}.admin-head{padding:15px}}
-
-</style>
-</head>
-<body>
-<header class="topbar">
-  <nav class="nav">
-    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>SUN GREEN <small style="font-size:9px;display:block;letter-spacing:.18em;font-weight:500">DESIGN SERVICE</small></span></a>
-    <a href="#home">TRANG CHỦ</a><a href="#budget">NGÂN SÁCH</a><a href="#projects">DỰ ÁN</a><a href="#trees">CÂY XANH</a><a href="#culture">VĂN HÓA</a>
-    <a class="nav-cta" href="#contact">LIÊN HỆ PHÒNG</a><button class="admin-nav" type="button" onclick="openAdminLogin()">⚙ ADMIN</button>
-    <button class="menu-btn" aria-label="Mở menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
-  </nav>
-</header>
-<div class="mobile-menu" style="display:none;background:#103e2c;padding:12px 6%;color:white" >
-<a href="#budget">Ngân sách</a>　<a href="#projects">Dự án</a>　<a href="#trees">Cây xanh</a>　<a href="#culture">Văn hóa</a>　<button class="admin-nav" type="button" onclick="openAdminLogin()">⚙ Admin</button>
-</div>
-<section class="hero" id="home">
- <div class="hero-inner">
-  <div class="eyebrow">SUN GREEN · DESIGN SERVICE DEPARTMENT</div>
-  <h1>THIẾT KẾ DỊCH VỤ</h1>
-  <p>Không gian thông tin tổng hợp của Phòng Thiết kế Dịch vụ — kết nối kế hoạch, dữ liệu cây xanh, hoạt động thi công và văn hóa Sun Green.</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="#overview">KHÁM PHÁ TỔNG QUAN</a><a class="btn btn-outline" href="#projects">XEM CÁC DỰ ÁN</a></div>
- </div><div class="leaf-art"></div>
-</section>
-<div class="quickbar" id="overview">
- <a class="quick-card" href="#budget"><div class="quick-icon">▤</div><h3>Kế hoạch ngân sách</h3><p>Theo dõi kế hoạch, phân bổ và tình hình thực hiện ngân sách.</p></a>
- <a class="quick-card" href="#trees"><div class="quick-icon">♧</div><h3>Danh mục cây xanh</h3><p>Tra cứu 139 chủng loại cây hoa cảnh quan trong danh mục SGC.</p></a>
- <a class="quick-card" href="#projects"><div class="quick-icon">⌂</div><h3>Các dự án thi công</h3><p>Cập nhật danh mục và trạng thái triển khai các dự án.</p></a>
- <a class="quick-card" href="#culture"><div class="quick-icon">✺</div><h3>Tư tưởng văn hóa</h3><p>Lan tỏa bản sắc, hoạt động nội bộ và tinh thần Sun Group.</p></a>
-</div>
-<main>
-<section class="section" id="budget">
- <div class="section-head"><div><div class="kicker">01 / Planning & Finance</div><h2>Kế hoạch ngân sách</h2><p class="section-desc">Bức tranh tổng quan về kế hoạch và tiến độ sử dụng ngân sách của Phòng Thiết kế Dịch vụ.</p></div><a class="text-link" href="#contact">XEM BÁO CÁO →</a></div>
- <div class="stats">
-  <div class="stat"><div class="stat-label">NGÂN SÁCH KẾ HOẠCH</div><div class="stat-value">—</div><div class="stat-note">Cập nhật theo kỳ báo cáo</div></div>
-  <div class="stat"><div class="stat-label">ĐÃ THỰC HIỆN</div><div class="stat-value">—</div><div class="stat-note">Giá trị thực hiện lũy kế</div></div>
-  <div class="stat"><div class="stat-label">TỶ LỆ THỰC HIỆN</div><div class="stat-value">—%</div><div class="stat-note">So với ngân sách kế hoạch</div></div>
-  <div class="stat"><div class="stat-label">SỐ HẠNG MỤC</div><div class="stat-value">—</div><div class="stat-note">Hạng mục theo dõi ngân sách</div></div>
- </div>
- <div class="content-grid">
-  <div class="panel"><div class="panel-title"><h3>Cơ cấu ngân sách</h3><span class="tag">DỮ LIỆU MẪU</span></div>
-   <div class="budget-total"><strong>Chưa cập nhật</strong><span>Vui lòng nhập số liệu thực tế</span></div>
-   <div class="progress-row"><div class="progress-meta"><b>Chi phí thiết kế</b><span>Chưa có dữ liệu</span></div><div class="progress"><i style="width:0%"></i></div></div>
-   <div class="progress-row"><div class="progress-meta"><b>Chi phí tư vấn & dịch vụ</b><span>Chưa có dữ liệu</span></div><div class="progress"><i style="width:0%"></i></div></div>
-   <div class="progress-row"><div class="progress-meta"><b>Chi phí quản lý & khác</b><span>Chưa có dữ liệu</span></div><div class="progress"><i style="width:0%"></i></div></div>
-   <div class="budget-foot"><div class="mini"><b>—</b><small>Ngân sách còn lại</small></div><div class="mini"><b>—</b><small>Đề xuất điều chỉnh</small></div><div class="mini"><b>—</b><small>Kỳ báo cáo</small></div></div>
-  </div>
-  <div class="panel"><div class="panel-title"><h3>Thông tin cần theo dõi</h3><span class="tag">QUẢN TRỊ</span></div>
-   <div class="project-list">
-    <div class="project"><div class="project-thumb">▥</div><div><h4>Kế hoạch năm</h4><p>Tổng hợp chỉ tiêu và ngân sách được giao</p></div></div>
-    <div class="project"><div class="project-thumb">◷</div><div><h4>Thực hiện theo tháng</h4><p>Cập nhật phát sinh và lũy kế thực hiện</p></div></div>
-    <div class="project"><div class="project-thumb">↗</div><div><h4>Đánh giá chênh lệch</h4><p>So sánh kế hoạch, thực hiện và dự báo</p></div></div>
-   </div>
-  </div>
- </div>
-</section>
-<section class="section" id="trees">
- <div class="section-head"><div><div class="kicker">02 / Green Assets · SGC Plant Catalogue</div><h2>Danh mục chủng loại cây xanh</h2><p class="section-desc">Tra cứu danh mục cây hoa cảnh quan các dự án SGC quản lý. Dữ liệu được tích hợp từ file tổng hợp chủng loại cây xanh do Phòng cung cấp.</p></div><span class="tag">DỮ LIỆU TỪ EXCEL</span></div>
- <div class="stats" id="treeStats">
-  <div class="stat"><div class="stat-label">TỔNG CHỦNG LOẠI</div><div class="stat-value" id="treeTotal">139</div><div class="stat-note">Bản ghi có tên cây trong danh mục</div></div>
-  <div class="stat"><div class="stat-label">NHÓM PHÂN LOẠI</div><div class="stat-value" id="treeGroupCount">8</div><div class="stat-note">Theo cấu trúc danh mục nguồn</div></div>
-  <div class="stat"><div class="stat-label">HỌ THỰC VẬT</div><div class="stat-value" id="treeFamilyCount">—</div><div class="stat-note">Số họ có ghi nhận trong file</div></div>
-  <div class="stat"><div class="stat-label">KẾT QUẢ HIỂN THỊ</div><div class="stat-value" id="treeShown">139</div><div class="stat-note">Thay đổi theo bộ lọc tra cứu</div></div>
- </div>
- <div class="panel" style="margin-bottom:16px">
-  <div class="panel-title"><h3>Tra cứu chủng loại cây</h3><span class="tag">139 DÒNG DỮ LIỆU</span></div>
-  <div class="tree-tools">
-   <input id="treeSearch" class="tree-input" placeholder="Nhập tên thường gọi, tên khoa học, họ thực vật..." aria-label="Tìm cây xanh">
-   <select id="treeGroup" class="tree-select" aria-label="Lọc nhóm lớn"><option value="">Tất cả nhóm lớn</option></select>
-   <select id="treeSubgroup" class="tree-select" aria-label="Lọc nhóm phân loại"><option value="">Tất cả phân nhóm</option></select>
-   <button class="btn btn-primary" id="treeReset" type="button">XÓA LỌC</button>
-  </div>
-  <div class="tree-table-wrap">
-   <table class="tree-table">
-    <thead><tr><th>STT</th><th>Tên thường gọi</th><th>Tên gọi khác</th><th>Tên khoa học</th><th>Họ thực vật</th><th>Phân nhóm</th></tr></thead>
-    <tbody id="treeTableBody"></tbody>
-   </table>
-  </div>
-  <div class="tree-table-foot"><span id="treeResultText">Đang hiển thị 139 chủng loại</span><span>Nguồn: 261008.TỔNG HỢP CHỦNG LOẠI CÂY XANH - SGC.xlsx</span></div>
- </div>
- <p style="font-size:10px;color:var(--muted);line-height:1.6">Lưu ý: Đây là danh mục chủng loại cây, không phải bảng khối lượng trồng theo từng dự án. File nguồn không cung cấp số lượng cây, quy cách hoặc diện tích; các trường này chưa được tự suy diễn hay bổ sung.</p>
-</section>
-<style>
-.tree-tools{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;margin-bottom:17px}
-.tree-input,.tree-select{min-width:0;width:100%;border:1px solid #dfe7dc;border-radius:4px;background:#fbfcf8;padding:12px 13px;color:#244b36;font-size:11px;outline:none}
-.tree-input:focus,.tree-select:focus{border-color:#5f956c;box-shadow:0 0 0 3px #5f956c1a}
-.tree-table-wrap{overflow:auto;max-height:570px;border:1px solid #e6ebe2}
-.tree-table{border-collapse:collapse;width:100%;min-width:900px;font-size:11px;text-align:left}
-.tree-table th{position:sticky;top:0;background:#eaf0e5;color:#28583c;padding:12px 11px;font-size:10px;letter-spacing:.04em;z-index:1}
-.tree-table td{padding:11px;border-bottom:1px solid #edf0e9;vertical-align:top;line-height:1.5}
-.tree-table tbody tr:hover{background:#f5f8f0}
-.tree-table td:first-child{color:#829083;width:45px}
-.tree-table td:nth-child(2){font-weight:800;color:#1c593b;min-width:145px}
-.tree-table td:nth-child(4){font-family:Georgia,serif;font-style:italic;color:#536c5a;min-width:185px}
-.tree-table td:nth-child(5){color:#6e7d70;min-width:145px}
-.tree-group-pill{display:inline-block;background:#eef3e9;color:#477052;border-radius:20px;padding:5px 8px;font-size:9px;white-space:nowrap}
-.tree-table-foot{display:flex;justify-content:space-between;gap:15px;padding-top:12px;color:#718276;font-size:10px}
-.tree-empty{text-align:center!important;padding:35px!important;color:#718276}
-@media(max-width:760px){.tree-tools{grid-template-columns:1fr 1fr}.tree-input{grid-column:1/-1}.tree-table-foot{flex-direction:column}}
-@media(max-width:430px){.tree-tools{grid-template-columns:1fr}.tree-input{grid-column:auto}}
-</style>
-<script id="sgc-tree-data" type="application/json">[{"stt": 1, "name": "Bàng Đài Loan", "other": "", "scientific": "Terminalia mantaly", "family": "Bàng", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 2, "name": "Bằng Lăng Nước", "other": "", "scientific": "Lagerstroemia speciosa", "family": "Lythraceae (tử Vy)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 3, "name": "Bằng Lăng Ổi", "other": "Bằng Lăng núi, Săng Lẻ", "scientific": "Lagerstroemia calyculata Kurz", "family": "Lythraceae (tử Vy)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 4, "name": "Bàng Ta", "other": "", "scientific": "Terminalia Special", "family": "Bàng", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 5, "name": "Chuông Vàng", "other": "", "scientific": "Tabebuia aurea", "family": "Bignoniaceae (Núc Nác)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 6, "name": "Dầu Rái", "other": "", "scientific": "Dipterocarpus alatus", "family": "Dipterocarpaceae (họ Dầu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 7, "name": "Giáng Hương", "other": "Sưa vàng", "scientific": "Pterocarpus macrocarpus Kurz", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 8, "name": "Huỳnh liên", "other": "", "scientific": "Tecoma stans", "family": "Bignoniaceae (Núc Nác)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 9, "name": "Kèn Hồng", "other": "", "scientific": "Tabebuia rosea", "family": "Bignoniaceae (họ Núc nác)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 10, "name": "Liễu Hồng Tràm", "other": "Tràm liễu, Tràm bông đỏ, Liễu đỏ", "scientific": "Callistemon citrinus, Callistemon lanceolatus", "family": "Myrtaceae (Sim)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 11, "name": "Lim Xẹt", "other": "Kim Phượng", "scientific": "Peltophorum pterocarpum", "family": "Caesalpinoideae (phân họ Vang) - họ Đậu", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 12, "name": "Lộc Vừng", "other": "Lộc Mưng", "scientific": "Barringtonia acutangula", "family": "Lecythidaceae (họ Lộc Vừng)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 13, "name": "Lộc Vừng Hoa Chùm", "other": "Chiếc", "scientific": "Barringtonia racemosa (L) Roxb", "family": "Lecythidaceae (họ Lộc Vừng)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 14, "name": "Lát Hoa", "other": "", "scientific": "Chukrasia tabularis A. Juss", "family": "Meliaceae (Họ Xoan)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 15, "name": "Me Tây", "other": "Muồng Tím, Muồng Ngủ", "scientific": "Samanea saman", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 16, "name": "Móng Bò", "other": "", "scientific": "Bauhinia purpurea", "family": "Caesalpinoideae (phân họ Vang) - họ Đậu", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 17, "name": "Muồng đen", "other": "", "scientific": "Senna siamea", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 18, "name": "Muồng Hoa Đào", "other": "Đào Đậu, Đỗ Mai", "scientific": "Gliricidia maculata", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 19, "name": "Muồng Hoàng Yến", "other": "Osaka Vàng", "scientific": "Cassia fistula", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 20, "name": "Ngô Đồng Đỏ (CLC)", "other": "Bo đỏ", "scientific": "Firmiana colorata", "family": "Malvaceae (Cẩm Quỳ)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 21, "name": "Ngọc Lan", "other": "", "scientific": "Michelia alba", "family": "Magnoliaceae (Mộc Lan)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 22, "name": "Osaka Đỏ", "other": "Móng Quỷ", "scientific": "Erythrina fusca", "family": "Fabaceae (họ Đậu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 23, "name": "Phong Linh", "other": "", "scientific": "Tabebuia rosea", "family": "Bignoniaceae (Núc Nác)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 24, "name": "Phượng Vĩ", "other": "", "scientific": "Delonix regia", "family": "Caesalpinoideae (phân họ Vang) - họ Đậu", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 25, "name": "Sang", "other": "", "scientific": "Sterculia Lanceolata", "family": "Lecythidaceae (họ Lộc Vừng)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 26, "name": "Sao đen", "other": "", "scientific": "Hopea odorata", "family": "Dipterocarpaceae (họ Dầu)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 27, "name": "Sầu đông", "other": "Xoan", "scientific": "Azadirachta indica", "family": "Meliaceae (Xoan)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 28, "name": "Sen Đất", "other": "", "scientific": "Gustavia augusta", "family": "Lecythidaceae (họ Lộc Vừng)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 29, "name": "Sò Đo Cam", "other": "", "scientific": "Spathodea campanulata", "family": "Bignoniaceae (Núc Nác)", "group": "A. Cây Lớn", "subcategory": "I. Thường xanh"}, {"stt": 1, "name": "Bồ Đề", "other": "", "scientific": "Ficus religiosa", "family": "Moraceae (họ Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 2, "name": "Đa", "other": "", "scientific": "Ficus bengalensis", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 3, "name": "Đa Lâm Vồ", "other": "Đề trắng", "scientific": "Ficus drupacea", "family": "Moraceae (họ Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 4, "name": "Đại", "other": "Sứ đại", "scientific": "Plumeria rubra f.acutifolia (Ait.) Woods", "family": "Apocynaceae (Trúc Đào)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 5, "name": "Đại đỏ", "other": "", "scientific": "Plumeria rubra L.", "family": "Họ Trúc đào (Apocynaceae)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 6, "name": "Đại hồng", "other": "", "scientific": "Plumeria rubra f. rubra", "family": "Họ Trúc đào (Apocynaceae)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 7, "name": "Gừa (Si trái nhỏ)", "other": "", "scientific": "Ficus microcarpa", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 8, "name": "Phát Tài Núi", "other": "", "scientific": "Dracaena draco L", "family": "Asparagaceae (Măng tây)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 9, "name": "Sa La", "other": "Tha La", "scientific": "Shorea robusta", "family": "Dipterocarpaceae (họ Dầu)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 10, "name": "Sanh", "other": "", "scientific": "Ficus benjamina", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 11, "name": "Si", "other": "", "scientific": "Ficus microcarpa", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 12, "name": "Sộp", "other": "", "scientific": "Ficus subpisocarpa", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 13, "name": "Sứ Lá Tù Trắng", "other": "", "scientific": "Plumeria rubra f.acutifolia", "family": "Apocynaceae (Trúc Đào)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 14, "name": "Sung", "other": "", "scientific": "Ficus racemosa", "family": "Moraceae (Dâu tằm)", "group": "A. Cây Lớn", "subcategory": "II. TÂM LINH"}, {"stt": 1, "name": "Bần ổi", "other": "", "scientific": "Sonneratia caseolaris", "family": "Lythraceae (họ Tử vi)", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 2, "name": "Bàng Vuông", "other": "", "scientific": "Barringtonia asiatica", "family": "Barringtonia", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 3, "name": "Dứa Dại", "other": "", "scientific": "Pandanus tectorius", "family": "Pandanaceae", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 4, "name": "Mù U", "other": "", "scientific": "Calophyllum inophyllum", "family": "Cồng (Calophyllaceae", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 5, "name": "Nho biển", "other": "", "scientific": "Scaevola taccada", "family": "Goodeniaceae", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 6, "name": "Sú Vẹt", "other": "", "scientific": "Bruguiera", "family": "Rhizophoraceae", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 7, "name": "Tra", "other": "", "scientific": "Hibiscus tiliaceus", "family": "Hibiscus - Malvaceae (Cẩm Quỳ)", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 8, "name": "Xoài Biển", "other": "", "scientific": "Cerbera manghas", "family": "Apocynaceae", "group": "A. Cây Lớn", "subcategory": "III. VÙNG ĐỆM"}, {"stt": 1, "name": "Chôm chôm", "other": "", "scientific": "Nephelium lappaceum", "family": "Sapindaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 2, "name": "Khế", "other": "", "scientific": "Averrhoa carambola", "family": "Oxalidaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 3, "name": "Mận", "other": "Roi, Đào", "scientific": "Syzygium malaccense", "family": "Myrtaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 4, "name": "Mít", "other": "", "scientific": "Artocarpus heterophyllus", "family": "Moraceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 5, "name": "Sake", "other": "", "scientific": "Artocarpus altilis", "family": "Moraceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 6, "name": "Sấu", "other": "", "scientific": "Dracontomelon duperreanum", "family": "Anacardiaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 7, "name": "Vú sữa", "other": "", "scientific": "Chrysophyllum cainito", "family": "Sapotaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 8, "name": "Xoài", "other": "", "scientific": "Mangifera indica", "family": "Anacardiaceae", "group": "A. Cây Lớn", "subcategory": "IV. CÂY ĂN QUẢ"}, {"stt": 1, "name": "Cau Đỏ", "other": "", "scientific": "Cyrtostachys renda", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 2, "name": "Cau Đuôi Chồn", "other": "", "scientific": "Normanbya normanbyi", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 3, "name": "Cau Trắng", "other": "", "scientific": "Adonidia merrillii", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 4, "name": "Cau Vàng", "other": "", "scientific": "Chrysalidocarpus lutescens", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 5, "name": "Cau vua", "other": "", "scientific": "Roystonea regia", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 6, "name": "Cọ Dầu", "other": "", "scientific": "Elaeis guineensis", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 7, "name": "Cọ Mỹ", "other": "Cọ Washingtonia", "scientific": "Washingtonia robusta", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 8, "name": "Cọ Thanh Hóa", "other": "Cọ trơn", "scientific": "Livistona chinensis", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 9, "name": "Cọ Xẻ", "other": "", "scientific": "Livistona decipiens", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 10, "name": "Dừa", "other": "", "scientific": "Cocos nucifera", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 11, "name": "Đủng Đỉnh", "other": "", "scientific": "Caryota mitis", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 12, "name": "Kè Bạc", "other": "", "scientific": "Bismarckia nobilis", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 13, "name": "Kè đỏ", "other": "", "scientific": "Cyrtostachys renda", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 14, "name": "Chà Là", "other": "", "scientific": "Phoenix dactylifera", "family": "Arecaceae", "group": "A. Cây Lớn", "subcategory": "V. CAU DỪA"}, {"stt": 1, "name": "Bạch trinh biển (Thủy tiên)", "other": "Lan sao", "scientific": "Hymenocallis littoralis", "family": "Amaryllidaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 2, "name": "Bảy sắc cầu vồng", "other": "Lẻ bạn", "scientific": "Lantana camara", "family": "Verbenaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 3, "name": "Hoa giấy", "other": "", "scientific": "Bougainvillea spp.", "family": "Nyctaginaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 4, "name": "Cẩm tú mai", "other": "", "scientific": "Cuphea hyssopifolia", "family": "Lythraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 5, "name": "Chiều tím", "other": "", "scientific": "Ruellia simplex", "family": "Acanthaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 6, "name": "Chuối hoa", "other": "", "scientific": "Heliconia spp.", "family": "Heliconiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 7, "name": "Chuối hoa cam", "other": "", "scientific": "Heliconia psittacorum", "family": "Heliconiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 8, "name": "Chuối mỏ két cẩm thạch", "other": "", "scientific": "Heliconia psittacorum variegata", "family": "Heliconiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 9, "name": "Dâm bụt (Thái, ta)", "other": "", "scientific": "Hibiscus rosa-sinensis", "family": "Malvaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 10, "name": "Hạc cam", "other": "", "scientific": "Strelitzia reginae", "family": "Strelitziaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 11, "name": "Huỳnh anh", "other": "", "scientific": "Allamanda cathartica", "family": "Apocynaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 12, "name": "Kim đồng", "other": "", "scientific": "Galphimia gracilis", "family": "Malpighiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 13, "name": "Lài tây", "other": "", "scientific": "Tabernaemontana divaricata", "family": "Apocynaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 14, "name": "Lan ý", "other": "", "scientific": "Spathiphyllum wallisii", "family": "Araceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 15, "name": "Liễu hồng", "other": "", "scientific": "Cuphea hyssopifolia pink", "family": "Lythraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 16, "name": "Mai chỉ thiên", "other": "", "scientific": "Wrightia antidysenterica", "family": "Apocynaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 17, "name": "Mai vạn phúc", "other": "", "scientific": "Tabernaemontana dwarf cultivar", "family": "Apocynaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 18, "name": "Mỏ két hoa đỏ", "other": "", "scientific": "Heliconia rostrata", "family": "Heliconiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 19, "name": "Mỏ két hoa vàng", "other": "", "scientific": "Heliconia spp.", "family": "Heliconiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 20, "name": "Mười giờ Úc", "other": "", "scientific": "Portulaca grandiflora", "family": "Portulacaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 21, "name": "Ngọc mai", "other": "", "scientific": "Wrightia religiosa", "family": "Apocynaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 22, "name": "Nguyệt quế", "other": "", "scientific": "Murraya paniculata", "family": "Rutaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 23, "name": "Phong huệ (Móng tay)", "other": "", "scientific": "Zephyranthes spp.", "family": "Amaryllidaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 24, "name": "Phúc lộc thọ", "other": "", "scientific": "Dracaena fragrans", "family": "Asparagaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 25, "name": "Thanh tú", "other": "", "scientific": "Evolvulus glomeratus", "family": "Convolvulaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 26, "name": "Trà hoa nữ", "other": "", "scientific": "Turnera ulmifolia", "family": "Passifloraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 27, "name": "Trang mỹ", "other": "", "scientific": "Ixora chinensis dwarf", "family": "Rubiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 28, "name": "Tường vi", "other": "", "scientific": "Lagerstroemia indica lùn", "family": "Lythraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 29, "name": "Tuyết sơn phi hồng", "other": "", "scientific": "Leucophyllum frutescens", "family": "Scrophulariaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 30, "name": "Huỳnh liên", "other": "", "scientific": "Tecoma stans", "family": "Bignoniaceae (Núc Nác)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "I. CÂY HOA BỤI"}, {"stt": 1, "name": "Ắc ó", "other": "", "scientific": "Acalypha siamensis", "family": "Euphorbiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 2, "name": "Chuỗi ngọc", "other": "", "scientific": "Duranta erecta", "family": "Verbenaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 3, "name": "Cô tòng lá đốm", "other": "", "scientific": "Codiaeum variegatum", "family": "Euphorbiaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 4, "name": "Cúc tần Ấn Độ", "other": "", "scientific": "Vernonia elliptica", "family": "Asteraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 5, "name": "Đại tướng quân", "other": "Náng", "scientific": "Crinum asiaticum", "family": "Amaryllidaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 6, "name": "Phổi bò", "other": "Dâu tây, tai tượng", "scientific": "Acalypha wilkesiana", "family": "Euphorbiacea", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 7, "name": "Đinh lăng trổ", "other": "", "scientific": "Polyscias fruticosa", "family": "Araliaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 8, "name": "Dứa sọc vàng", "other": "", "scientific": "Pandanus baptistii", "family": "Pandanaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 9, "name": "Dương xỉ", "other": "", "scientific": "Nephrolepis exaltata", "family": "Nephrolepidaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 10, "name": "Gừa", "other": "", "scientific": "Ficus microcarpa", "family": "Moraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 11, "name": "Hồng phụng", "other": "", "scientific": "Alternanthera ficoidea", "family": "Amaranthaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 12, "name": "Lá gấm", "other": "", "scientific": "Pseuderanthemum carruthersii", "family": "Acanthaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 13, "name": "Cô tòng lá bún", "other": "", "scientific": "Dracaena reflexa", "family": "Asparagaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 14, "name": "Lá màu hoàng kim", "other": "", "scientific": "Duranta erecta 'Gold'", "family": "Verbenaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 15, "name": "Mật cật", "other": "Trúc mây", "scientific": "Licuala grandis", "family": "Arecaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 16, "name": "Ngũ gia bì", "other": "", "scientific": "Schefflera arboricola", "family": "Araliaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 17, "name": "Phong ba", "other": "", "scientific": "Scaevola taccada", "family": "Goodeniaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 18, "name": "Sơn liễu", "other": "", "scientific": "Breynia disticha", "family": "Phyllanthaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 19, "name": "Thanh táo xanh", "other": "", "scientific": "Duranta erecta green form", "family": "Verbenaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 20, "name": "Thiên môn đông", "other": "", "scientific": "Asparagus densiflorus", "family": "Asparagaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 21, "name": "Thủy trúc", "other": "", "scientific": "Cyperus alternifolius", "family": "Cyperaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 22, "name": "Trầu bà Nam Mỹ", "other": "", "scientific": "Monstera deliciosa", "family": "Araceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 23, "name": "Trầu bà thanh xuân", "other": "", "scientific": "Philodendron xanadu", "family": "Araceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 24, "name": "Tróc bạc", "other": "", "scientific": "Tradescantia spathacea", "family": "Commelinaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 25, "name": "Tùng Nam Mỹ", "other": "", "scientific": "Podocarpus macrophyllus", "family": "Podocarpaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 26, "name": "Thiên niên kiện", "other": "", "scientific": "Homalomena occulta (Lour.) Schott", "family": "Họ Ráy (Araceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 27, "name": "Huỳnh liên", "other": "", "scientific": "Tecoma stans (L.) Juss. ex Kunth", "family": "Họ Núc nác (Bignoniaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 28, "name": "Bạch tạng", "other": "", "scientific": "Cordia latifolia Roxb.", "family": "Họ Vòi voi (Boraginaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 29, "name": "Tùng búp", "other": "", "scientific": "Juniperus chinensis L.", "family": "Họ Hoàng đàn (Cupressaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 30, "name": "Tùng bách tán", "other": "", "scientific": "Araucaria heterophylla (đồng danh: Araucaria excelsa)", "family": "Họ Bách tán (Araucariaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 31, "name": "Hồng lộc", "other": "", "scientific": "Syzygium campanulatum (thường dùng), đồng danh Syzygium oleinum", "family": "Họ Sim (Myrtaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "II. CÂY LÁ MÀU -ĐƯỜNG VIỀN"}, {"stt": 1, "name": "Cỏ lá gừng", "other": "", "scientific": "Axonopus compressus", "family": "Poaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "III. CỎ THẢM"}, {"stt": 2, "name": "Cỏ mây", "other": "", "scientific": "Zoysia matrella", "family": "Poaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "III. CỎ THẢM"}, {"stt": 3, "name": "Cỏ nhung Nhật", "other": "", "scientific": "Zoysia japonica", "family": "Poaceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "III. CỎ THẢM"}, {"stt": 4, "name": "Cúc biển", "other": "", "scientific": "Wedelia trilobata", "family": "Asteraceae", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "III. CỎ THẢM"}, {"stt": 5, "name": "Cỏ lá Gừng thái", "other": "", "scientific": "Axonopus compressus (Sw.) P.Beauv.", "family": "Họ Hòa thảo (Poaceae)", "group": "B. CÂY HOA BỤI - THẢM CỎ", "subcategory": "III. CỎ THẢM"}]</script>
-<script>
-(()=>{
- const data=JSON.parse(document.getElementById('sgc-tree-data').textContent);
- const search=document.getElementById('treeSearch'), group=document.getElementById('treeGroup'), sub=document.getElementById('treeSubgroup');
- const body=document.getElementById('treeTableBody');
- const clean=s=>(s||'').toLocaleLowerCase('vi');
- const unique=a=>[...new Set(a.filter(Boolean))];
- const groups=unique(data.map(x=>x.group));
- groups.forEach(g=>group.add(new Option(g,g)));
- const allSubs=unique(data.map(x=>x.subcategory));
- function updateSub(){
-  const selected=group.value;
-  const subs=unique(data.filter(x=>!selected||x.group===selected).map(x=>x.subcategory));
-  sub.innerHTML='<option value="">Tất cả phân nhóm</option>';
-  subs.forEach(s=>sub.add(new Option(s,s)));
-  render();
- }
- function render(){
-  const q=clean(search.value),g=group.value,s=sub.value;
-  const rows=data.filter(x=>(!g||x.group===g)&&(!s||x.subcategory===s)&&
-    [x.name,x.other,x.scientific,x.family,x.group,x.subcategory].some(v=>clean(v).includes(q)));
-  body.innerHTML=rows.length?rows.map(x=>`<tr>
-   <td>${x.stt}</td><td>${esc(x.name)}</td><td>${esc(x.other)||'—'}</td>
-   <td>${esc(x.scientific)||'—'}</td><td>${esc(x.family)||'—'}</td>
-   <td><span class="tree-group-pill">${esc(x.subcategory||x.group)}</span></td>
-  </tr>`).join(''):'<tr><td class="tree-empty" colspan="6">Không tìm thấy chủng loại phù hợp với điều kiện tra cứu.</td></tr>';
-  document.getElementById('treeShown').textContent=rows.length;
-  document.getElementById('treeResultText').textContent=`Đang hiển thị ${rows.length} / ${data.length} chủng loại`;
- }
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- document.getElementById('treeFamilyCount').textContent=unique(data.map(x=>x.family)).length;
- document.getElementById('treeGroupCount').textContent=unique(data.map(x=>x.subcategory)).length;
- search.addEventListener('input',render);group.addEventListener('change',updateSub);sub.addEventListener('change',render);
- document.getElementById('treeReset').addEventListener('click',()=>{search.value='';group.value='';updateSub();});
- render();
-})();
-</script>
-<section class="section" id="projects">
- <div class="section-head"><div><div class="kicker">03 / Construction Portfolio</div><h2>Các dự án thi công</h2><p class="section-desc">Theo dõi danh mục dự án, giai đoạn triển khai và các thông tin phối hợp chính.</p></div><div class="search-strip"><input id="projectSearch" placeholder="Tìm tên dự án..." aria-label="Tìm dự án"><button onclick="filterItems('projectSearch','.project-card')" aria-label="Tìm">⌕</button></div></div>
- <div class="project-list" id="projectList">
-  <article class="project project-card"><div class="project-thumb">⌂</div><div><h4>Dự án cảnh quan 01</h4><p>Địa điểm: —　|　Hạng mục: Thi công cảnh quan</p></div><span class="status">ĐANG TRIỂN KHAI</span></article>
-  <article class="project project-card"><div class="project-thumb">♧</div><div><h4>Dự án cảnh quan 02</h4><p>Địa điểm: —　|　Hạng mục: Cây xanh & hạ tầng cảnh quan</p></div><span class="status">CHUẨN BỊ</span></article>
-  <article class="project project-card"><div class="project-thumb">✿</div><div><h4>Dự án cảnh quan 03</h4><p>Địa điểm: —　|　Hạng mục: Trồng cây & hoàn thiện</p></div><span class="status">THEO DÕI</span></article>
- </div>
- <p style="font-size:10px;color:var(--muted);margin-top:14px">Tên dự án, trạng thái và thông tin hiển thị hiện là nội dung minh họa; thay bằng dữ liệu chính thức của SGC khi vận hành.</p>
-</section>
-<section class="section" id="culture">
- <div class="section-head"><div><div class="kicker">04 / Sun Group Culture</div><h2>Tư tưởng văn hóa</h2><p class="section-desc">Ghi nhận hoạt động nội bộ, chương trình văn hóa và những câu chuyện lan tỏa giá trị chung.</p></div><a class="text-link" href="#contact">XEM HOẠT ĐỘNG →</a></div>
- <div class="activity-grid">
-  <article class="activity"><div class="date">VĂN HÓA DOANH NGHIỆP</div><h4>Học tập & lan tỏa văn hóa</h4><p>Chương trình đào tạo, tìm hiểu giá trị cốt lõi và thực hành văn hóa trong công việc.</p></article>
-  <article class="activity"><div class="date">HOẠT ĐỘNG NỘI BỘ</div><h4>Gắn kết đội ngũ</h4><p>Các hoạt động tập thể, phong trào thi đua và xây dựng môi trường làm việc tích cực.</p></article>
-  <article class="activity"><div class="date">TRÁCH NHIỆM CỘNG ĐỒNG</div><h4>Vì môi trường xanh</h4><p>Hoạt động trồng cây, chăm sóc cảnh quan và các chương trình vì cộng đồng.</p></article>
- </div>
-</section>
-</main>
-<footer class="footer" id="contact"><div class="footer-inner"><div><strong>SUN GREEN · DESIGN SERVICE</strong><p>Phòng Thiết kế Dịch vụ — Công ty TNHH Kiến trúc Cảnh quan Sun Green</p></div><small>INTERNAL INFORMATION PORTAL · SGC</small></div></footer>
-
-<div class="admin-overlay" id="adminLogin" role="dialog" aria-modal="true" aria-label="Đăng nhập quản trị">
- <div class="login-box">
-  <h3>Đăng nhập Admin</h3><p>Nhập mật khẩu để mở công cụ quản trị nội dung SGC.</p>
-  <input id="adminPassword" type="password" placeholder="Mật khẩu quản trị" autocomplete="current-password">
-  <div class="login-error" id="loginError"></div>
-  <div class="login-actions"><button class="admin-btn admin-save" onclick="verifyAdmin()">ĐĂNG NHẬP</button><button class="admin-btn admin-secondary" onclick="closeAdminLogin()">HỦY</button></div>
- </div>
-</div>
-<div class="admin-overlay" id="adminEditor" role="dialog" aria-modal="true" aria-label="Bảng quản trị">
- <div class="admin-dialog">
-  <div class="admin-head"><div><h3>⚙ Quản trị nội dung SGC</h3><p>Cập nhật số liệu và cấu hình hiển thị trên website</p></div><button class="admin-close" onclick="closeAdminEditor()">×</button></div>
-  <div class="admin-body">
-   <div class="admin-note"><b>Lưu ý:</b> Dữ liệu được lưu trên trình duyệt đang sử dụng (localStorage), chưa đồng bộ cho người dùng khác. Mật khẩu đặt trong mã HTML chỉ là lớp khóa giao diện, không phải bảo mật máy chủ. Không dùng cho dữ liệu mật hoặc môi trường công khai.</div>
-   <div class="admin-block"><h4>1. Số liệu kế hoạch ngân sách</h4><div class="admin-fields">
-    <div class="admin-field"><label>Ngân sách kế hoạch</label><input id="aBudget0" placeholder="Ví dụ: 12,5 tỷ"></div>
-    <div class="admin-field"><label>Đã thực hiện</label><input id="aBudget1" placeholder="Ví dụ: 8,2 tỷ"></div>
-    <div class="admin-field"><label>Tỷ lệ thực hiện</label><input id="aBudget2" placeholder="Ví dụ: 65%"></div>
-    <div class="admin-field"><label>Số hạng mục</label><input id="aBudget3" placeholder="Ví dụ: 24"></div>
-   </div></div>
-   <div class="admin-block"><h4>2. Chỉ số khối lượng cây xanh</h4><div class="admin-fields">
-    <div class="admin-field"><label>Tổng dự án</label><input id="aTree0" placeholder="Ví dụ: 12"></div>
-    <div class="admin-field"><label>Cây bóng mát</label><input id="aTree1" placeholder="Ví dụ: 3.250 cây"></div>
-    <div class="admin-field"><label>Cây bụi & thảm</label><input id="aTree2" placeholder="Ví dụ: 45.000 cây"></div>
-    <div class="admin-field"><label>Cỏ & phủ nền</label><input id="aTree3" placeholder="Ví dụ: 18.500 m²"></div>
-   </div></div>
-   <div class="admin-block"><h4>3. Danh mục dự án thi công (JSON)</h4><div class="admin-field"><label>Mỗi dự án gồm: name, detail, status</label><textarea id="aProjects" spellcheck="false"></textarea></div></div>
-   <div class="admin-block"><h4>4. Hoạt động tư tưởng văn hóa (JSON)</h4><div class="admin-field"><label>Mỗi hoạt động gồm: category, title, description</label><textarea id="aCulture" spellcheck="false"></textarea></div></div>
-   <div class="admin-block"><h4>5. Tùy chỉnh hiển thị phân hệ</h4><div class="admin-switches">
-    <label><input type="checkbox" id="showBudget"> Kế hoạch ngân sách</label>
-    <label><input type="checkbox" id="showTrees"> Khối lượng cây xanh</label>
-    <label><input type="checkbox" id="showProjects"> Các dự án thi công</label>
-    <label><input type="checkbox" id="showCulture"> Tư tưởng văn hóa</label>
-   </div></div>
-   <div class="admin-actions"><button class="admin-btn admin-secondary" onclick="resetAdminData()">Khôi phục mặc định</button><button class="admin-btn admin-save" onclick="saveAdminData()">LƯU & CẬP NHẬT WEBSITE</button></div>
-  </div>
- </div>
-</div>
-
-<div class="toast" id="toast">Không tìm thấy nội dung phù hợp.</div>
-<script>
-function filterItems(inputId, selector){
- const q=document.getElementById(inputId).value.trim().toLocaleLowerCase('vi');
- const items=[...document.querySelectorAll(selector)];
- let count=0;
- items.forEach(el=>{const show=el.innerText.toLocaleLowerCase('vi').includes(q);el.style.display=show?'':'none';if(show)count++;});
- if(!count) showToast('Không tìm thấy nội dung phù hợp.');
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1d2420; --fg:#e8ece9; --muted:#97a39b; --line:#2f3833;
+  --accent:#5fb98a; --accent-fg:#0d1f16; --accent-soft:#1e3328;
+  --warn:#f0b35a; --warn-soft:#3a2d17; --bad:#f08a80; --track:#2b342f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1d2420; --fg:#e8ece9; --muted:#97a39b; --line:#2f3833;
+  --accent:#5fb98a; --accent-fg:#0d1f16; --accent-soft:#1e3328;
+  --warn:#f0b35a; --warn-soft:#3a2d17; --bad:#f08a80; --track:#2b342f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding-block:22px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0;font-size:13px}
+.overall{display:flex;gap:20px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.tools .btn{padding:5px 10px;font-size:12.5px}
+.stat{min-width:0}
+.stat b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:thin}
+nav.tabs button{flex:none;font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  padding:7px 12px;border-radius:6px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.group{margin-top:18px}
+.ghead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.ghead h2{margin:0;font-size:16px;font-weight:600}
+.ghead .meta{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,1.6fr) auto;gap:6px 16px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.name{min-width:0}
+.name .t{font-weight:500;overflow-wrap:anywhere}
+.name .s{font-size:12px;color:var(--muted)}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px;font-weight:500;white-space:nowrap}
+.nums{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:0}
+.nums b{color:var(--fg);font-weight:600}
+.prog{min-width:0}
+.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.pct{font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px;display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.pct b{color:var(--fg)}
+.late{color:var(--bad)} .soon{color:var(--warn)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:7px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.danger{background:transparent;border-color:var(--line);color:var(--bad);padding:3px 8px;font-weight:500;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.empty,.note{color:var(--muted);padding:18px 14px}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+.log{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.logwrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.log th,.log td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.log th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-top:0}
+.log td.r,.log th.r{text-align:right}
+/* side sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20}
+.sheet{position:fixed;z-index:21;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;overflow-y:auto;gap:14px}
+.sheet h3{margin:0;font-size:17px}
+.sheet label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.sheet input,.sheet textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .hist{border-top:1px solid var(--line);padding-top:10px}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hrow .n{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.msg{font-size:13px;min-height:18px}
+.msg.err{color:var(--bad)}
+@media (max-width:640px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .nums{grid-column:1/-1;order:3}
+  .row .prog{grid-column:1/-1;order:4}
 }
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-document.querySelectorAll('.search-strip input').forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')input.nextElementSibling.click()}));
-document.querySelector('.menu-btn').addEventListener('click',()=>{const m=document.querySelector('.mobile-menu');m.style.display=m.style.display==='block'?'none':'block'});
-document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-menu').style.display='none'));
-</script>
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style></head><body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tiến độ thi công PLG</h1>
+      <p class="sub" id="today"></p>
+    </div>
+    <div class="overall" id="overall"></div>
+    <div class="tools"><button class="btn ghost" id="bCsv">Xuất bảng tiến độ (CSV)</button><button class="btn ghost" id="bJson">Sao lưu</button><button class="btn ghost" id="bImp">Nhập sao lưu</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Tuyến thi công"></nav>
+  <main id="main"><div class="note">Đang tải dữ liệu…</div></main>
+</div>
+<div id="sheetHost"></div>
 
 <script>
 (function(){
- const KEY='sgc_design_service_admin_v1';
- const defaults={
-  budget:['—','—','—%','—'], trees:['—','—','—','—'],
-  projects:[
-   {name:'Dự án cảnh quan 01',detail:'Địa điểm: — | Hạng mục: Thi công cảnh quan',status:'ĐANG TRIỂN KHAI'},
-   {name:'Dự án cảnh quan 02',detail:'Địa điểm: — | Hạng mục: Cây xanh & hạ tầng cảnh quan',status:'CHUẨN BỊ'},
-   {name:'Dự án cảnh quan 03',detail:'Địa điểm: — | Hạng mục: Trồng cây & hoàn thiện',status:'THEO DÕI'}
-  ],
-  culture:[
-   {category:'VĂN HÓA DOANH NGHIỆP',title:'Học tập & lan tỏa văn hóa',description:'Chương trình đào tạo, tìm hiểu giá trị cốt lõi và thực hành văn hóa trong công việc.'},
-   {category:'HOẠT ĐỘNG NỘI BỘ',title:'Gắn kết đội ngũ',description:'Các hoạt động tập thể, phong trào thi đua và xây dựng môi trường làm việc tích cực.'},
-   {category:'TRÁCH NHIỆM CỘNG ĐỒNG',title:'Vì môi trường xanh',description:'Hoạt động trồng cây, chăm sóc cảnh quan và các chương trình vì cộng đồng.'}
-  ],
-  visibility:{budget:true,trees:true,projects:true,culture:true}
- };
- let current=structuredClone(defaults);
- const $=id=>document.getElementById(id);
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function read(){try{const raw=localStorage.getItem(KEY);if(raw)current={...structuredClone(defaults),...JSON.parse(raw)};}catch(e){current=structuredClone(defaults)}}
- function apply(){
-  const budget=document.querySelectorAll('#budget .stat-value');
-  const trees=document.querySelectorAll('#trees .stat-value');
-  current.budget.forEach((v,i)=>{if(budget[i])budget[i].textContent=v||'—'});
-  current.trees.forEach((v,i)=>{if(trees[i])trees[i].textContent=v||'—'});
-  const projectList=$('projectList');
-  if(projectList)projectList.innerHTML=current.projects.map(p=>`<article class="project project-card"><div class="project-thumb">⌂</div><div><h4>${esc(p.name)}</h4><p>${esc(p.detail)}</p></div><span class="status">${esc(p.status)}</span></article>`).join('');
-  const activityGrid=document.querySelector('#culture .activity-grid');
-  if(activityGrid)activityGrid.innerHTML=current.culture.map(c=>`<article class="activity"><div class="date">${esc(c.category)}</div><h4>${esc(c.title)}</h4><p>${esc(c.description)}</p></article>`).join('');
-  [['budget','budget'],['trees','trees'],['projects','projects'],['culture','culture']].forEach(([section,key])=>{
-    const el=document.getElementById(section);if(el)el.style.display=current.visibility[key]?'':'none';
-  });
- }
- function fillEditor(){
-  current.budget.forEach((v,i)=>$('aBudget'+i).value=v==='—'||v==='—%'?'':v);
-  current.trees.forEach((v,i)=>$('aTree'+i).value=v==='—'?'':v);
-  $('aProjects').value=JSON.stringify(current.projects,null,2);
-  $('aCulture').value=JSON.stringify(current.culture,null,2);
-  $('showBudget').checked=current.visibility.budget;
-  $('showTrees').checked=current.visibility.trees;
-  $('showProjects').checked=current.visibility.projects;
-  $('showCulture').checked=current.visibility.culture;
- }
- window.openAdminLogin=()=>{$('adminLogin').classList.add('show');$('adminPassword').value='';$('loginError').textContent='';setTimeout(()=>$('adminPassword').focus(),50)};
- window.closeAdminLogin=()=>$('adminLogin').classList.remove('show');
- window.verifyAdmin=()=>{
-  if($('adminPassword').value==='admin'){window.closeAdminLogin();fillEditor();$('adminEditor').classList.add('show');}
-  else $('loginError').textContent='Mật khẩu không đúng. Vui lòng thử lại.';
- };
- window.closeAdminEditor=()=>$('adminEditor').classList.remove('show');
- window.saveAdminData=()=>{
-  try{
-   const projects=JSON.parse($('aProjects').value);
-   const culture=JSON.parse($('aCulture').value);
-   if(!Array.isArray(projects)||!Array.isArray(culture))throw new Error('Dữ liệu dự án và văn hóa phải là JSON dạng mảng.');
-   if(projects.some(x=>!x.name||!x.detail||!x.status))throw new Error('Mỗi dự án cần có name, detail, status.');
-   if(culture.some(x=>!x.category||!x.title||!x.description))throw new Error('Mỗi hoạt động cần có category, title, description.');
-   current={
-    budget:[0,1,2,3].map(i=>$('aBudget'+i).value.trim()||['—','—','—%','—'][i]),
-    trees:[0,1,2,3].map(i=>$('aTree'+i).value.trim()||'—'),
-    projects,culture,
-    visibility:{budget:$('showBudget').checked,trees:$('showTrees').checked,projects:$('showProjects').checked,culture:$('showCulture').checked}
-   };
-   localStorage.setItem(KEY,JSON.stringify(current));apply();window.closeAdminEditor();showToast('Đã lưu và cập nhật nội dung trên trình duyệt này.');
-  }catch(err){alert('Không thể lưu dữ liệu: '+err.message);}
- };
- window.resetAdminData=()=>{
-  if(!confirm('Khôi phục dữ liệu mặc định? Dữ liệu đã lưu trên trình duyệt sẽ bị ghi đè.'))return;
-  current=structuredClone(defaults);localStorage.removeItem(KEY);fillEditor();apply();showToast('Đã khôi phục dữ liệu mặc định.');
- };
- $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')window.verifyAdmin()});
- ['adminLogin','adminEditor'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)e.currentTarget.classList.remove('show')}));
- read();apply();
+  var GROUPS=[['all','Tất cả'],['dt975-p1','DT975 - P1'],['dt975-p2','DT975 - P2'],['dt975-p3','DT975 - P3'],['apec-dt975','Đại lộ APEC - DT975'],['dt975-dt973','Đại lộ APEC - DT975-DT973'],['log','Nhật ký']];
+  var CATS=['Công','Mặt bằng','Cây lớn','Cây bụi tầm trung','Cây bụi thảm','Cỏ thảm'];
+  var db=null,items={},logs={},tab='all',loaded={items:false,logs:false},canWrite=true,sheetItem=null;
+  var nf=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
+  function fmt(n){return nf.format(Math.round((n||0)*10)/10)}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function dmy(s){var p=String(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''}
+  function h(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+    (kids||[]).forEach(function(c){if(c!=null)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+
+  var SEED={"items": {"i01": {"order": 1, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Công thực hiện", "owner": "Lợi, Liên", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i02": {"order": 2, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Chuẩn bị mặt bằng đất màu trồng cây (độ dày đất màu từ 40-50cm)", "owner": "Lợi, Liên", "unit": "m²", "plan": 38957.7, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i03": {"order": 3, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Chà là", "owner": "Lợi", "unit": "cây", "plan": 628, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i04": {"order": 4, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cây bụi tầm trung", "owner": "Liên", "unit": "cây", "plan": 62, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi tầm trung"}, "i05": {"order": 5, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cây bụi thảm (Bao gồm hoa giấy tàu điện)", "owner": "Liên", "unit": "m²", "plan": 34711.7, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i06": {"order": 6, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cỏ thảm", "owner": "Liên", "unit": "m²", "plan": 4246.0, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i07": {"order": 7, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Công thực hiện", "owner": "Trương", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i08": {"order": 8, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Trương", "unit": "m²", "plan": 207586.3, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i10": {"order": 10, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Chà là", "owner": "Trương", "unit": "cây", "plan": 62, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i11": {"order": 11, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Me tây", "owner": "Trương", "unit": "cây", "plan": 2230, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i12": {"order": 12, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Sứ trắng", "owner": "Trương", "unit": "cây", "plan": 274, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i13": {"order": 13, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cây bụi tầm trung", "owner": "Trương", "unit": "cây", "plan": 2127, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi tầm trung"}, "i14": {"order": 14, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cây bụi thảm (Bao gồm hoa giấy tàu điện)", "owner": "Trương", "unit": "m²", "plan": 190225.9, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i15": {"order": 15, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cỏ thảm", "owner": "Trương", "unit": "m²", "plan": 17360.3, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i16": {"order": 16, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Công thực hiện", "owner": "Điệp + Vân", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i17": {"order": 17, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Điệp + Vân", "unit": "m²", "plan": 32734, "deadline": "2026-12-31", "labor": false, "cat": "Mặt bằng"}, "i18": {"order": 18, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Chà là", "owner": "Vân", "unit": "cây", "plan": 377, "deadline": "2026-12-31", "labor": false, "cat": "Cây lớn"}, "i19": {"order": 19, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Me tây", "owner": "Vân", "unit": "cây", "plan": 278, "deadline": "2026-12-31", "labor": false, "cat": "Cây lớn"}, "i20": {"order": 20, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cây bụi tầm trung", "owner": "Điệp + Vân", "unit": "cây", "plan": 649, "deadline": "2026-12-31", "labor": false, "cat": "Cây bụi tầm trung"}, "i21": {"order": 21, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cây bụi thảm", "owner": "Điệp + Vân", "unit": "m²", "plan": 29114, "deadline": "2026-12-31", "labor": false, "cat": "Cây bụi thảm"}, "i22": {"order": 22, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cỏ thảm", "owner": "Điệp + Vân", "unit": "m²", "plan": 3620, "deadline": "2026-12-31", "labor": false, "cat": "Cỏ thảm"}, "i23": {"order": 23, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Công thực hiện", "owner": "Bùi Trung Tính", "unit": "công", "plan": null, "deadline": "2027-04-30", "labor": true, "cat": "Công"}, "i24": {"order": 24, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 29961.7, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i25": {"order": 25, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chà là Ấn", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 532, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i26": {"order": 26, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Dừa", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 20, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i27": {"order": 27, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Lộc vừng", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 14, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i28": {"order": 28, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chuông vàng", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 12, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i29": {"order": 29, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cây bàng (*)", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 12, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i30": {"order": 30, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Lim xẹt", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 7, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i31": {"order": 31, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cây bụi thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 21780.8, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i32": {"order": 32, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cỏ thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 8180.9, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i33": {"order": 33, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Chà là Ấn", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 408, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i34": {"order": 34, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Cây bụi thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 17253.5, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i35": {"order": 35, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Cỏ thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 1291.1, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i36": {"order": 36, "name": "Công thực hiện", "unit": "công", "plan": null, "labor": true, "cat": "Công", "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "owner": "Bùi Trung Tính", "deadline": "2027-04-30"}, "i37": {"order": 37, "name": "Chuẩn bị mặt bằng đất màu trồng cây", "unit": "m²", "plan": 18544.6, "labor": false, "cat": "Mặt bằng", "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "owner": "Bùi Trung Tính", "deadline": "2027-04-30"}}, "logs": {"l001": {"item": "i01", "date": "2026-12-17", "qty": 8, "note": ""}, "l002": {"item": "i02", "date": "2026-12-16", "qty": 1000, "note": "Lũy kế đến 16/12/2026"}, "l003": {"item": "i02", "date": "2026-12-17", "qty": 340, "note": ""}, "l004": {"item": "i03", "date": "2026-12-16", "qty": 50, "note": "Lũy kế đến 16/12/2026"}, "l005": {"item": "i05", "date": "2026-12-16", "qty": 502.1, "note": "Lũy kế đến 16/12/2026"}, "l006": {"item": "i07", "date": "2026-12-16", "qty": 40, "note": "Lũy kế đến 16/12/2026"}, "l007": {"item": "i07", "date": "2026-12-17", "qty": 5, "note": ""}, "l008": {"item": "i08", "date": "2026-12-16", "qty": 600, "note": "Lũy kế đến 16/12/2026"}, "l009": {"item": "i11", "date": "2026-12-16", "qty": 921, "note": "Lũy kế đến 16/12/2026"}, "l010": {"item": "i14", "date": "2026-12-16", "qty": 666.7, "note": "Lũy kế đến 16/12/2026"}, "l011": {"item": "i16", "date": "2026-12-16", "qty": 79, "note": "Lũy kế đến 16/12/2026"}, "l012": {"item": "i16", "date": "2026-12-17", "qty": 79, "note": ""}, "l013": {"item": "i17", "date": "2026-12-16", "qty": 2000, "note": "Lũy kế đến 16/12/2026"}, "l014": {"item": "i17", "date": "2026-12-17", "qty": 560, "note": ""}, "l015": {"item": "i18", "date": "2026-12-16", "qty": 270, "note": "Lũy kế đến 16/12/2026"}, "l016": {"item": "i18", "date": "2026-12-17", "qty": 10, "note": ""}, "l017": {"item": "i19", "date": "2026-12-16", "qty": 220, "note": "Lũy kế đến 16/12/2026"}, "l018": {"item": "i21", "date": "2026-12-16", "qty": 2000, "note": "Lũy kế đến 16/12/2026"}, "l019": {"item": "i21", "date": "2026-12-17", "qty": 60, "note": ""}, "l020": {"item": "i23", "date": "2026-12-16", "qty": 80, "note": "Lũy kế đến 16/12/2026"}, "l021": {"item": "i23", "date": "2026-12-17", "qty": 50, "note": ""}, "l022": {"item": "i24", "date": "2026-12-17", "qty": 500, "note": ""}, "l023": {"item": "i25", "date": "2026-12-16", "qty": 53, "note": "Lũy kế đến 16/12/2026"}, "l024": {"item": "i31", "date": "2026-12-16", "qty": 538.2, "note": "Lũy kế đến 16/12/2026"}, "l025": {"item": "i31", "date": "2026-12-17", "qty": 200, "note": ""}}};
+  var KEY='plg-tien-do-v1',mem=null;
+  function loadStore(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.items&&o.logs)return o}}catch(e){}return JSON.parse(JSON.stringify(SEED))}
+  function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){return false}}
+  var store={
+    addLog:function(d){var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);mem.logs[id]=d;if(!saveStore())warn();logs=mem.logs;render();return Promise.resolve()},
+    delLog:function(id){delete mem.logs[id];if(!saveStore())warn();logs=mem.logs;render()}};
+  function warn(){var b=document.getElementById('banner');b.hidden=false;b.textContent='Trình duyệt không cho lưu dữ liệu. Bấm Sao lưu để tải file về trước khi đóng trang.'}
+  function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+  function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  document.getElementById('bCsv').onclick=function(){
+    var rows=[['Tuyến','Hạng mục','Phụ trách','Đơn vị','Kế hoạch','Đã thực hiện','Còn lại','Tiến độ %','Deadline']];
+    sortedItems('all').forEach(function(i){var d=doneOf(i._id),p=progOf(i);rows.push([i.groupName,i.name,i.owner,i.unit,i.plan==null?'':i.plan,Math.round(d*10)/10,i.plan?Math.max(Math.round((i.plan-d)*10)/10,0):'',p===null?'':Math.round(p*1000)/10,dmy(i.deadline)])});
+    download('tien-do-PLG-'+todayStr+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n'),'text/csv;charset=utf-8')};
+  document.getElementById('bJson').onclick=function(){download('sao-luu-tien-do-PLG-'+todayStr+'.json',JSON.stringify(mem,null,1),'application/json')};
+  document.getElementById('bImp').onclick=function(){document.getElementById('fImp').click()};
+  document.getElementById('fImp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var b=document.getElementById('banner');b.hidden=false;try{var o=JSON.parse(r.result);if(!o.items||!o.logs)throw 0;mem=o;saveStore();items=mem.items;logs=mem.logs;render();b.textContent='Đã nhập sao lưu '+f.name+'.'}catch(x){b.textContent='File sao lưu không hợp lệ.'}};r.readAsText(f);e.target.value=''};
+  var todayStr=iso(new Date());
+  document.getElementById('today').textContent='Hôm nay '+dmy(todayStr)+' · số liệu lưu trên trình duyệt này, nhớ bấm Sao lưu định kỳ';
+
+  function doneOf(id){var s=0;Object.keys(logs).forEach(function(k){var l=logs[k];if(l.item===id)s+=Number(l.qty)||0});return s}
+  function progOf(it){if(!it.plan)return null;return Math.min(doneOf(it.id)/it.plan,1)}
+  function sortedItems(g){
+    var gi=GROUPS.map(function(x){return x[0]});
+    return Object.keys(items).map(function(k){var o=items[k];o._id=k;return o}).filter(function(o){return g==='all'||o.group===g})
+      .sort(function(a,b){return gi.indexOf(a.group)-gi.indexOf(b.group)||CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||(a.order||0)-(b.order||0)})}
+  function avg(list){var p=list.map(progOf).filter(function(x){return x!==null});return p.length?p.reduce(function(a,b){return a+b},0)/p.length:0}
+  function daysLeft(d){if(!d)return null;return Math.round((new Date(d+'T00:00:00')-new Date(todayStr+'T00:00:00'))/864e5)}
+
+  function renderTabs(){
+    var t=document.getElementById('tabs');t.textContent='';
+    GROUPS.forEach(function(g){t.appendChild(h('button',{role:'tab','aria-selected':String(tab===g[0]),text:g[1],onclick:function(){tab=g[0];render()}}))})}
+
+  function renderOverall(){
+    var all=sortedItems('all'),box=document.getElementById('overall');box.textContent='';
+    var todayQty=0;Object.keys(logs).forEach(function(k){if(logs[k].date===todayStr)todayQty++});
+    var cong=0;all.forEach(function(i){if(i.labor)cong+=doneOf(i._id)});
+    [[Math.round(avg(all)*1000)/10+'%','tiến độ chung'],[String(all.filter(function(i){return !i.labor}).length),'hạng mục'],[fmt(cong),'công đã ghi'],[String(todayQty),'lượt cập nhật hôm nay']]
+      .forEach(function(s){box.appendChild(h('div',{class:'stat'},[h('b',{text:s[0]}),h('span',{text:s[1]})]))})}
+
+  function rowFor(it){
+    var done=doneOf(it._id),p=progOf(it),dl=daysLeft(it.deadline),left=it.plan?Math.max(it.plan-done,0):null;
+    var sub=[h('span',{class:'chip',text:it.cat})];
+    if(it.owner)sub.push(it.owner);
+    var nums=it.labor?[h('span',{},['Đã ghi ',h('b',{text:fmt(done)+' công'})])]
+      :[h('span',{},['Kế hoạch ',h('b',{text:fmt(it.plan)+' '+it.unit})]),h('br'),h('span',{},['Đã làm ',h('b',{text:fmt(done)}),' · còn ',h('b',{text:fmt(left)})])];
+    var prog;
+    if(p===null)prog=h('div',{class:'prog'},[h('div',{class:'pct'},['Không có kế hoạch'])]);
+    else{
+      var d=null;if(dl!==null&&p<1)d=h('span',{class:dl<0?'late':dl<=14?'soon':'',text:dl<0?'Quá hạn '+(-dl)+' ngày':'Còn '+dl+' ngày'});
+      prog=h('div',{class:'prog'},[h('div',{class:'bar',role:'progressbar','aria-valuenow':String(Math.round(p*100)),'aria-valuemin':'0','aria-valuemax':'100'},[h('i',{style:'width:'+(p*100)+'%'})]),
+        h('div',{class:'pct'},[h('b',{text:(Math.round(p*1000)/10)+'%'}),d])])}
+    return h('div',{class:'row'},[h('div',{class:'name'},[h('div',{class:'t',text:it.name}),h('div',{class:'s'},sub)]),h('div',{class:'nums'},nums),prog,
+      h('button',{class:'btn',text:'Cập nhật',onclick:function(){openSheet(it._id)}})])}
+
+  function renderMain(){
+    var m=document.getElementById('main');m.textContent='';
+    if(!loaded.items||!loaded.logs){m.appendChild(h('div',{class:'note',text:'Đang tải dữ liệu…'}));return}
+    if(tab==='log')return renderLog(m);
+    var groups=tab==='all'?GROUPS.slice(1,6):GROUPS.filter(function(g){return g[0]===tab});
+    var any=false;
+    groups.forEach(function(g){
+      var list=sortedItems(g[0]);if(!list.length)return;any=true;
+      var cong=0;list.forEach(function(i){if(i.labor)cong+=doneOf(i._id)});
+      m.appendChild(h('section',{class:'group'},[
+        h('div',{class:'ghead'},[h('h2',{text:g[1]}),h('div',{class:'meta',text:'Tiến độ '+(Math.round(avg(list)*1000)/10)+'% · '+fmt(cong)+' công'})]),
+        h('div',{class:'list'},list.map(rowFor))]))});
+    if(!any)m.appendChild(h('div',{class:'empty',text:'Chưa có hạng mục nào. Dữ liệu sẽ hiện ở đây khi được thêm vào.'}))}
+
+  function renderLog(m){
+    var rows=Object.keys(logs).map(function(k){var l=logs[k];l._id=k;return l}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b._id).localeCompare(String(a._id))});
+    if(!rows.length){m.appendChild(h('div',{class:'empty',text:'Chưa có lượt cập nhật nào. Bấm “Cập nhật” ở một hạng mục để ghi khối lượng ngày.'}));return}
+    var tb=h('tbody');rows.forEach(function(l){var it=items[l.item]||{};
+      tb.appendChild(h('tr',{},[h('td',{text:dmy(l.date)}),h('td',{text:(it.groupName||'')}),h('td',{text:it.name||'(đã xóa)'}),h('td',{class:'r',text:fmt(l.qty)+' '+(it.unit||'')}),h('td',{text:l.note||''})]))});
+    m.appendChild(h('div',{class:'logwrap'},[h('table',{class:'log'},[h('thead',{},[h('tr',{},[h('th',{text:'Ngày'}),h('th',{text:'Tuyến'}),h('th',{text:'Hạng mục'}),h('th',{class:'r',text:'Khối lượng'}),h('th',{text:'Ghi chú'})])]),tb])]))}
+
+  function render(){renderTabs();renderOverall();renderMain();if(sheetItem)refreshHistory()}
+
+  /* side sheet: form stays put while data refreshes; only the history list is rebuilt */
+  var histBox=null,msgBox=null;
+  function closeSheet(){sheetItem=null;histBox=null;msgBox=null;document.getElementById('sheetHost').textContent=''}
+  function openSheet(id){
+    sheetItem=id;var it=items[id],host=document.getElementById('sheetHost');host.textContent='';
+    var date=h('input',{type:'date',id:'f-date',value:todayStr}),qty=h('input',{type:'number',id:'f-qty',inputmode:'decimal',step:'any',min:'0',placeholder:'0'}),note=h('textarea',{id:'f-note',rows:'2',placeholder:'Vị trí, đội thi công…'});
+    msgBox=h('div',{class:'msg','aria-live':'polite'});histBox=h('div',{class:'hist'});
+    var save=h('button',{class:'btn',text:'Lưu khối lượng',onclick:function(){
+      var q=parseFloat(qty.value);
+      if(!(q>0)){setMsg('Nhập khối lượng lớn hơn 0.',true);return}
+      if(!date.value){setMsg('Chọn ngày thi công.',true);return}
+      save.disabled=true;
+      store.addLog({item:id,date:date.value,qty:q,note:note.value.trim()}).then(function(){qty.value='';note.value='';setMsg('Đã lưu '+fmt(q)+' '+it.unit+' ngày '+dmy(date.value)+'.',false);save.disabled=false})
+        .catch(function(){setMsg('Không lưu được. Tài khoản cần quyền chỉnh sửa trang này.',true);save.disabled=false})}});
+    host.appendChild(h('div',{class:'scrim',onclick:closeSheet}));
+    host.appendChild(h('aside',{class:'sheet',role:'dialog','aria-label':'Cập nhật khối lượng'},[
+      h('div',{},[h('h3',{text:it.name}),h('div',{class:'sub',text:it.groupName+(it.owner?' · '+it.owner:'')+' · đơn vị: '+it.unit})]),
+      h('div',{class:'two'},[h('div',{},[h('label',{for:'f-date',text:'Ngày'}),date]),h('div',{},[h('label',{for:'f-qty',text:'Khối lượng ('+it.unit+')'}),qty])]),
+      h('div',{},[h('label',{for:'f-note',text:'Ghi chú'}),note]),
+      h('div',{},[save,' ',h('button',{class:'btn ghost',text:'Đóng',onclick:closeSheet})]),msgBox,histBox]));
+    refreshHistory();qty.focus()}
+  function setMsg(t,err){if(msgBox){msgBox.textContent=t;msgBox.className='msg'+(err?' err':'')}}
+  function refreshHistory(){
+    if(!histBox||!sheetItem)return;histBox.textContent='';var it=items[sheetItem]||{};
+    var rows=Object.keys(logs).map(function(k){var l=logs[k];l._id=k;return l}).filter(function(l){return l.item===sheetItem}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+    histBox.appendChild(h('div',{class:'sub',text:'Đã ghi '+fmt(doneOf(sheetItem))+' '+(it.unit||'')+(it.plan?' / '+fmt(it.plan):'')}));
+    if(!rows.length){histBox.appendChild(h('div',{class:'note',text:'Chưa có lượt ghi nào cho hạng mục này.'}));return}
+    rows.forEach(function(l){histBox.appendChild(h('div',{class:'hrow'},[h('div',{},[h('b',{text:fmt(l.qty)+' '+(it.unit||'')}),' · '+dmy(l.date),l.note?h('div',{class:'n',text:l.note}):null]),
+      h('button',{class:'btn danger',text:'Xóa',onclick:function(){store.delLog(l._id)}})]))})}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetItem)closeSheet()});
+
+  mem=loadStore();items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;render();
 })();
 </script>
-
-</body>
-</html>
+</body></html>
