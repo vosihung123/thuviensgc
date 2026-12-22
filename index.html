@@ -1920,7 +1920,8 @@
     }
 
     const DEFAULT_FIREBASE_URL = 'https://cap-nhat-tien-do-default-rtdb.firebaseio.com';
-    const FB_CONFIG_KEY = 'sun_greenops_fb_cfg_v1';
+    const ALT_FIREBASE_URL_SG = 'https://cap-nhat-tien-do-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const FB_CONFIG_KEY = 'sun_greenops_fb_cfg_v2';
     const SHARED_KEYS = ['users', 'projects', 'progressLogs', 'vehicles', 'bookings', 'notifications', 'issues'];
 
     function loadFirebaseConfig() {
@@ -1945,6 +1946,7 @@
     let fbLastRemoteHash = '';
     let fbPushInFlight = false;
     let fbStatus = 'connecting'; // 'online' | 'offline' | 'connecting'
+    let fbLastError = '';
 
     function updateFirebaseStatusUI(status, detail = '') {
       fbStatus = status;
@@ -1969,10 +1971,69 @@
       return payload;
     }
 
-    function buildFirebaseEndpoint() {
-      const base = (fbConfig.dbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
-      const node = (fbConfig.nodePath || 'sun_green_ops_v1').trim().replace(/^\/+|\/+$/g, '');
+    function buildFirebaseEndpoint(overrideBase) {
+      const base = (overrideBase || fbConfig.dbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      const node = (fbConfig.nodePath || 'plg_landscape_v3').trim().replace(/^\/+|\/+$/g, '');
       return `${base}/${node}.json`;
+    }
+
+    function explainFirebaseError(status, errMsg) {
+      if (status === 401 || status === 403) {
+        return `Lỗi ${status} (Permission Denied): Rules trên Firebase đang khóa quyền đọc/ghi. Vào Firebase Console → Realtime Database → Rules và mở quyền ".read": true, ".write": true cho nhánh "${fbConfig.nodePath}".`;
+      }
+      if (status === 404) {
+        return `Lỗi 404: Không tìm thấy database tại URL "${fbConfig.dbUrl}". Hãy thử nút chuyển sang vùng Singapore (.asia-southeast1.firebasedatabase.app).`;
+      }
+      if (status) return `Lỗi HTTP ${status}: ${errMsg || 'Không thể kết nối Firebase.'}`;
+      return `Lỗi kết nối mạng / CORS: ${errMsg || 'Không thể gửi yêu cầu tới Firebase (hãy kiểm tra lại Database URL hoặc thử mở file HTML trực tiếp ngoài trình duyệt).'}`;
+    }
+
+    async function fetchWithRegionFallback(method, bodyStr) {
+      const primaryUrl = (fbConfig.dbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      const candidates = [primaryUrl];
+      if (primaryUrl === DEFAULT_FIREBASE_URL) candidates.push(ALT_FIREBASE_URL_SG);
+      else if (primaryUrl === ALT_FIREBASE_URL_SG) candidates.push(DEFAULT_FIREBASE_URL);
+
+      let lastErr = null;
+      for (const base of candidates) {
+        const endpoint = buildFirebaseEndpoint(base);
+        try {
+          const opts = { method, cache: 'no-store' };
+          if (bodyStr !== undefined) {
+            opts.headers = { 'Content-Type': 'application/json' };
+            opts.body = bodyStr;
+          }
+          const res = await fetch(endpoint, opts);
+          if (res.ok) {
+            if (base !== primaryUrl) {
+              fbConfig.dbUrl = base;
+              saveFirebaseConfig(fbConfig);
+            }
+            return { ok: true, res, base };
+          }
+          const text = await res.text().catch(() => '');
+          lastErr = { status: res.status, message: text.slice(0, 120) };
+          // If permission denied, no need to retry another region
+          if (res.status === 401 || res.status === 403) break;
+        } catch (e) {
+          lastErr = { status: 0, message: e?.message || 'Failed to fetch' };
+        }
+      }
+      return { ok: false, error: lastErr || { status: 0, message: 'Không thể kết nối' } };
+    }
+
+    function updateFirebaseDiagBox() {
+      const box = document.getElementById('fbDiagBox');
+      if (!box) return;
+      if (fbStatus === 'online') {
+        box.className = 'text-[11px] rounded-2xl px-3.5 py-2.5 bg-spa-leafSoft text-spa-leaf border border-spa-leaf/25';
+        box.textContent = `Kết nối thành công tới: ${buildFirebaseEndpoint()}`;
+      } else if (fbLastError) {
+        box.className = 'text-[11px] rounded-2xl px-3.5 py-2.5 bg-rose-50 text-spa-scarlet border border-rose-200 leading-relaxed';
+        box.textContent = fbLastError;
+      } else {
+        box.className = 'hidden';
+      }
     }
 
     async function pushToFirebase(silent = true) {
@@ -1980,23 +2041,23 @@
       try {
         fbPushInFlight = true;
         const payload = getSharedPayload();
-        const res = await fetch(buildFirebaseEndpoint(), {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await fetchWithRegionFallback('PUT', JSON.stringify(payload));
+        if (!result.ok) {
+          fbLastError = explainFirebaseError(result.error.status, result.error.message);
+          updateFirebaseStatusUI('offline', result.error.status ? `Lỗi ${result.error.status}` : 'Chưa kết nối');
+          updateFirebaseDiagBox();
+          if (!silent) showToast(fbLastError, 'error');
+          return false;
+        }
         fbDirty = false;
+        fbLastError = '';
         fbLastRemoteHash = JSON.stringify(SHARED_KEYS.map(k => payload[k]));
         const now = new Date();
         const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
         updateFirebaseStatusUI('online', `Đã lưu ${hhmm}`);
+        updateFirebaseDiagBox();
         if (!silent) showToast('Đã đẩy dữ liệu lên Firebase Realtime thành công!');
         return true;
-      } catch (err) {
-        updateFirebaseStatusUI('offline', 'Lưu cục bộ');
-        if (!silent) showToast('Không thể ghi lên Firebase (kiểm tra URL hoặc Rules đọc/ghi).', 'warn');
-        return false;
       } finally {
         fbPushInFlight = false;
       }
@@ -2004,42 +2065,47 @@
 
     async function pullFromFirebase(silent = true) {
       if (!fbConfig.enabled || fbPushInFlight) return false;
-      try {
-        const res = await fetch(buildFirebaseEndpoint(), { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data || typeof data !== 'object') {
-          updateFirebaseStatusUI('online', 'Realtime đã kết nối');
-          await pushToFirebase(true);
-          return true;
-        }
-        const incoming = {};
-        SHARED_KEYS.forEach(k => {
-          if (Array.isArray(data[k])) incoming[k] = data[k];
-          else incoming[k] = state[k] || [];
-        });
-        const hash = JSON.stringify(SHARED_KEYS.map(k => incoming[k]));
-        updateFirebaseStatusUI('online', 'Realtime Firebase');
-        if (hash !== fbLastRemoteHash) {
-          fbLastRemoteHash = hash;
-          SHARED_KEYS.forEach(k => { state[k] = incoming[k]; });
-          if (!state.users.some(u => u.role === 'admin')) {
-            state.users.unshift({ id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] });
-          }
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          const activeTag = document.activeElement?.tagName;
-          const modalOpen = !document.getElementById('genericModal')?.classList.contains('hidden');
-          if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
-            renderApp();
-          }
-          if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!');
-        }
-        return true;
-      } catch (err) {
-        updateFirebaseStatusUI('offline', 'Lưu cục bộ');
-        if (!silent) showToast('Chưa kết nối được Firebase (dữ liệu đang lưu trên trình duyệt).', 'warn');
+      const result = await fetchWithRegionFallback('GET');
+      if (!result.ok) {
+        fbLastError = explainFirebaseError(result.error.status, result.error.message);
+        updateFirebaseStatusUI('offline', result.error.status ? `Lỗi ${result.error.status}` : 'Chưa kết nối');
+        updateFirebaseDiagBox();
+        if (!silent) showToast(fbLastError, 'error');
         return false;
       }
+      fbLastError = '';
+      const data = await result.res.json();
+      if (!data || typeof data !== 'object') {
+        updateFirebaseStatusUI('online', 'Realtime đã kết nối');
+        updateFirebaseDiagBox();
+        await pushToFirebase(true);
+        return true;
+      }
+      const incoming = {};
+      SHARED_KEYS.forEach(k => {
+        if (Array.isArray(data[k])) incoming[k] = data[k];
+        else incoming[k] = state[k] || [];
+      });
+      const hash = JSON.stringify(SHARED_KEYS.map(k => incoming[k]));
+      updateFirebaseStatusUI('online', 'Realtime Firebase');
+      updateFirebaseDiagBox();
+      if (hash !== fbLastRemoteHash) {
+        fbLastRemoteHash = hash;
+        SHARED_KEYS.forEach(k => { state[k] = incoming[k]; });
+        if (!state.users.some(u => u.role === 'admin')) {
+          state.users.unshift({ id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] });
+        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        const activeTag = document.activeElement?.tagName;
+        const modalOpen = !document.getElementById('genericModal')?.classList.contains('hidden');
+        if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+          renderApp();
+        }
+        if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!');
+      } else if (!silent) {
+        showToast('Dữ liệu trên máy đã khớp mới nhất với Firebase.');
+      }
+      return true;
     }
 
     function startFirebasePolling() {
@@ -3597,8 +3663,15 @@
               <input id="fbNodeInput" type="text" value="${escapeHtml(fbConfig.nodePath)}" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-spa-gold" />
             </div>
           </div>
+          <div id="fbDiagBox" class="${fbStatus === 'online' ? 'text-[11px] rounded-2xl px-3.5 py-2.5 bg-spa-leafSoft text-spa-leaf border border-spa-leaf/25' : fbLastError ? 'text-[11px] rounded-2xl px-3.5 py-2.5 bg-rose-50 text-spa-scarlet border border-rose-200 leading-relaxed' : 'hidden'}">
+            ${fbStatus === 'online' ? `Kết nối thành công tới: ${escapeHtml(buildFirebaseEndpoint())}` : escapeHtml(fbLastError)}
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[10px] text-spa-navy/50">Đặt Rules đọc/ghi phù hợp trên Firebase Console (cap-nhat-tien-do) để mọi thiết bị cập nhật trực tiếp.</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="fbUseUS" class="px-2.5 py-1 rounded-full border border-spa-sand bg-spa-ivory text-[10px] font-semibold text-spa-navy hover:border-spa-gold">Vùng US (.firebaseio.com)</button>
+              <button type="button" id="fbUseSG" class="px-2.5 py-1 rounded-full border border-spa-sand bg-spa-ivory text-[10px] font-semibold text-spa-navy hover:border-spa-gold">Vùng Singapore (.asia-southeast1)</button>
+              <button type="button" id="fbShowRulesBtn" class="px-2.5 py-1 rounded-full border border-spa-gold/40 bg-spa-goldSoft text-[10px] font-semibold text-spa-navy hover:opacity-90">Xem mẫu Rules</button>
+            </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="fbSaveBtn" class="px-3.5 py-1.5 rounded-full border border-spa-sand bg-spa-cream text-xs font-semibold text-spa-navy hover:border-spa-gold">Lưu cấu hình</button>
               <button type="button" id="fbPullBtn" class="px-3.5 py-1.5 rounded-full bg-spa-navy text-white text-xs font-semibold hover:opacity-90">Kéo dữ liệu về</button>
@@ -3662,6 +3735,46 @@
       });
       document.getElementById('fbPullBtn')?.addEventListener('click', () => pullFromFirebase(false));
       document.getElementById('fbPushBtn')?.addEventListener('click', () => pushToFirebase(false));
+      document.getElementById('fbUseUS')?.addEventListener('click', () => {
+        document.getElementById('fbUrlInput').value = DEFAULT_FIREBASE_URL;
+        fbConfig.dbUrl = DEFAULT_FIREBASE_URL;
+        saveFirebaseConfig(fbConfig);
+        pullFromFirebase(false);
+      });
+      document.getElementById('fbUseSG')?.addEventListener('click', () => {
+        document.getElementById('fbUrlInput').value = ALT_FIREBASE_URL_SG;
+        fbConfig.dbUrl = ALT_FIREBASE_URL_SG;
+        saveFirebaseConfig(fbConfig);
+        pullFromFirebase(false);
+      });
+      document.getElementById('fbShowRulesBtn')?.addEventListener('click', () => {
+        const node = (fbConfig.nodePath || 'plg_landscape_v3').trim();
+        const rulesJson = JSON.stringify({ rules: { [node]: { ".read": true, ".write": true } } }, null, 2);
+        openModal('Mẫu Rules cho Firebase Realtime Database', `
+          <div class="space-y-3 text-xs">
+            <p class="text-spa-navy/75 leading-relaxed">Mở <strong>Firebase Console → dự án cap-nhat-tien-do → Realtime Database → tab Rules</strong>, dán đoạn JSON bên dưới rồi bấm <strong>Publish</strong>:</p>
+            <pre id="rulesCodeBlock" class="p-3.5 rounded-2xl bg-spa-navy text-emerald-300 font-mono text-[11px] overflow-x-auto">${escapeHtml(rulesJson)}</pre>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="copyRulesBtn" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Sao chép Rules</button>
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Đóng</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('copyRulesBtn')?.addEventListener('click', () => {
+          try {
+            navigator.clipboard.writeText(rulesJson);
+            showToast('Đã sao chép Rules vào bộ nhớ tạm!');
+          } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = rulesJson;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Đã sao chép Rules!');
+          }
+        });
+      });
 
       document.getElementById('adminAddUserBtn')?.addEventListener('click', () => openUserModal());
       document.getElementById('resetToCleanBtn')?.addEventListener('click', () => {
