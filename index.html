@@ -116,7 +116,27 @@ header{margin-left:-232px}
 .bk input,.bk textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#F8F7F5;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500}
 .bk input:focus,.bk textarea:focus{outline:2px solid var(--r);background:#fff}
 .bk-submit{width:100%;margin-top:16px;background:var(--r);color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:15px}
+#appView .bk select{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#F8F7F5;border-radius:12px;padding:10px 14px;font-size:14px}
+#appView .bk select.bk-btn{width:auto;margin:0;padding:6px 12px;font-size:12px}
+.bk-rep{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.bk-rep th{background:#111827;color:#fff;text-align:left;padding:8px 10px}
+.bk-rep td{border-top:1px solid var(--line);padding:8px 10px}
 @media (max-width:639px){.bk-card{padding:14px}.bk-grid{grid-template-columns:1fr}.bk-table th:first-child{min-width:104px}}
+</style>
+<style>
+.drv-entry{display:flex;flex-direction:column;width:100%;border:2px solid #9E1422;color:#9E1422;border-radius:16px;padding:12px;background:#FDF2F3}
+.drv-entry span{font-size:11px;color:#6B7280}
+.drv{position:fixed;inset:0;z-index:101;overflow-y:auto;background:#FAF7F2;padding:16px}
+.drv[hidden]{display:none}
+.drv-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
+.drv-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.drv-car{border:1px solid #E5E7EB;background:#fff;border-radius:14px;padding:10px;text-align:left;font-size:13px;font-weight:700}
+.drv-car small{display:block;font-weight:400;color:#6B7280;font-size:11px}
+.drv-car.sel{background:#9E1422;border-color:#9E1422;color:#fff}.drv-car.sel small{color:#fff}
+.drv-trip{background:#fff;border:1px solid #E5E7EB;border-left:5px solid #9CA3AF;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:8px}
+.drv-trip.now{border-left-color:#C8102E;background:#FFF5F5}.drv-trip.next{border-left-color:#F5C542}.drv-trip.done{border-left-color:#10B981}
+.drv-trip b{font-size:15px}.drv-trip a{color:#9E1422;font-weight:700;text-decoration:underline}
+.drv h2{font-size:15px;font-weight:800;margin-top:6px}
 </style>
 </head>
 <body class="min-h-screen pb-24 md:pb-10">
@@ -172,9 +192,12 @@ header{margin-left:-232px}
         <div class="pt-3 border-t border-spa-sand text-center text-[11px] text-spa-navy/55">
           Tài khoản do Admin cấp và phân quyền. Liên hệ Quản trị viên nếu quên mật khẩu.
         </div>
+        <button type="button" id="driverEntry" class="drv-entry"><strong>🚚 Tài xế</strong><span>Xem lịch chạy xe, không cần đăng nhập</span></button>
       </form>
     </div>
   </div>
+
+  <div id="driverBoard" class="drv" hidden></div>
 
   <!-- TOP AVIATION HEADER -->
   <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-spa-sand">
@@ -2335,6 +2358,9 @@ header{margin-left:-232px}
       if (hasPerm(user, 'dang_ky_xe') || hasPerm(user, 'duyet_xe') || hasPerm(user, 'xem_tong_quan')) {
         tabs.push({ id: 'fleet', label: hasPerm(user, 'duyet_xe') ? 'Duyệt & Điều xe' : (hasPerm(user, 'dang_ky_xe') ? 'Đăng ký xe' : 'Lịch đội xe'), icon: 'truck' });
       }
+      if (hasPerm(user, 'xem_tong_quan') || hasPerm(user, 'duyet_xe')) {
+        tabs.push({ id: 'reports', label: 'Báo cáo xe', icon: 'bar-chart-3' });
+      }
       if (hasPerm(user, 'duyet_xe')) {
         tabs.push({ id: 'vehicles', label: 'Đội xe', icon: 'car-front' });
       }
@@ -2492,14 +2518,59 @@ header{margin-left:-232px}
     // =========================================================================
     // VIEW RENDERERS
     // =========================================================================
+    let driverCar = '';
+    try { driverCar = localStorage.getItem(STORAGE_KEY + '_car') || ''; } catch (e) {}
+
+    function renderDriverBoard() {
+      const box = document.getElementById('driverBoard');
+      if (box.hidden) return;
+      const car = getVehicle(driverCar) || state.vehicles[0];
+      const now = new Date();
+      const at = (b, t) => new Date(`${b.date}T${t}:00`);
+      const trips = state.bookings.filter(b => car && b.vehicleId === car.id && (b.status === 'da_duyet' || b.status === 'hoan_thanh'))
+        .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+      const running = trips.filter(b => b.status === 'da_duyet' && at(b, b.startTime) <= now && now < at(b, b.endTime));
+      const next = trips.filter(b => b.status === 'da_duyet' && at(b, b.startTime) > now);
+      const done = trips.filter(b => !running.includes(b) && !next.includes(b)).reverse().slice(0, 30);
+      const card = (b, cls) => {
+        const who = b.requesterName || getUser(b.requesterId)?.name || '';
+        const tel = normalizePhone(b.requesterPhone || getUser(b.requesterId)?.phone);
+        return `<div class="drv-trip ${cls}"><b>${b.date.split('-').reverse().join('/')} · ${escapeHtml(b.startTime)} – ${escapeHtml(b.endTime)}</b>
+          <div>${escapeHtml(routeText(b))}</div><div>${escapeHtml(b.purpose)}</div>
+          <div>Người đăng ký: ${escapeHtml(who)}${tel.length >= 9 ? ` · <a href="tel:${tel}">Gọi ${tel}</a>` : ''}</div>
+          ${cls === 'done' && b.status !== 'hoan_thanh' ? '<div><em>Đã qua giờ, chờ giám sát xác nhận hoàn thành</em></div>' : ''}</div>`;
+      };
+      const group = (title, list, cls, empty) => `<div><h2>${title} (${list.length})</h2>${list.map(b => card(b, cls)).join('') || `<div class="drv-trip">${empty}</div>`}</div>`;
+      box.innerHTML = `<div class="drv-in">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1 style="font-size:19px;font-weight:800">Lịch chạy xe</h1>
+          <button type="button" id="driverBack" class="bk-btn" style="border:1px solid #E5E7EB;background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700">← Đăng nhập</button></div>
+        <div class="drv-cars">${state.vehicles.map(v => `<button type="button" class="drv-car${v.id === car?.id ? ' sel' : ''}" data-car="${v.id}">${escapeHtml(v.name)}<small>${escapeHtml(v.plate)}${getUser(v.defaultDriverId) ? ' · ' + escapeHtml(getUser(v.defaultDriverId).name) : ''}</small></button>`).join('')}</div>
+        ${group('Đang chạy', running, 'now', 'Không có chuyến đang chạy.')}
+        ${group('Chưa chạy', next, 'next', 'Chưa có chuyến sắp tới.')}
+        ${group('Đã chạy', done, 'done', 'Chưa có chuyến đã chạy.')}</div>`;
+      box.querySelectorAll('[data-car]').forEach(btn => btn.addEventListener('click', () => {
+        driverCar = btn.dataset.car;
+        try { localStorage.setItem(STORAGE_KEY + '_car', driverCar); } catch (e) {}
+        renderDriverBoard();
+      }));
+      document.getElementById('driverBack').addEventListener('click', () => { box.hidden = true; });
+    }
+    document.getElementById('driverEntry').addEventListener('click', () => {
+      document.getElementById('driverBoard').hidden = false;
+      renderDriverBoard();
+      syncNow(true);
+    });
+    setInterval(renderDriverBoard, 60000);
+
     function renderApp() {
+      renderDriverBoard();
       renderLoginScreen();
       if (!state.isAuthenticated) return;
       destroyCharts();
       renderRoleSwitcher();
       renderNav();
       renderHero();
-      document.getElementById('heroBanner').style.display = state.activeTab === 'fleet' ? 'none' : '';
+      document.getElementById('heroBanner').style.display = ['fleet', 'reports'].includes(state.activeTab) ? 'none' : '';
       updateNotifBadge();
 
       const view = document.getElementById('appView');
@@ -2513,6 +2584,7 @@ header{margin-left:-232px}
       else if (tab === 'admin_users') renderAdminUsersView(view);
       else if (tab === 'admin_assign') renderAdminAssignView(view);
       else if (tab === 'issues') renderIssuesView(view);
+      else if (tab === 'reports') renderReportsView(view);
 
       if (window.lucide) lucide.createIcons();
     }
@@ -2805,6 +2877,73 @@ header{margin-left:-232px}
         pushNotif({ roleTarget: 'quan_ly_phong', title: `Sửa số liệu · ${proj.code}`, body: `${getCurrentUser().name}: ${cur.previous} → ${nf(qty)} ${to.unit} (${CATEGORY_LABELS[cat]}). Lý do: ${why}` });
         saveState(); closeModal(); showToast('Đã sửa số liệu báo cáo.'); renderApp();
       });
+    }
+
+    let report = null; // { from, to, vehicle, project }
+    const STATUS_VN = { cho_duyet: 'Chờ duyệt', da_duyet: 'Đã duyệt', hoan_thanh: 'Hoàn thành', tu_choi: 'Từ chối', da_huy: 'Đã huỷ' };
+    const bookingProject = b => getProject(b.projectId)?.name || b.projectName || 'Không ghi dự án';
+    // Giờ sử dụng, không tính nghỉ trưa 11:00–13:00
+    function bookingHours(b) {
+      const a = timeToMins(b.startTime), z = timeToMins(b.endTime);
+      return Math.max(0, z - a - Math.max(0, Math.min(z, 780) - Math.max(a, 660))) / 60;
+    }
+    function reportRows() {
+      return state.bookings.filter(b => isActiveBooking(b) && b.date >= report.from && b.date <= report.to
+        && (!report.vehicle || b.vehicleId === report.vehicle) && (!report.project || bookingProject(b) === report.project))
+        .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+    }
+    function summarize(rows, keyOf) {
+      const map = new Map();
+      rows.forEach(b => {
+        const k = keyOf(b);
+        const g = map.get(k) || { name: k, trips: 0, done: 0, hours: 0, wait: 0 };
+        if (b.status === 'cho_duyet') g.wait++;
+        else { g.trips++; g.hours += bookingHours(b); if (b.status === 'hoan_thanh') g.done++; }
+        map.set(k, g);
+      });
+      return [...map.values()].sort((a, b) => b.hours - a.hours);
+    }
+    const vehicleName = b => { const v = getVehicle(b.vehicleId); return v ? `${v.name} (${v.plate})` : 'Xe đã xoá'; };
+
+    function exportReportCSV() {
+      const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+      const rows = [['Mã phiếu', 'Ngày', 'Giờ đi', 'Giờ về', 'Số giờ', 'Xe', 'Dự án / Bộ phận', 'Người đăng ký', 'Tài xế', 'Lộ trình', 'Mục đích', 'Trạng thái'],
+        ...reportRows().map(b => [b.code, b.date.split('-').reverse().join('/'), b.startTime, b.endTime, String(bookingHours(b)).replace('.', ','), vehicleName(b), bookingProject(b),
+          b.requesterName || getUser(b.requesterId)?.name || '', getUser(b.driverId)?.name || '', routeText(b), b.purpose, STATUS_VN[b.status] || b.status])];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      a.download = `lich-xe_${report.from}_${report.to}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function renderReportsView(container) {
+      if (!report) {
+        const n = new Date(), m = todayISO().slice(0, 7);
+        report = { from: `${m}-01`, to: `${m}-${new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate()}`, vehicle: '', project: '' };
+      }
+      const rows = reportRows();
+      const num = n => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+      const table = (title, first, list) => `<div class="bk-card"><h3>${title}</h3><div class="bk-wrap"><table class="bk-rep"><thead><tr><th>${first}</th><th>Số chuyến</th><th>Hoàn thành</th><th>Số giờ</th><th>Chờ duyệt</th></tr></thead>
+        <tbody>${list.map(g => `<tr><td>${escapeHtml(g.name)}</td><td>${g.trips}</td><td>${g.done}</td><td>${num(g.hours)}</td><td>${g.wait}</td></tr>`).join('') || '<tr><td colspan="5">Không có chuyến trong khoảng này.</td></tr>'}</tbody></table></div></div>`;
+      const projects = [...new Set(state.bookings.map(bookingProject))].sort();
+      const run = rows.filter(b => b.status !== 'cho_duyet');
+      container.innerHTML = `<div class="bk">
+        <div class="bk-card"><div class="bk-head"><h3>Báo cáo lịch xe chạy</h3><button type="button" id="rpExport" class="bk-btn">Xuất Excel (CSV)</button></div>
+          <div class="bk-grid" style="margin-top:12px">
+            <label>Từ ngày<input type="date" data-rp="from" value="${report.from}"></label>
+            <label>Đến ngày<input type="date" data-rp="to" value="${report.to}"></label>
+            <label>Đầu xe<select data-rp="vehicle"><option value="">Tất cả xe</option>${state.vehicles.map(v => `<option value="${v.id}" ${v.id === report.vehicle ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)})</option>`).join('')}</select></label>
+            <label>Dự án / Bộ phận<select data-rp="project"><option value="">Tất cả dự án</option>${projects.map(p => `<option ${p === report.project ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}</select></label>
+          </div>
+          <div class="bk-stats" style="margin-top:14px"><div class="bk-stat"><small>Chuyến đã duyệt</small>${run.length}</div><div class="bk-stat ok"><small>Hoàn thành</small>${run.filter(b => b.status === 'hoan_thanh').length}</div>
+            <div class="bk-stat"><small>Giờ xe</small>${num(run.reduce((t, b) => t + bookingHours(b), 0))}</div><div class="bk-stat wait"><small>Chờ duyệt</small>${rows.length - run.length}</div></div></div>
+        ${table('Theo dự án', 'Dự án / Bộ phận', summarize(rows, bookingProject))}
+        ${table('Theo đầu xe', 'Xe', summarize(rows, vehicleName))}
+        <div class="bk-card"><h3>Lịch xe chạy chi tiết</h3><div class="bk-wrap"><table class="bk-rep"><thead><tr><th>Ngày</th><th>Giờ</th><th>Xe</th><th>Dự án / Bộ phận</th><th>Lộ trình</th><th>Tài xế</th><th>Trạng thái</th></tr></thead>
+          <tbody>${rows.map(b => `<tr><td>${b.date.split('-').reverse().join('/')}</td><td>${escapeHtml(b.startTime)}–${escapeHtml(b.endTime)}</td><td>${escapeHtml(vehicleName(b))}</td><td>${escapeHtml(bookingProject(b))}</td><td>${escapeHtml(routeText(b))}</td><td>${escapeHtml(getUser(b.driverId)?.name || 'Chưa gán')}</td><td>${STATUS_VN[b.status] || ''}</td></tr>`).join('') || '<tr><td colspan="7">Không có chuyến trong khoảng này.</td></tr>'}</tbody></table></div></div></div>`;
+      container.querySelectorAll('[data-rp]').forEach(el => el.addEventListener('change', () => { report[el.dataset.rp] = el.value; renderReportsView(container); }));
+      document.getElementById('rpExport').addEventListener('click', exportReportCSV);
     }
 
     function renderProjectsView(container) {
