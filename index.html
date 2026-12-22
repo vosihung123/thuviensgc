@@ -388,12 +388,33 @@ header{margin-left:-232px}
       return list.includes(perm);
     }
 
+    const bgd = (id, name, phone, dept, permissions) => ({ id, name, phone, password: '123456', email: '', dept, role: 'quan_ly_phong', status: 'active', permissions });
+    const NEW_STAFF = [
+      bgd('u_cuongkd', 'Khổng Duy Cường', 'cuongkd', 'Giám đốc', ['xem_tong_quan']),
+      bgd('u_chinhtx', 'Trần Xuân Chinh', 'chinhtx', 'Phó Giám đốc', ['xem_tong_quan', 'duyet_xe', 'bao_su_co']),
+      bgd('u_namnh', 'Đinh Hữu Nam', 'namdh', 'Trợ lý Giám đốc', ['xem_tong_quan'])
+    ];
+    const SEED_ID = 'seed_bgd_2026';
+    // Thêm một lần duy nhất vào dữ liệu đang dùng
+    function addNewStaff() {
+      state.seeds = state.seeds || [];
+      // Sửa họ tên đã nhập sai ở dữ liệu đã lưu
+      const nam = state.users.find(u => u.id === 'u_namnh' && u.name === 'Nguyễn Hữu Nam');
+      if (nam) { nam.name = 'Đinh Hữu Nam'; if (nam.phone === 'namnh') nam.phone = 'namdh'; saveState(); }
+      if (state.seeds.some(x => x.id === SEED_ID)) return !!nam;
+      NEW_STAFF.forEach(n => { if (!state.users.some(u => u.id === n.id || u.phone === n.phone)) state.users.push({ ...n }); });
+      state.seeds.push({ id: SEED_ID });
+      saveState();
+      return true;
+    }
+
     function createInitialState() {
       return {
         isAuthenticated: false,
         currentUserId: 'u_admin',
         activeTab: 'dashboard',
         users: [
+          ...NEW_STAFF.map(n => ({ ...n })),
           { id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] },
           { id: 'u_loi', name: 'Bùi Văn Lợi', phone: 'loibv', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
           { id: 'u_giang', name: 'Dương Hoàng Giang', phone: 'giangdh', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
@@ -1945,7 +1966,7 @@ header{margin-left:-232px}
     const DEFAULT_FIREBASE_URL = 'https://cap-nhat-tien-do-default-rtdb.firebaseio.com';
     const ALT_FIREBASE_URL_SG = 'https://cap-nhat-tien-do-default-rtdb.asia-southeast1.firebasedatabase.app';
     const FB_CONFIG_KEY = 'sun_greenops_fb_cfg_v2';
-    const SHARED_KEYS = ['users', 'projects', 'progressLogs', 'vehicles', 'bookings', 'notifications', 'issues'];
+    const SHARED_KEYS = ['users', 'projects', 'progressLogs', 'vehicles', 'bookings', 'notifications', 'issues', 'seeds'];
 
     function loadFirebaseConfig() {
       try {
@@ -2166,6 +2187,7 @@ header{margin-left:-232px}
           SHARED_KEYS.forEach(k => { state[k] = keepRefs(state[k], next[k]); });
           if (!state.users.some(u => u.role === 'admin')) state.users.unshift(createInitialState().users[0]);
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          if (addNewStaff()) renderApp();
           fbLastError = '';
           const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
           updateFirebaseStatusUI('online', `Đồng bộ ${t}`);
@@ -2390,7 +2412,7 @@ header{margin-left:-232px}
       return state.notifications.filter(n =>
         u.role === 'admin' ||
         n.userId === u.id ||
-        (!n.userId && n.roleTarget === u.role)
+        (!n.userId && (n.roleTarget === u.role || (n.roleTarget === 'truong_co_gioi' && hasPerm(u, 'duyet_xe'))))
       );
     }
 
@@ -2876,7 +2898,7 @@ header{margin-left:-232px}
             `;
           }).join('') || `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-spa-navy/50 border border-spa-sand">Không có dự án nào trong nhóm này.</div>`}
         </div>
-        ${user.role === 'giam_sat' || user.role === 'admin' ? renderLogSection(baseProjects) : ''}
+        ${hasPerm(user, 'xem_tong_quan') || user.role === 'giam_sat' ? renderLogSection(baseProjects) : ''}
       `;
 
       container.querySelectorAll('[data-zfilter]').forEach(btn => {
@@ -3170,7 +3192,7 @@ header{margin-left:-232px}
 
     function renderFleetView(container) {
       const user = getCurrentUser();
-      const canApprove = user.role === 'truong_co_gioi' || user.role === 'admin';
+      const canApprove = hasPerm(user, 'duyet_xe');
       const bookings = user.role === 'giam_sat'
         ? state.bookings.filter(b => b.requesterId === user.id || state.projects.find(p => p.id === b.projectId)?.supervisorIds.includes(user.id))
         : state.bookings;
@@ -3947,7 +3969,7 @@ header{margin-left:-232px}
     // --- ISSUE REPORTS (Sun Worker-inspired quick discrepancy reporting) ---
     function renderIssuesView(container) {
       const user = getCurrentUser();
-      const canResolve = user.role === 'quan_ly_phong' || user.role === 'truong_co_gioi' || user.role === 'admin';
+      const canResolve = hasPerm(user, 'bao_su_co') && ['quan_ly_phong', 'truong_co_gioi', 'admin'].includes(user.role);
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -4371,6 +4393,7 @@ header{margin-left:-232px}
     });
 
     // Boot
+    if (!fbConfig.enabled) addNewStaff();
     renderApp();
     startFirebasePolling();
   </script>
