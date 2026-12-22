@@ -1,261 +1,2939 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiến độ thi công PLG</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<style>
-/* Layout: sticky header with overall figures, group tabs, one table-like list per group, side sheet for logging a day's work. */
-:root{
-  --bg:#f3f4f1; --surface:#ffffff; --fg:#1d2420; --muted:#66706a; --line:#dcdfd8;
-  --accent:#2c6e4f; --accent-fg:#ffffff; --accent-soft:#e0eee6;
-  --warn:#b45309; --warn-soft:#fbeed8; --bad:#b42318; --track:#e4e7e1;
-  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141917; --surface:#1d2420; --fg:#e8ece9; --muted:#97a39b; --line:#2f3833;
-  --accent:#5fb98a; --accent-fg:#0d1f16; --accent-soft:#1e3328;
-  --warn:#f0b35a; --warn-soft:#3a2d17; --bad:#f08a80; --track:#2b342f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141917; --surface:#1d2420; --fg:#e8ece9; --muted:#97a39b; --line:#2f3833;
-  --accent:#5fb98a; --accent-fg:#0d1f16; --accent-soft:#1e3328;
-  --warn:#f0b35a; --warn-soft:#3a2d17; --bad:#f08a80; --track:#2b342f; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;
-  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-.wrap{max-width:1040px;margin:0 auto}
-header{padding-block:22px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-h1{font-size:22px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:4px 0 0;font-size:13px}
-.overall{display:flex;gap:20px;flex-wrap:wrap}
-.tools{display:flex;gap:8px;flex-wrap:wrap;width:100%}
-.tools .btn{padding:5px 10px;font-size:12.5px}
-.stat{min-width:0}
-.stat b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.stat span{font-size:12px;color:var(--muted)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:thin}
-nav.tabs button{flex:none;font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);
-  padding:7px 12px;border-radius:6px;cursor:pointer}
-nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.group{margin-top:18px}
-.ghead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
-.ghead h2{margin:0;font-size:16px;font-weight:600}
-.ghead .meta{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
-.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,1.6fr) auto;gap:6px 16px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.name{min-width:0}
-.name .t{font-weight:500;overflow-wrap:anywhere}
-.name .s{font-size:12px;color:var(--muted)}
-.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px;font-weight:500;white-space:nowrap}
-.nums{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:0}
-.nums b{color:var(--fg);font-weight:600}
-.prog{min-width:0}
-.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
-.pct{font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px;display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
-.pct b{color:var(--fg)}
-.late{color:var(--bad)} .soon{color:var(--warn)}
-.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:7px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn.danger{background:transparent;border-color:var(--line);color:var(--bad);padding:3px 8px;font-weight:500;font-size:12px}
-.btn:disabled{opacity:.5;cursor:default}
-.empty,.note{color:var(--muted);padding:18px 14px}
-.banner{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-size:13px}
-.log{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.logwrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
-.log th,.log td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
-.log th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-top:0}
-.log td.r,.log th.r{text-align:right}
-/* side sheet */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20}
-.sheet{position:fixed;z-index:21;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line);
-  display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;overflow-y:auto;gap:14px}
-.sheet h3{margin:0;font-size:17px}
-.sheet label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-.sheet input,.sheet textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sheet .hist{border-top:1px solid var(--line);padding-top:10px}
-.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.hrow .n{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.msg{font-size:13px;min-height:18px}
-.msg.err{color:var(--bad)}
-@media (max-width:640px){
-  .row{grid-template-columns:minmax(0,1fr) auto}
-  .row .nums{grid-column:1/-1;order:3}
-  .row .prog{grid-column:1/-1;order:4}
-}
-@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
-</style></head><body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun Green Operations · Phong cách Sun PhuQuoc Airways</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spa: {
+              scarlet: '#C8102E',
+              scarletDark: '#9F0B23',
+              gold: '#E5AE13',
+              goldSoft: '#FDF3D1',
+              amber: '#F39C12',
+              navy: '#14233C',
+              navySoft: '#1E3254',
+              cream: '#FAF7F2',
+              ivory: '#FFFBF5',
+              sand: '#EFE7DC',
+              leaf: '#1F6E4A',
+              leafSoft: '#E8F5EE'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            luxe: '0 10px 30px -10px rgba(20, 35, 60, 0.08), 0 2px 6px -1px rgba(20, 35, 60, 0.04)',
+            glow: '0 12px 28px -8px rgba(200, 16, 46, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 85% -10%, rgba(229, 174, 19, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 40% at 10% -5%, rgba(200, 16, 46, 0.08), transparent 55%);
+      color: #14233C;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .horizon-hero {
+      background: linear-gradient(125deg, #FFFDF9 0%, #FFF3E0 48%, #FDECEF 100%);
+      border: 1px solid rgba(229, 174, 19, 0.28);
+    }
+    .boarding-pass {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #EFE7DC;
+    }
+    .boarding-divider {
+      border-top: 1.5px dashed #E5D9C8;
+      position: relative;
+    }
+    .boarding-divider::before,
+    .boarding-divider::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #FAF7F2;
+      border: 1px solid #EFE7DC;
+    }
+    .boarding-divider::before { left: -24px; }
+    .boarding-divider::after { right: -24px; }
+    .sun-spin-hover:hover svg {
+      transform: rotate(40deg);
+    }
+    .sun-spin-hover svg {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-btn-active {
+      background-color: #C8102E;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(200, 16, 46, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view { animation: fadeSlide 0.25s ease-out; }
+    .toast-enter { animation: fadeSlide 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-10">
 
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Tiến độ thi công PLG</h1>
-      <p class="sub"><span id="today"></span> · <span id="sync">Đang kết nối…</span></p>
+  <!-- LOGIN SCREEN (Phone + Password managed by Admin) -->
+  <div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(ellipse 85% 55% at 85% 0%, rgba(229,174,19,0.22), transparent 60%), radial-gradient(ellipse 75% 45% at 10% 100%, rgba(200,16,46,0.14), transparent 55%), #FAF7F2;">
+    <div class="w-full max-w-md bg-white rounded-[2rem] shadow-2xl border border-spa-sand overflow-hidden my-auto">
+      <!-- Header Brand -->
+      <div class="p-6 sm:p-7 text-center horizon-hero border-b border-spa-sand">
+        <div class="mx-auto w-14 h-14 rounded-full bg-spa-goldSoft flex items-center justify-center border border-spa-gold/40 mb-3 shadow-sm">
+          <svg viewBox="0 0 100 100" class="w-11 h-11" aria-label="Sun 9 petals emblem">
+            <circle cx="50" cy="50" r="15" fill="#E5AE13" />
+            <g fill="#E5AE13">
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(0 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(40 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(80 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(120 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(160 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(200 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(240 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(280 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(320 50 50)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="font-display font-bold text-2xl tracking-tight text-spa-scarlet">SUN <span class="italic font-semibold">GreenOps</span></div>
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-spa-navy/60 mt-1">Thi công cây xanh · Đội xe cơ giới</div>
+      </div>
+
+      <!-- Form -->
+      <form id="loginForm" class="p-6 sm:p-7 space-y-4">
+        <div class="text-xs text-spa-navy/65 text-center">Đăng nhập bằng <strong>tài khoản / số điện thoại</strong> và <strong>mật khẩu</strong> do Admin cung cấp.</div>
+
+        <div id="loginError" class="hidden text-xs font-medium text-spa-scarlet bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2.5"></div>
+
+        <div>
+          <label for="loginPhone" class="block text-xs font-semibold text-spa-navy mb-1">Tài khoản / Số điện thoại</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-spa-gold absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="loginPhone" type="text" required autocomplete="username" placeholder="Nhập SĐT hoặc tài khoản admin" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 pl-10 pr-3.5 py-2.5 text-sm text-spa-navy focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-spa-navy mb-1">Mật khẩu</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-spa-gold absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 pl-10 pr-10 py-2.5 text-sm text-spa-navy focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+            <button type="button" id="toggleLoginPwd" class="absolute right-3 top-1/2 -translate-y-1/2 text-spa-navy/45 hover:text-spa-navy" aria-label="Hiện mật khẩu">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-spa-scarlet text-white text-sm font-semibold shadow-glow hover:bg-spa-scarletDark transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Đăng nhập hệ thống</span>
+        </button>
+
+        <div class="pt-3 border-t border-spa-sand text-center text-[11px] text-spa-navy/55">
+          Tài khoản do Admin cấp và phân quyền. Liên hệ Quản trị viên nếu quên mật khẩu.
+        </div>
+      </form>
     </div>
-    <div class="overall" id="overall"></div>
-    <div class="tools"><button class="btn ghost" id="bCsv">Xuất bảng tiến độ (CSV)</button><button class="btn ghost" id="bJson">Sao lưu</button><button class="btn ghost" id="bImp">Nhập sao lưu</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
+  </div>
+
+  <!-- TOP AVIATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-spa-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark inspired by Sun PhuQuoc Airways -->
+      <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left sun-spin-hover shrink-0">
+        <div class="w-10 h-10 rounded-full bg-spa-goldSoft/80 flex items-center justify-center border border-spa-gold/30">
+          <!-- 9-petal Sun Emblem (inline SVG) -->
+          <svg viewBox="0 0 100 100" class="w-8 h-8" aria-label="Sun 9 petals emblem">
+            <circle cx="50" cy="50" r="15" fill="#E5AE13" />
+            <g fill="#E5AE13">
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(0 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(40 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(80 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(120 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(160 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(200 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(240 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(280 50 50)"/>
+              <path d="M50,28 C53,16 60,10 66,8 C63,18 60,26 54,31 Z" transform="rotate(320 50 50)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg sm:text-xl tracking-tight text-spa-scarlet">
+            SUN <span class="italic font-semibold">GreenOps</span>
+          </div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-spa-navy/60">
+            Thi công cây xanh · Cơ giới
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-1.5 bg-spa-cream p-1 rounded-full border border-spa-sand">
+        <!-- Rendered by JS based on role -->
+      </nav>
+
+      <!-- Right Controls: Role Switcher + Notifications + Issue Report -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Logged-in User Profile & Logout -->
+        <div class="hidden sm:flex items-center gap-2 bg-spa-cream border border-spa-sand rounded-full pl-3 pr-1.5 py-1">
+          <div class="text-right leading-tight">
+            <div id="headerUserName" class="text-[11px] font-bold text-spa-navy truncate max-w-[130px]"></div>
+            <div id="headerUserRole" class="text-[9px] font-semibold uppercase tracking-wider text-spa-scarlet"></div>
+          </div>
+          <button id="logoutBtn" title="Đăng xuất" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-spa-navy text-white text-[11px] font-semibold hover:bg-spa-scarlet transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Đăng xuất</span>
+          </button>
+        </div>
+        <button id="logoutBtnMobile" title="Đăng xuất" class="sm:hidden p-2 rounded-full bg-spa-navy text-white hover:bg-spa-scarlet transition" aria-label="Đăng xuất">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Quick Issue Report Button (inspired by Sun Worker) -->
+        <button id="openIssueBtn" title="Báo cáo sự cố / sai lệch nhanh" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-spa-goldSoft text-spa-navy border border-spa-gold/40 hover:bg-spa-gold/25 transition">
+          <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-spa-scarlet"></i>
+          <span>Báo sự cố</span>
+        </button>
+
+        <!-- Firebase Realtime Sync Status -->
+        <div id="firebaseStatusPill" title="Trạng thái đồng bộ Firebase Realtime" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] font-semibold bg-spa-cream border border-spa-sand text-spa-navy/70 whitespace-nowrap">
+          <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="fbStatusText">Đang kết nối...</span>
+        </div>
+
+        <!-- Notifications Bell -->
+        <button id="notifBtn" class="relative p-2 rounded-full bg-spa-cream border border-spa-sand text-spa-navy hover:border-spa-gold transition" aria-label="Thông báo">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-spa-scarlet text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
   </header>
-  <div class="banner" id="banner" hidden></div>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Tuyến thi công"></nav>
-  <main id="main"><div class="note">Đang tải dữ liệu…</div></main>
-</div>
-<div id="sheetHost"></div>
 
-<script>
-(function(){
-  var GROUPS=[['all','Tất cả'],['dt975-p1','DT975 - P1'],['dt975-p2','DT975 - P2'],['dt975-p3','DT975 - P3'],['apec-dt975','Đại lộ APEC - DT975'],['dt975-dt973','Đại lộ APEC - DT975-DT973'],['log','Nhật ký']];
-  var CATS=['Công','Mặt bằng','Cây lớn','Cây bụi tầm trung','Cây bụi thảm','Cỏ thảm'];
-  var db=null,items={},logs={},tab='all',loaded={items:false,logs:false},canWrite=true,sheetItem=null;
-  var nf=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
-  function fmt(n){return nf.format(Math.round((n||0)*10)/10)}
-  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  function dmy(s){var p=String(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''}
-  function h(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
-    (kids||[]).forEach(function(c){if(c!=null)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+    <!-- Horizon Welcome Banner -->
+    <section id="heroBanner" class="horizon-hero rounded-3xl p-5 sm:p-7 shadow-luxe relative overflow-hidden">
+      <!-- Subtle Decorative Sun Rays -->
+      <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-gradient-to-br from-spa-gold/25 via-spa-scarlet/10 to-transparent blur-2xl"></div>
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-spa-gold/30 text-[11px] font-semibold uppercase tracking-wider text-spa-scarlet">
+            <span class="w-1.5 h-1.5 rounded-full bg-spa-scarlet animate-pulse"></span>
+            <span id="heroRoleBadge">Phiên làm việc</span>
+          </div>
+          <h1 id="heroGreeting" class="text-2xl sm:text-3xl font-bold text-spa-navy tracking-tight">Xin chào</h1>
+          <p id="heroSubtitle" class="text-sm text-spa-navy/75 max-w-2xl"></p>
+        </div>
+        <div id="heroActions" class="flex flex-wrap items-center gap-2.5"></div>
+      </div>
+    </section>
 
-  var SEED={"items": {"i01": {"order": 1, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Công thực hiện", "owner": "Lợi, Liên", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i02": {"order": 2, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Chuẩn bị mặt bằng đất màu trồng cây (độ dày đất màu từ 40-50cm)", "owner": "Lợi, Liên", "unit": "m²", "plan": 38957.7, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i03": {"order": 3, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Chà là", "owner": "Lợi", "unit": "cây", "plan": 628, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i04": {"order": 4, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cây bụi tầm trung", "owner": "Liên", "unit": "cây", "plan": 62, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi tầm trung"}, "i05": {"order": 5, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cây bụi thảm (Bao gồm hoa giấy tàu điện)", "owner": "Liên", "unit": "m²", "plan": 34711.7, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i06": {"order": 6, "group": "dt975-p1", "groupName": "DT975 - P1", "name": "Cỏ thảm", "owner": "Liên", "unit": "m²", "plan": 4246.0, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i07": {"order": 7, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Công thực hiện", "owner": "Trương", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i08": {"order": 8, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Trương", "unit": "m²", "plan": 207586.3, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i10": {"order": 10, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Chà là", "owner": "Trương", "unit": "cây", "plan": 62, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i11": {"order": 11, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Me tây", "owner": "Trương", "unit": "cây", "plan": 2230, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i12": {"order": 12, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Sứ trắng", "owner": "Trương", "unit": "cây", "plan": 274, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i13": {"order": 13, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cây bụi tầm trung", "owner": "Trương", "unit": "cây", "plan": 2127, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi tầm trung"}, "i14": {"order": 14, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cây bụi thảm (Bao gồm hoa giấy tàu điện)", "owner": "Trương", "unit": "m²", "plan": 190225.9, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i15": {"order": 15, "group": "dt975-p2", "groupName": "DT975 - P2", "name": "Cỏ thảm", "owner": "Trương", "unit": "m²", "plan": 17360.3, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i16": {"order": 16, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Công thực hiện", "owner": "Điệp + Vân", "unit": "công", "plan": null, "deadline": "", "labor": true, "cat": "Công"}, "i17": {"order": 17, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Điệp + Vân", "unit": "m²", "plan": 32734, "deadline": "2026-12-31", "labor": false, "cat": "Mặt bằng"}, "i18": {"order": 18, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Chà là", "owner": "Vân", "unit": "cây", "plan": 377, "deadline": "2026-12-31", "labor": false, "cat": "Cây lớn"}, "i19": {"order": 19, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Me tây", "owner": "Vân", "unit": "cây", "plan": 278, "deadline": "2026-12-31", "labor": false, "cat": "Cây lớn"}, "i20": {"order": 20, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cây bụi tầm trung", "owner": "Điệp + Vân", "unit": "cây", "plan": 649, "deadline": "2026-12-31", "labor": false, "cat": "Cây bụi tầm trung"}, "i21": {"order": 21, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cây bụi thảm", "owner": "Điệp + Vân", "unit": "m²", "plan": 29114, "deadline": "2026-12-31", "labor": false, "cat": "Cây bụi thảm"}, "i22": {"order": 22, "group": "dt975-p3", "groupName": "DT975 - P3", "name": "Cỏ thảm", "owner": "Điệp + Vân", "unit": "m²", "plan": 3620, "deadline": "2026-12-31", "labor": false, "cat": "Cỏ thảm"}, "i23": {"order": 23, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Công thực hiện", "owner": "Bùi Trung Tính", "unit": "công", "plan": null, "deadline": "2027-04-30", "labor": true, "cat": "Công"}, "i24": {"order": 24, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chuẩn bị mặt bằng đất màu trồng cây", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 29961.7, "deadline": "2027-04-30", "labor": false, "cat": "Mặt bằng"}, "i25": {"order": 25, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chà là Ấn", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 532, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i26": {"order": 26, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Dừa", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 20, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i27": {"order": 27, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Lộc vừng", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 14, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i28": {"order": 28, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Chuông vàng", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 12, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i29": {"order": 29, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cây bàng (*)", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 12, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i30": {"order": 30, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Lim xẹt", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 7, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i31": {"order": 31, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cây bụi thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 21780.8, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i32": {"order": 32, "group": "apec-dt975", "groupName": "Đại lộ APEC - DT975", "name": "Cỏ thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 8180.9, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i33": {"order": 33, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Chà là Ấn", "owner": "Bùi Trung Tính", "unit": "cây", "plan": 408, "deadline": "2027-04-30", "labor": false, "cat": "Cây lớn"}, "i34": {"order": 34, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Cây bụi thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 17253.5, "deadline": "2027-04-30", "labor": false, "cat": "Cây bụi thảm"}, "i35": {"order": 35, "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "name": "Cỏ thảm", "owner": "Bùi Trung Tính", "unit": "m²", "plan": 1291.1, "deadline": "2027-04-30", "labor": false, "cat": "Cỏ thảm"}, "i36": {"order": 36, "name": "Công thực hiện", "unit": "công", "plan": null, "labor": true, "cat": "Công", "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "owner": "Bùi Trung Tính", "deadline": "2027-04-30"}, "i37": {"order": 37, "name": "Chuẩn bị mặt bằng đất màu trồng cây", "unit": "m²", "plan": 18544.6, "labor": false, "cat": "Mặt bằng", "group": "dt975-dt973", "groupName": "Đại lộ APEC - DT975-DT973", "owner": "Bùi Trung Tính", "deadline": "2027-04-30"}}, "logs": {"l001": {"item": "i01", "date": "2026-12-17", "qty": 8, "note": ""}, "l002": {"item": "i02", "date": "2026-12-16", "qty": 1000, "note": "Lũy kế đến 16/12/2026"}, "l003": {"item": "i02", "date": "2026-12-17", "qty": 340, "note": ""}, "l004": {"item": "i03", "date": "2026-12-16", "qty": 50, "note": "Lũy kế đến 16/12/2026"}, "l005": {"item": "i05", "date": "2026-12-16", "qty": 502.1, "note": "Lũy kế đến 16/12/2026"}, "l006": {"item": "i07", "date": "2026-12-16", "qty": 40, "note": "Lũy kế đến 16/12/2026"}, "l007": {"item": "i07", "date": "2026-12-17", "qty": 5, "note": ""}, "l008": {"item": "i08", "date": "2026-12-16", "qty": 600, "note": "Lũy kế đến 16/12/2026"}, "l009": {"item": "i11", "date": "2026-12-16", "qty": 921, "note": "Lũy kế đến 16/12/2026"}, "l010": {"item": "i14", "date": "2026-12-16", "qty": 666.7, "note": "Lũy kế đến 16/12/2026"}, "l011": {"item": "i16", "date": "2026-12-16", "qty": 79, "note": "Lũy kế đến 16/12/2026"}, "l012": {"item": "i16", "date": "2026-12-17", "qty": 79, "note": ""}, "l013": {"item": "i17", "date": "2026-12-16", "qty": 2000, "note": "Lũy kế đến 16/12/2026"}, "l014": {"item": "i17", "date": "2026-12-17", "qty": 560, "note": ""}, "l015": {"item": "i18", "date": "2026-12-16", "qty": 270, "note": "Lũy kế đến 16/12/2026"}, "l016": {"item": "i18", "date": "2026-12-17", "qty": 10, "note": ""}, "l017": {"item": "i19", "date": "2026-12-16", "qty": 220, "note": "Lũy kế đến 16/12/2026"}, "l018": {"item": "i21", "date": "2026-12-16", "qty": 2000, "note": "Lũy kế đến 16/12/2026"}, "l019": {"item": "i21", "date": "2026-12-17", "qty": 60, "note": ""}, "l020": {"item": "i23", "date": "2026-12-16", "qty": 80, "note": "Lũy kế đến 16/12/2026"}, "l021": {"item": "i23", "date": "2026-12-17", "qty": 50, "note": ""}, "l022": {"item": "i24", "date": "2026-12-17", "qty": 500, "note": ""}, "l023": {"item": "i25", "date": "2026-12-16", "qty": 53, "note": "Lũy kế đến 16/12/2026"}, "l024": {"item": "i31", "date": "2026-12-16", "qty": 538.2, "note": "Lũy kế đến 16/12/2026"}, "l025": {"item": "i31", "date": "2026-12-17", "qty": 200, "note": ""}}};
-  var KEY='plg-tien-do-v1',mem=null;
-  function loadStore(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.items&&o.logs)return o}}catch(e){}return JSON.parse(JSON.stringify(SEED))}
-  function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){return false}}
-  var FB='https://cap-nhat-tien-do-default-rtdb.asia-southeast1.firebasedatabase.app',ROOT='/plg';
-  var root={items:{},logs:{}},es=null,gotFirst=false;
-  function setSync(t,ok){var e=document.getElementById('sync');e.textContent=t;e.style.color=ok?'var(--accent)':'var(--warn)'}
-  function showBanner(t){var b=document.getElementById('banner');b.hidden=false;b.textContent=t}
-  function fbReq(method,path,body,headers){
-    var o={method:method,headers:headers||{}};if(body!==undefined)o.body=JSON.stringify(body);
-    return fetch(FB+ROOT+path+'.json',o).then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e}return r})}
-  function fbPut(path,body){return fbReq('PUT',path,body)}
-  function putAt(path,data){
-    if(path==='/'){root=data||{};return}
-    var segs=path.split('/').filter(Boolean),o=root;
-    for(var i=0;i<segs.length-1;i++){if(typeof o[segs[i]]!=='object'||o[segs[i]]===null)o[segs[i]]={};o=o[segs[i]]}
-    var last=segs[segs.length-1];if(data===null)delete o[last];else o[last]=data}
-  function sync(){root=root||{};mem={items:root.items||{},logs:root.logs||{}};items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;saveStore();render()}
-  function connect(){
-    try{es=new EventSource(FB+ROOT+'.json')}catch(e){setSync('Không kết nối được realtime',false);return}
-    es.addEventListener('open',function(){setSync('Realtime: đã kết nối',true)});
-    es.addEventListener('put',function(ev){
-      var m=JSON.parse(ev.data);setSync('Realtime: đã kết nối',true);
-      if(m.path==='/'&&m.data===null&&!gotFirst){ /* database trống: nạp dữ liệu ban đầu, chỉ thành công nếu vẫn trống */
-        gotFirst=true;fbReq('PUT','',SEED,{'If-Match':'null_etag'}).catch(function(){});return}
-      gotFirst=true;putAt(m.path,m.data);sync()});
-    es.addEventListener('patch',function(ev){
-      var m=JSON.parse(ev.data);Object.keys(m.data||{}).forEach(function(k){putAt((m.path==='/'?'':m.path)+'/'+k,m.data[k])});sync()});
-    es.addEventListener('cancel',function(){setSync('Firebase từ chối đọc',false);showBanner('Firebase không cho đọc dữ liệu. Vào Realtime Database > Rules và cho phép đọc, ghi vào nhánh plg.')});
-    es.addEventListener('auth_revoked',function(){setSync('Hết quyền truy cập',false)});
-    es.onerror=function(){
-      setSync(navigator.onLine?'Đang kết nối lại…':'Mất mạng, đang hiện bản lưu gần nhất',false);
-      if(!gotFirst)fetch(FB+ROOT+'.json?shallow=true').then(function(r){if(r.status===401)showBanner('Firebase từ chối truy cập (401). Vào Realtime Database > Rules và cho phép đọc, ghi vào nhánh plg.')}).catch(function(){})}}
-  var store={
-    addLog:function(d){var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-      mem.logs[id]=d;root.logs=root.logs||{};root.logs[id]=d;logs=mem.logs;render();
-      return fbPut('/logs/'+id,d).catch(function(e){delete mem.logs[id];if(root.logs)delete root.logs[id];logs=mem.logs;render();throw e})},
-    delLog:function(id){var old=mem.logs[id];delete mem.logs[id];if(root.logs)delete root.logs[id];logs=mem.logs;render();
-      fbReq('DELETE','/logs/'+id).catch(function(){mem.logs[id]=old;if(root.logs)root.logs[id]=old;logs=mem.logs;render();showBanner('Không xóa được trên Firebase. Kiểm tra mạng hoặc Rules.')})}};
-  function warn(){var b=document.getElementById('banner');b.hidden=false;b.textContent='Trình duyệt không cho lưu dữ liệu. Bấm Sao lưu để tải file về trước khi đóng trang.'}
-  function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
-  function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
-  document.getElementById('bCsv').onclick=function(){
-    var rows=[['Tuyến','Hạng mục','Phụ trách','Đơn vị','Kế hoạch','Đã thực hiện','Còn lại','Tiến độ %','Deadline']];
-    sortedItems('all').forEach(function(i){var d=doneOf(i._id),p=progOf(i);rows.push([i.groupName,i.name,i.owner,i.unit,i.plan==null?'':i.plan,Math.round(d*10)/10,i.plan?Math.max(Math.round((i.plan-d)*10)/10,0):'',p===null?'':Math.round(p*1000)/10,dmy(i.deadline)])});
-    download('tien-do-PLG-'+todayStr+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n'),'text/csv;charset=utf-8')};
-  document.getElementById('bJson').onclick=function(){download('sao-luu-tien-do-PLG-'+todayStr+'.json',JSON.stringify(mem,null,1),'application/json')};
-  document.getElementById('bImp').onclick=function(){document.getElementById('fImp').click()};
-  document.getElementById('fImp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var b=document.getElementById('banner');b.hidden=false;try{var o=JSON.parse(r.result);if(!o.items||!o.logs)throw 0;fbPut('',o).then(function(){b.textContent='Đã nhập '+f.name+' và đồng bộ lên Firebase.'}).catch(function(){b.textContent='Nhập thất bại: không ghi được lên Firebase.'});return}catch(x){b.textContent='File sao lưu không hợp lệ.'}};r.readAsText(f);e.target.value=''};
-  var todayStr=iso(new Date());
-  document.getElementById('today').textContent='Hôm nay '+dmy(todayStr)+'';
+    <!-- Dynamic View Outlet -->
+    <div id="appView" class="animate-view space-y-6"></div>
+  </main>
 
-  function doneOf(id){var s=0;Object.keys(logs).forEach(function(k){var l=logs[k];if(l.item===id)s+=Number(l.qty)||0});return s}
-  function progOf(it){if(!it.plan)return null;return Math.min(doneOf(it.id)/it.plan,1)}
-  function sortedItems(g){
-    var gi=GROUPS.map(function(x){return x[0]});
-    return Object.keys(items).map(function(k){var o=items[k];o._id=k;return o}).filter(function(o){return g==='all'||o.group===g})
-      .sort(function(a,b){return gi.indexOf(a.group)-gi.indexOf(b.group)||CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||(a.order||0)-(b.order||0)})}
-  function avg(list){var p=list.map(progOf).filter(function(x){return x!==null});return p.length?p.reduce(function(a,b){return a+b},0)/p.length:0}
-  function daysLeft(d){if(!d)return null;return Math.round((new Date(d+'T00:00:00')-new Date(todayStr+'T00:00:00'))/864e5)}
+  <!-- MOBILE BOTTOM NAVIGATION (Mobile-first like Sun Worker) -->
+  <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-spa-sand px-2 py-1.5 flex items-center justify-around">
+    <!-- Rendered by JS -->
+  </nav>
 
-  function renderTabs(){
-    var t=document.getElementById('tabs');t.textContent='';
-    GROUPS.forEach(function(g){t.appendChild(h('button',{role:'tab','aria-selected':String(tab===g[0]),text:g[1],onclick:function(){tab=g[0];render()}}))})}
+  <!-- NOTIFICATION DRAWER / MODAL -->
+  <div id="notifModal" class="hidden fixed inset-0 z-50 bg-spa-navy/40 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-spa-sand flex items-center justify-between bg-spa-ivory">
+        <div>
+          <h2 class="font-bold text-base text-spa-navy flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-spa-scarlet"></i>
+            Thông báo tức thời
+          </h2>
+          <p class="text-xs text-spa-navy/60">Cập nhật theo vai trò hiện tại</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="markAllReadBtn" class="text-xs font-semibold text-spa-scarlet hover:underline">Đọc tất cả</button>
+          <button id="closeNotifBtn" class="p-1.5 rounded-full hover:bg-spa-sand/60 text-spa-navy/70">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notifList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
 
-  function renderOverall(){
-    var all=sortedItems('all'),box=document.getElementById('overall');box.textContent='';
-    var todayQty=0;Object.keys(logs).forEach(function(k){if(logs[k].date===todayStr)todayQty++});
-    var cong=0;all.forEach(function(i){if(i.labor)cong+=doneOf(i._id)});
-    [[Math.round(avg(all)*1000)/10+'%','tiến độ chung'],[String(all.filter(function(i){return !i.labor}).length),'hạng mục'],[fmt(cong),'công đã ghi'],[String(todayQty),'lượt cập nhật hôm nay']]
-      .forEach(function(s){box.appendChild(h('div',{class:'stat'},[h('b',{text:s[0]}),h('span',{text:s[1]})]))})}
+  <!-- GENERIC IN-PAGE MODAL -->
+  <div id="genericModal" class="hidden fixed inset-0 z-50 bg-spa-navy/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-spa-sand overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-spa-ivory border-b border-spa-sand flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-base text-spa-navy"></h3>
+        <button id="closeGenericModal" class="p-1.5 rounded-full hover:bg-spa-sand/60 text-spa-navy/70">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
 
-  function rowFor(it){
-    var done=doneOf(it._id),p=progOf(it),dl=daysLeft(it.deadline),left=it.plan?Math.max(it.plan-done,0):null;
-    var sub=[h('span',{class:'chip',text:it.cat})];
-    if(it.owner)sub.push(it.owner);
-    var nums=it.labor?[h('span',{},['Đã ghi ',h('b',{text:fmt(done)+' công'})])]
-      :[h('span',{},['Kế hoạch ',h('b',{text:fmt(it.plan)+' '+it.unit})]),h('br'),h('span',{},['Đã làm ',h('b',{text:fmt(done)}),' · còn ',h('b',{text:fmt(left)})])];
-    var prog;
-    if(p===null)prog=h('div',{class:'prog'},[h('div',{class:'pct'},['Không có kế hoạch'])]);
-    else{
-      var d=null;if(dl!==null&&p<1)d=h('span',{class:dl<0?'late':dl<=14?'soon':'',text:dl<0?'Quá hạn '+(-dl)+' ngày':'Còn '+dl+' ngày'});
-      prog=h('div',{class:'prog'},[h('div',{class:'bar',role:'progressbar','aria-valuenow':String(Math.round(p*100)),'aria-valuemin':'0','aria-valuemax':'100'},[h('i',{style:'width:'+(p*100)+'%'})]),
-        h('div',{class:'pct'},[h('b',{text:(Math.round(p*1000)/10)+'%'}),d])])}
-    return h('div',{class:'row'},[h('div',{class:'name'},[h('div',{class:'t',text:it.name}),h('div',{class:'s'},sub)]),h('div',{class:'nums'},nums),prog,
-      h('button',{class:'btn',text:'Cập nhật',onclick:function(){openSheet(it._id)}})])}
+  <!-- TOAST STACK -->
+  <div id="toastStack" class="fixed bottom-20 lg:bottom-6 right-4 z-[60] flex flex-col gap-2 max-w-sm"></div>
 
-  function renderMain(){
-    var m=document.getElementById('main');m.textContent='';
-    if(!loaded.items||!loaded.logs){m.appendChild(h('div',{class:'note',text:'Đang tải dữ liệu…'}));return}
-    if(tab==='log')return renderLog(m);
-    var groups=tab==='all'?GROUPS.slice(1,6):GROUPS.filter(function(g){return g[0]===tab});
-    var any=false;
-    groups.forEach(function(g){
-      var list=sortedItems(g[0]);if(!list.length)return;any=true;
-      var cong=0;list.forEach(function(i){if(i.labor)cong+=doneOf(i._id)});
-      m.appendChild(h('section',{class:'group'},[
-        h('div',{class:'ghead'},[h('h2',{text:g[1]}),h('div',{class:'meta',text:'Tiến độ '+(Math.round(avg(list)*1000)/10)+'% · '+fmt(cong)+' công'})]),
-        h('div',{class:'list'},list.map(rowFor))]))});
-    if(!any)m.appendChild(h('div',{class:'empty',text:'Chưa có hạng mục nào. Dữ liệu sẽ hiện ở đây khi được thêm vào.'}))}
+  <script>
+    // =========================================================================
+    // STATE & REALISTIC SEED DATA (Client-side with safe localStorage persistence)
+    // =========================================================================
+    const STORAGE_KEY = 'sun_greenops_spa_v1';
 
-  function renderLog(m){
-    var rows=Object.keys(logs).map(function(k){var l=logs[k];l._id=k;return l}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b._id).localeCompare(String(a._id))});
-    if(!rows.length){m.appendChild(h('div',{class:'empty',text:'Chưa có lượt cập nhật nào. Bấm “Cập nhật” ở một hạng mục để ghi khối lượng ngày.'}));return}
-    var tb=h('tbody');rows.forEach(function(l){var it=items[l.item]||{};
-      tb.appendChild(h('tr',{},[h('td',{text:dmy(l.date)}),h('td',{text:(it.groupName||'')}),h('td',{text:it.name||'(đã xóa)'}),h('td',{class:'r',text:fmt(l.qty)+' '+(it.unit||'')}),h('td',{text:l.note||''})]))});
-    m.appendChild(h('div',{class:'logwrap'},[h('table',{class:'log'},[h('thead',{},[h('tr',{},[h('th',{text:'Ngày'}),h('th',{text:'Tuyến'}),h('th',{text:'Hạng mục'}),h('th',{class:'r',text:'Khối lượng'}),h('th',{text:'Ghi chú'})])]),tb])]))}
+    const ROLE_META = {
+      giam_sat: {
+        label: 'Giám sát',
+        badge: 'Giám sát hiện trường',
+        color: 'bg-spa-leafSoft text-spa-leaf border-spa-leaf/20',
+        desc: 'Theo dõi các dự án được gán, cập nhật tiến độ cây xanh và tạo phiếu đăng ký xe cơ giới.'
+      },
+      quan_ly_phong: {
+        label: 'Quản lý phòng',
+        badge: 'Ban Quản lý Phòng',
+        color: 'bg-sky-50 text-sky-800 border-sky-200',
+        desc: 'Theo dõi tổng quan KPI tiến độ toàn bộ dự án, cảnh báo trễ hạn và giám sát lịch xe.'
+      },
+      truong_co_gioi: {
+        label: 'Trưởng bộ phận cơ giới',
+        badge: 'Điều phối Đội xe & Cơ giới',
+        color: 'bg-spa-goldSoft text-amber-900 border-spa-gold/40',
+        desc: 'Quản lý lịch xe trực quan, phê duyệt phiếu đăng ký, điều động xe và phân công tài xế.'
+      },
+      tai_xe: {
+        label: 'Tài xế',
+        badge: 'Đội ngũ Tài xế',
+        color: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        desc: 'Xem lệnh điều động xe cá nhân theo phong cách thẻ lên tàu, xác nhận nhận lệnh & hoàn thành chuyến.'
+      },
+      admin: {
+        label: 'Admin',
+        badge: 'Quản trị Hệ thống',
+        color: 'bg-rose-50 text-spa-scarlet border-spa-scarlet/20',
+        desc: 'Quản lý toàn bộ tài khoản người dùng, gán Giám sát cho dự án và gán Xe mặc định cho Tài xế.'
+      }
+    };
 
-  function render(){renderTabs();renderOverall();renderMain();if(sheetItem)refreshHistory()}
+    const CATEGORY_LABELS = {
+      cay_bong_mat: 'Cây bóng mát',
+      cay_bui: 'Cây bụi & hoa',
+      tham_co: 'Thảm cỏ',
+      tuoi_tieu: 'Hệ thống tưới'
+    };
 
-  /* side sheet: form stays put while data refreshes; only the history list is rebuilt */
-  var histBox=null,msgBox=null;
-  function closeSheet(){sheetItem=null;histBox=null;msgBox=null;document.getElementById('sheetHost').textContent=''}
-  function openSheet(id){
-    sheetItem=id;var it=items[id],host=document.getElementById('sheetHost');host.textContent='';
-    var date=h('input',{type:'date',id:'f-date',value:todayStr}),qty=h('input',{type:'number',id:'f-qty',inputmode:'decimal',step:'any',min:'0',placeholder:'0'}),note=h('textarea',{id:'f-note',rows:'2',placeholder:'Vị trí, đội thi công…'});
-    msgBox=h('div',{class:'msg','aria-live':'polite'});histBox=h('div',{class:'hist'});
-    var save=h('button',{class:'btn',text:'Lưu khối lượng',onclick:function(){
-      var q=parseFloat(qty.value);
-      if(!(q>0)){setMsg('Nhập khối lượng lớn hơn 0.',true);return}
-      if(!date.value){setMsg('Chọn ngày thi công.',true);return}
-      save.disabled=true;
-      store.addLog({item:id,date:date.value,qty:q,note:note.value.trim()}).then(function(){qty.value='';note.value='';setMsg('Đã lưu '+fmt(q)+' '+it.unit+' ngày '+dmy(date.value)+'.',false);save.disabled=false})
-        .catch(function(){setMsg('Không lưu được lên Firebase. Kiểm tra mạng và Rules.',true);save.disabled=false})}});
-    host.appendChild(h('div',{class:'scrim',onclick:closeSheet}));
-    host.appendChild(h('aside',{class:'sheet',role:'dialog','aria-label':'Cập nhật khối lượng'},[
-      h('div',{},[h('h3',{text:it.name}),h('div',{class:'sub',text:it.groupName+(it.owner?' · '+it.owner:'')+' · đơn vị: '+it.unit})]),
-      h('div',{class:'two'},[h('div',{},[h('label',{for:'f-date',text:'Ngày'}),date]),h('div',{},[h('label',{for:'f-qty',text:'Khối lượng ('+it.unit+')'}),qty])]),
-      h('div',{},[h('label',{for:'f-note',text:'Ghi chú'}),note]),
-      h('div',{},[save,' ',h('button',{class:'btn ghost',text:'Đóng',onclick:closeSheet})]),msgBox,histBox]));
-    refreshHistory();qty.focus()}
-  function setMsg(t,err){if(msgBox){msgBox.textContent=t;msgBox.className='msg'+(err?' err':'')}}
-  function refreshHistory(){
-    if(!histBox||!sheetItem)return;histBox.textContent='';var it=items[sheetItem]||{};
-    var rows=Object.keys(logs).map(function(k){var l=logs[k];l._id=k;return l}).filter(function(l){return l.item===sheetItem}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
-    histBox.appendChild(h('div',{class:'sub',text:'Đã ghi '+fmt(doneOf(sheetItem))+' '+(it.unit||'')+(it.plan?' / '+fmt(it.plan):'')}));
-    if(!rows.length){histBox.appendChild(h('div',{class:'note',text:'Chưa có lượt ghi nào cho hạng mục này.'}));return}
-    rows.forEach(function(l){histBox.appendChild(h('div',{class:'hrow'},[h('div',{},[h('b',{text:fmt(l.qty)+' '+(it.unit||'')}),' · '+dmy(l.date),l.note?h('div',{class:'n',text:l.note}):null]),
-      h('button',{class:'btn danger',text:'Xóa',onclick:function(){store.delLog(l._id)}})]))})}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetItem)closeSheet()});
+    const ALL_PERMISSIONS = [
+      { key: 'xem_tong_quan', label: 'Xem tất cả dự án & tiến độ' },
+      { key: 'xem_du_an_phu_trach', label: 'Theo dõi dự án được gán' },
+      { key: 'cap_nhat_tien_do', label: 'Cập nhật tiến độ cây xanh' },
+      { key: 'dang_ky_xe', label: 'Đăng ký xe cơ giới' },
+      { key: 'duyet_xe', label: 'Duyệt, điều động & quản lý đội xe' },
+      { key: 'xem_lich_xe_ca_nhan', label: 'Xem lịch chạy xe cá nhân' },
+      { key: 'bao_su_co', label: 'Báo cáo sự cố / sai lệch' },
+      { key: 'quan_ly_tai_khoan', label: 'Quản lý tài khoản & mật khẩu' },
+      { key: 'gan_phan_cong', label: 'Gán Giám sát ↔ Dự án & Xe ↔ Tài xế' }
+    ];
 
-  mem=loadStore();items=mem.items;logs=mem.logs;loaded.items=loaded.logs=true;render();connect();
-})();
-</script>
-</body></html>
+    const DEFAULT_ROLE_PERMS = {
+      admin: ['xem_tong_quan', 'xem_du_an_phu_trach', 'cap_nhat_tien_do', 'dang_ky_xe', 'duyet_xe', 'xem_lich_xe_ca_nhan', 'bao_su_co', 'quan_ly_tai_khoan', 'gan_phan_cong'],
+      quan_ly_phong: ['xem_tong_quan', 'bao_su_co'],
+      truong_co_gioi: ['duyet_xe', 'dang_ky_xe', 'bao_su_co'],
+      giam_sat: ['xem_du_an_phu_trach', 'cap_nhat_tien_do', 'dang_ky_xe', 'bao_su_co'],
+      tai_xe: ['xem_lich_xe_ca_nhan', 'bao_su_co']
+    };
+
+    const normalizePhone = (p) => String(p || '').replace(/[^0-9]/g, '');
+
+    function hasPerm(user, perm) {
+      if (!user) return false;
+      const list = Array.isArray(user.permissions) ? user.permissions : (DEFAULT_ROLE_PERMS[user.role] || []);
+      return list.includes(perm);
+    }
+
+    function createInitialState() {
+      return {
+        isAuthenticated: false,
+        currentUserId: 'u_admin',
+        activeTab: 'dashboard',
+        users: [
+          { id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] },
+          { id: 'u_ql', name: 'Trần Thị Lan Anh', phone: '0905334556', password: '123456', email: 'lananh.tt@sungreen.vn', dept: 'Phòng Thi công Cây xanh', role: 'quan_ly_phong', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.quan_ly_phong] },
+          { id: 'u_cg', name: 'Lê Hoàng Nam', phone: '0913778990', password: '123456', email: 'nam.lh@sungreen.vn', dept: 'Bộ phận Cơ giới', role: 'truong_co_gioi', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.truong_co_gioi] },
+          { id: 'u_gs1', name: 'Nguyễn Minh Tuấn', phone: '0935221445', password: '123456', email: 'tuan.nm@sungreen.vn', dept: 'Tổ Giám sát 1', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_gs2', name: 'Đặng Quốc Bảo', phone: '0935667889', password: '123456', email: 'bao.dq@sungreen.vn', dept: 'Tổ Giám sát 2', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_tx1', name: 'Phạm Văn Hùng', phone: '0982104205', password: '123456', email: 'hung.pv@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] },
+          { id: 'u_tx2', name: 'Vũ Đức Thịnh', phone: '0982306407', password: '123456', email: 'thinh.vd@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] },
+          { id: 'u_tx3', name: 'Hoàng Văn Tài', phone: '0982508609', password: '123456', email: 'tai.hv@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] }
+        ],
+        projects: [
+          {
+            id: 'p1',
+            code: 'SPA-CX01',
+            name: 'Cảnh quan Trục DT975 Phú Quốc',
+            zone: 'Nam Đảo · Phân khu A',
+            startDate: '2026-11-01',
+            endDate: '2027-01-15',
+            status: 'dang_thi_cong',
+            supervisorIds: ['u_gs1'],
+            items: {
+              cay_bong_mat: { plan: 320, done: 268, unit: 'cây' },
+              cay_bui: { plan: 1450, done: 1120, unit: 'm²' },
+              tham_co: { plan: 4200, done: 3150, unit: 'm²' },
+              tuoi_tieu: { plan: 100, done: 72, unit: '%' }
+            }
+          },
+          {
+            id: 'p2',
+            code: 'SPA-CX02',
+            name: 'Công viên Hoàng hôn Bãi Kem',
+            zone: 'Nam Đảo · Ven biển',
+            startDate: '2026-10-15',
+            endDate: '2026-12-30',
+            status: 'can_chu_y',
+            supervisorIds: ['u_gs1'],
+            items: {
+              cay_bong_mat: { plan: 180, done: 98, unit: 'cây' },
+              cay_bui: { plan: 980, done: 540, unit: 'm²' },
+              tham_co: { plan: 2600, done: 1400, unit: 'm²' },
+              tuoi_tieu: { plan: 100, done: 45, unit: '%' }
+            }
+          },
+          {
+            id: 'p3',
+            code: 'SPA-CX03',
+            name: 'Đường dạo ven biển Thị trấn Hoàng Hôn',
+            zone: 'Sunset Town',
+            startDate: '2026-09-20',
+            endDate: '2026-12-25',
+            status: 'dang_thi_cong',
+            supervisorIds: ['u_gs2'],
+            items: {
+              cay_bong_mat: { plan: 150, done: 142, unit: 'cây' },
+              cay_bui: { plan: 820, done: 790, unit: 'm²' },
+              tham_co: { plan: 1900, done: 1850, unit: 'm²' },
+              tuoi_tieu: { plan: 100, done: 92, unit: '%' }
+            }
+          },
+          {
+            id: 'p4',
+            code: 'SPA-CX04',
+            name: 'Vườn ươm & Khu phụ trợ Sun Premier',
+            zone: 'An Thới · Khu kỹ thuật',
+            startDate: '2026-11-10',
+            endDate: '2027-02-20',
+            status: 'dang_thi_cong',
+            supervisorIds: ['u_gs2'],
+            items: {
+              cay_bong_mat: { plan: 400, done: 210, unit: 'cây' },
+              cay_bui: { plan: 2200, done: 950, unit: 'm²' },
+              tham_co: { plan: 3000, done: 1200, unit: 'm²' },
+              tuoi_tieu: { plan: 100, done: 60, unit: '%' }
+            }
+          }
+        ],
+        progressLogs: [
+          {
+            id: 'pl1',
+            projectId: 'p1',
+            category: 'cay_bong_mat',
+            delta: 24,
+            unit: 'cây',
+            note: 'Hoàn thành trồng & chống cọc đoạn nút giao C1–C3, đất ẩm tốt.',
+            userId: 'u_gs1',
+            time: '2026-12-22 09:40'
+          },
+          {
+            id: 'pl2',
+            projectId: 'p2',
+            category: 'tuoi_tieu',
+            delta: 10,
+            unit: '%',
+            note: 'Đã lắp xong nhánh ống nhỏ giọt khu bãi cỏ phía Tây. Chờ xe cẩu hạ bồn nước.',
+            userId: 'u_gs1',
+            time: '2026-12-21 16:15'
+          },
+          {
+            id: 'pl3',
+            projectId: 'p3',
+            category: 'tham_co',
+            delta: 180,
+            unit: 'm²',
+            note: 'Trải xong cỏ lá gừng lối đi sát bờ kè, nghiệm thu đợt 1 đạt.',
+            userId: 'u_gs2',
+            time: '2026-12-21 14:20'
+          }
+        ],
+        vehicles: [
+          { id: 'v1', name: 'Xe cẩu tự hành 5T', plate: '68C-045.12', type: 'Cẩu / Nâng', defaultDriverId: 'u_tx1', status: 'san_sang' },
+          { id: 'v2', name: 'Xe ben chở đất 7T', plate: '68C-082.34', type: 'Vận chuyển', defaultDriverId: 'u_tx2', status: 'dang_chay' },
+          { id: 'v3', name: 'Xe bồn tưới cây 8m³', plate: '68C-091.88', type: 'Tưới tiêu', defaultDriverId: 'u_tx3', status: 'san_sang' },
+          { id: 'v4', name: 'Xe tải thùng 3.5T', plate: '68C-033.21', type: 'Vận chuyển', defaultDriverId: 'u_tx1', status: 'san_sang' },
+          { id: 'v5', name: 'Xe cuốc mini 03', plate: '68LA-0124', type: 'Đào hố', defaultDriverId: 'u_tx2', status: 'bao_duong' }
+        ],
+        bookings: [
+          {
+            id: 'bk1',
+            code: 'LDX-2212-01',
+            projectId: 'p1',
+            requesterId: 'u_gs1',
+            vehicleId: 'v1',
+            driverId: 'u_tx1',
+            date: '2026-12-22',
+            startTime: '07:30',
+            endTime: '11:30',
+            location: 'Cổng số 2 · Trục DT975',
+            purpose: 'Cẩu 18 cây giáng hương từ vườn ươm ra hố trồng',
+            status: 'da_duyet',
+            rejectReason: '',
+            approvedBy: 'u_cg',
+            driverConfirmed: true
+          },
+          {
+            id: 'bk2',
+            code: 'LDX-2212-02',
+            projectId: 'p2',
+            requesterId: 'u_gs1',
+            vehicleId: 'v3',
+            driverId: 'u_tx3',
+            date: '2026-12-22',
+            startTime: '13:30',
+            endTime: '16:30',
+            location: 'Bãi Kem · Khu C',
+            purpose: 'Tưới đẫm cây mới trồng & thảm cỏ khu ven biển',
+            status: 'cho_duyet',
+            rejectReason: '',
+            approvedBy: '',
+            driverConfirmed: false
+          },
+          {
+            id: 'bk3',
+            code: 'LDX-2212-03',
+            projectId: 'p3',
+            requesterId: 'u_gs2',
+            vehicleId: 'v2',
+            driverId: 'u_tx2',
+            date: '2026-12-22',
+            startTime: '08:00',
+            endTime: '12:00',
+            location: 'Sunset Town · Lô D4',
+            purpose: 'Chở 4 chuyến đất màu trồng cây bụi',
+            status: 'da_duyet',
+            rejectReason: '',
+            approvedBy: 'u_cg',
+            driverConfirmed: false
+          },
+          {
+            id: 'bk4',
+            code: 'LDX-2312-01',
+            projectId: 'p1',
+            requesterId: 'u_gs1',
+            vehicleId: 'v4',
+            driverId: 'u_tx1',
+            date: '2026-12-23',
+            startTime: '07:00',
+            endTime: '10:30',
+            location: 'Vườn ươm → DT975',
+            purpose: 'Vận chuyển cọc chống & dây buộc cây bóng mát',
+            status: 'da_duyet',
+            rejectReason: '',
+            approvedBy: 'u_cg',
+            driverConfirmed: false
+          },
+          {
+            id: 'bk5',
+            code: 'LDX-2112-04',
+            projectId: 'p4',
+            requesterId: 'u_gs2',
+            vehicleId: 'v1',
+            driverId: 'u_tx1',
+            date: '2026-12-21',
+            startTime: '13:00',
+            endTime: '17:00',
+            location: 'Khu phụ trợ An Thới',
+            purpose: 'Hạ kiện cây dầu nhập bãi',
+            status: 'hoan_thanh',
+            rejectReason: '',
+            approvedBy: 'u_cg',
+            driverConfirmed: true
+          }
+        ],
+        notifications: [
+          { id: 'n1', roleTarget: 'truong_co_gioi', title: 'Phiếu xe mới chờ duyệt', body: 'Nguyễn Minh Tuấn vừa đăng ký Xe bồn tưới cây (68C-091.88) cho Công viên Hoàng hôn Bãi Kem.', time: '10 phút trước', read: false },
+          { id: 'n2', roleTarget: 'tai_xe', userId: 'u_tx1', title: 'Lệnh điều xe ngày 23/12', body: 'LDX-2312-01: Xe tải thùng 3.5T đi Vườn ươm → DT975 (07:00–10:30).', time: '25 phút trước', read: false },
+          { id: 'n3', roleTarget: 'quan_ly_phong', title: 'Cảnh báo tiến độ Bãi Kem', body: 'Dự án Công viên Hoàng hôn Bãi Kem đang đạt khoảng 52%, cần rà soát trước hạn 30/12.', time: '1 giờ trước', read: false },
+          { id: 'n4', roleTarget: 'giam_sat', userId: 'u_gs1', title: 'Phiếu LDX-2212-01 đã duyệt', body: 'Trưởng bộ phận cơ giới đã duyệt Xe cẩu tự hành 5T (tài xế Phạm Văn Hùng).', time: '2 giờ trước', read: true }
+        ],
+        issues: [
+          { id: 'is1', userId: 'u_tx2', ref: 'Xe cuốc mini 03 (68LA-0124)', type: 'Kỹ thuật xe', desc: 'Rò rỉ dầu thủy lực nhẹ ở tay gầu, đề nghị bảo dưỡng trước khi điều động lại.', status: 'dang_xu_ly', time: '2026-12-21 15:40' },
+          { id: 'is2', userId: 'u_gs1', ref: 'Công viên Hoàng hôn Bãi Kem', type: 'Mặt bằng', desc: 'Đoạn C2 còn vướng vật tư nhà thầu xây dựng chưa giải phóng xong.', status: 'moi', time: '2026-12-22 08:50' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.isAuthenticated !== 'boolean') parsed.isAuthenticated = false;
+          if (Array.isArray(parsed.users)) {
+            parsed.users.forEach(u => {
+              if (u.id === 'u_admin' && (u.phone === '0905112233' || u.password === 'admin123')) {
+                u.phone = 'admin';
+                u.password = 'admin';
+              }
+              if (!u.password) u.password = u.role === 'admin' ? 'admin' : '123456';
+              if (!Array.isArray(u.permissions)) u.permissions = [...(DEFAULT_ROLE_PERMS[u.role] || [])];
+            });
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    const DEFAULT_FIREBASE_URL = 'https://cap-nhat-tien-do-default-rtdb.firebaseio.com';
+    const FB_CONFIG_KEY = 'sun_greenops_fb_cfg_v1';
+    const SHARED_KEYS = ['users', 'projects', 'progressLogs', 'vehicles', 'bookings', 'notifications', 'issues'];
+
+    function loadFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(FB_CONFIG_KEY);
+        if (raw) {
+          const cfg = JSON.parse(raw);
+          if (cfg && typeof cfg.dbUrl === 'string' && cfg.dbUrl.trim()) return cfg;
+        }
+      } catch (e) {}
+      return { dbUrl: DEFAULT_FIREBASE_URL, nodePath: 'sun_green_ops_v1', enabled: true };
+    }
+
+    function saveFirebaseConfig(cfg) {
+      try { localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    let fbConfig = loadFirebaseConfig();
+    let fbSyncTimer = null;
+    let fbAutoSaveTimer = null;
+    let fbDirty = false;
+    let fbLastRemoteHash = '';
+    let fbPushInFlight = false;
+    let fbStatus = 'connecting'; // 'online' | 'offline' | 'connecting'
+
+    function updateFirebaseStatusUI(status, detail = '') {
+      fbStatus = status;
+      const dot = document.getElementById('fbStatusDot');
+      const txt = document.getElementById('fbStatusText');
+      if (!dot || !txt) return;
+      if (status === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        txt.textContent = detail || 'Realtime Firebase';
+      } else if (status === 'connecting') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = detail || 'Đang kết nối...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        txt.textContent = detail || 'Lưu cục bộ';
+      }
+    }
+
+    function getSharedPayload() {
+      const payload = { updatedAt: Date.now() };
+      SHARED_KEYS.forEach(k => { payload[k] = state[k] ?? []; });
+      return payload;
+    }
+
+    function buildFirebaseEndpoint() {
+      const base = (fbConfig.dbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      const node = (fbConfig.nodePath || 'sun_green_ops_v1').trim().replace(/^\/+|\/+$/g, '');
+      return `${base}/${node}.json`;
+    }
+
+    async function pushToFirebase(silent = true) {
+      if (!fbConfig.enabled) return false;
+      try {
+        fbPushInFlight = true;
+        const payload = getSharedPayload();
+        const res = await fetch(buildFirebaseEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        fbDirty = false;
+        fbLastRemoteHash = JSON.stringify(SHARED_KEYS.map(k => payload[k]));
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+        updateFirebaseStatusUI('online', `Đã lưu ${hhmm}`);
+        if (!silent) showToast('Đã đẩy dữ liệu lên Firebase Realtime thành công!');
+        return true;
+      } catch (err) {
+        updateFirebaseStatusUI('offline', 'Lưu cục bộ');
+        if (!silent) showToast('Không thể ghi lên Firebase (kiểm tra URL hoặc Rules đọc/ghi).', 'warn');
+        return false;
+      } finally {
+        fbPushInFlight = false;
+      }
+    }
+
+    async function pullFromFirebase(silent = true) {
+      if (!fbConfig.enabled || fbPushInFlight) return false;
+      try {
+        const res = await fetch(buildFirebaseEndpoint(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || typeof data !== 'object') {
+          updateFirebaseStatusUI('online', 'Realtime đã kết nối');
+          await pushToFirebase(true);
+          return true;
+        }
+        const incoming = {};
+        SHARED_KEYS.forEach(k => {
+          if (Array.isArray(data[k])) incoming[k] = data[k];
+          else incoming[k] = state[k] || [];
+        });
+        const hash = JSON.stringify(SHARED_KEYS.map(k => incoming[k]));
+        updateFirebaseStatusUI('online', 'Realtime Firebase');
+        if (hash !== fbLastRemoteHash) {
+          fbLastRemoteHash = hash;
+          SHARED_KEYS.forEach(k => { state[k] = incoming[k]; });
+          if (!state.users.some(u => u.role === 'admin')) {
+            state.users.unshift({ id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] });
+          }
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          const activeTag = document.activeElement?.tagName;
+          const modalOpen = !document.getElementById('genericModal')?.classList.contains('hidden');
+          if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+            renderApp();
+          }
+          if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!');
+        }
+        return true;
+      } catch (err) {
+        updateFirebaseStatusUI('offline', 'Lưu cục bộ');
+        if (!silent) showToast('Chưa kết nối được Firebase (dữ liệu đang lưu trên trình duyệt).', 'warn');
+        return false;
+      }
+    }
+
+    function startFirebasePolling() {
+      if (fbSyncTimer) { clearInterval(fbSyncTimer); fbSyncTimer = null; }
+      if (fbAutoSaveTimer) { clearInterval(fbAutoSaveTimer); fbAutoSaveTimer = null; }
+      if (!fbConfig.enabled) {
+        updateFirebaseStatusUI('offline', 'Đã tắt đồng bộ');
+        return;
+      }
+      pullFromFirebase(true);
+      // Tự động lưu & đồng bộ lên Firebase mỗi 30 giây
+      fbAutoSaveTimer = setInterval(() => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (fbDirty) {
+          pushToFirebase(true);
+        }
+      }, 30000);
+      fbSyncTimer = setInterval(() => {
+        if (!fbDirty) pullFromFirebase(true);
+      }, 30000);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      fbDirty = true;
+      if (fbConfig.enabled) {
+        updateFirebaseStatusUI(fbStatus === 'offline' ? 'offline' : 'connecting', 'Chờ tự lưu (30s)');
+      }
+    }
+
+    let state = loadState();
+    let chartInstances = [];
+
+    // Helpers
+    const getUser = (id) => state.users.find(u => u.id === id);
+    const getCurrentUser = () => getUser(state.currentUserId) || state.users[0];
+    const getProject = (id) => state.projects.find(p => p.id === id);
+    const getVehicle = (id) => state.vehicles.find(v => v.id === id);
+
+    function calcProjectPct(project) {
+      const keys = Object.keys(project.items);
+      if (!keys.length) return 0;
+      const sum = keys.reduce((acc, k) => {
+        const it = project.items[k];
+        if (!it.plan || it.plan <= 0) return acc;
+        return acc + Math.min(100, (it.done / it.plan) * 100);
+      }, 0);
+      return Math.round(sum / keys.length);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function statusBadgeBooking(status) {
+      const map = {
+        cho_duyet: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-200">Chờ duyệt</span>',
+        da_duyet: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-spa-leafSoft text-spa-leaf border border-spa-leaf/25">Đã duyệt</span>',
+        tu_choi: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-100 text-spa-scarlet border border-rose-200">Từ chối</span>',
+        hoan_thanh: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Hoàn thành</span>'
+      };
+      return map[status] || status;
+    }
+
+    function statusBadgeVehicle(status) {
+      const map = {
+        san_sang: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-spa-leafSoft text-spa-leaf">Sẵn sàng</span>',
+        dang_chay: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Đang chạy</span>',
+        bao_duong: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-spa-scarlet">Bảo dưỡng</span>'
+      };
+      return map[status] || status;
+    }
+
+    function pushNotif({ roleTarget, userId, title, body }) {
+      state.notifications.unshift({
+        id: 'n_' + Date.now() + Math.floor(Math.random() * 100),
+        roleTarget,
+        userId: userId || '',
+        title,
+        body,
+        time: 'Vừa xong',
+        read: false
+      });
+      saveState();
+      updateNotifBadge();
+    }
+
+    function showToast(msg, tone = 'success') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const styles = tone === 'error'
+        ? 'bg-spa-scarlet text-white'
+        : tone === 'warn'
+        ? 'bg-spa-navy text-spa-gold'
+        : 'bg-spa-navy text-white';
+      el.className = `toast-enter px-4 py-3 rounded-2xl shadow-lg text-xs font-medium flex items-center gap-2 ${styles}`;
+      el.innerHTML = `<i data-lucide="${tone === 'error' ? 'x-circle' : tone === 'warn' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(msg)}</span>`;
+      stack.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      document.getElementById('genericModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('genericModal').classList.add('hidden');
+    }
+
+    function destroyCharts() {
+      chartInstances.forEach(c => { try { c.destroy(); } catch (e) {} });
+      chartInstances = [];
+    }
+
+    // =========================================================================
+    // ROLE-BASED NAVIGATION
+    // =========================================================================
+    function getTabsForUser(user) {
+      const tabs = [{ id: 'dashboard', label: 'Trang chủ', icon: 'layout-dashboard' }];
+      if (hasPerm(user, 'xem_tong_quan') || hasPerm(user, 'xem_du_an_phu_trach') || hasPerm(user, 'cap_nhat_tien_do')) {
+        tabs.push({ id: 'projects', label: hasPerm(user, 'xem_tong_quan') ? 'Tiến độ dự án' : 'Dự án của tôi', icon: 'trees' });
+      }
+      if (hasPerm(user, 'dang_ky_xe') || hasPerm(user, 'duyet_xe') || hasPerm(user, 'xem_tong_quan')) {
+        tabs.push({ id: 'fleet', label: hasPerm(user, 'duyet_xe') ? 'Duyệt & Điều xe' : (hasPerm(user, 'dang_ky_xe') ? 'Đăng ký xe' : 'Lịch đội xe'), icon: 'truck' });
+      }
+      if (hasPerm(user, 'duyet_xe')) {
+        tabs.push({ id: 'vehicles', label: 'Đội xe', icon: 'car-front' });
+      }
+      if (hasPerm(user, 'xem_lich_xe_ca_nhan') && !hasPerm(user, 'quan_ly_tai_khoan')) {
+        tabs.push({ id: 'my_trips', label: 'Lịch chạy của tôi', icon: 'ticket' });
+      }
+      if (hasPerm(user, 'bao_su_co')) {
+        tabs.push({ id: 'issues', label: 'Sự cố', icon: 'alert-triangle' });
+      }
+      if (hasPerm(user, 'quan_ly_tai_khoan')) {
+        tabs.push({ id: 'admin_users', label: 'Tài khoản', icon: 'users' });
+      }
+      if (hasPerm(user, 'gan_phan_cong')) {
+        tabs.push({ id: 'admin_assign', label: 'Gán dự án & xe', icon: 'link-2' });
+      }
+      return tabs;
+    }
+
+    function renderRoleSwitcher() {
+      const u = getCurrentUser();
+      const nameEl = document.getElementById('headerUserName');
+      const roleEl = document.getElementById('headerUserRole');
+      if (nameEl) nameEl.textContent = u.name;
+      if (roleEl) roleEl.textContent = ROLE_META[u.role]?.label || u.role;
+      const issueBtn = document.getElementById('openIssueBtn');
+      if (issueBtn) issueBtn.classList.toggle('hidden', !hasPerm(u, 'bao_su_co'));
+    }
+
+    function renderLoginScreen() {
+      const loginEl = document.getElementById('loginScreen');
+      if (!loginEl) return;
+      if (state.isAuthenticated) {
+        loginEl.classList.add('hidden');
+        return;
+      }
+      loginEl.classList.remove('hidden');
+      // Login screen kept clean without exposing staff credentials.
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderNav() {
+      const user = getCurrentUser();
+      const tabs = getTabsForUser(user);
+      if (!tabs.some(t => t.id === state.activeTab)) state.activeTab = tabs[0].id;
+
+      const desktop = document.getElementById('desktopNav');
+      desktop.innerHTML = tabs.map(t => {
+        const active = t.id === state.activeTab;
+        return `<button data-tab="${t.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap ${active ? 'tab-btn-active' : 'text-spa-navy/75 hover:text-spa-scarlet hover:bg-white'}">
+          <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+          <span>${t.label}</span>
+        </button>`;
+      }).join('');
+
+      const mobile = document.getElementById('mobileNav');
+      mobile.innerHTML = tabs.slice(0, 5).map(t => {
+        const active = t.id === state.activeTab;
+        return `<button data-tab="${t.id}" class="flex flex-col items-center justify-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold transition ${active ? 'text-spa-scarlet bg-rose-50' : 'text-spa-navy/60'}">
+          <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+          <span>${t.label}</span>
+        </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    function getMyNotifications() {
+      const u = getCurrentUser();
+      return state.notifications.filter(n =>
+        u.role === 'admin' ||
+        n.userId === u.id ||
+        (!n.userId && n.roleTarget === u.role)
+      );
+    }
+
+    function updateNotifBadge() {
+      const unread = getMyNotifications().filter(n => !n.read).length;
+      const badge = document.getElementById('notifBadge');
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderNotifDrawer() {
+      const list = document.getElementById('notifList');
+      const items = getMyNotifications();
+      if (!items.length) {
+        list.innerHTML = `<div class="text-center py-12 text-xs text-spa-navy/50">Chưa có thông báo nào cho vai trò này.</div>`;
+        return;
+      }
+      list.innerHTML = items.map(n => `
+        <div class="p-3.5 rounded-2xl border ${n.read ? 'bg-white border-spa-sand' : 'bg-spa-ivory border-spa-gold/40'} transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-semibold text-xs text-spa-navy flex items-center gap-1.5">
+              ${!n.read ? '<span class="w-2 h-2 rounded-full bg-spa-scarlet shrink-0"></span>' : ''}
+              ${escapeHtml(n.title)}
+            </div>
+            <span class="text-[10px] text-spa-navy/45 shrink-0">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="text-xs text-spa-navy/70 mt-1 leading-relaxed">${escapeHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // HERO BANNER
+    // =========================================================================
+    function renderHero() {
+      const user = getCurrentUser();
+      const meta = ROLE_META[user.role];
+      document.getElementById('heroRoleBadge').textContent = `${meta.badge} · ${user.dept}`;
+      document.getElementById('heroGreeting').textContent = `Xin chào, ${user.name}`;
+      document.getElementById('heroSubtitle').textContent = meta.desc;
+
+      const actions = document.getElementById('heroActions');
+      const btns = [];
+      if (user.role === 'giam_sat' || user.role === 'admin') {
+        btns.push(`<button id="heroBookBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition"><i data-lucide="plus-circle" class="w-4 h-4"></i><span>Đăng ký xe mới</span></button>`);
+      }
+      if (user.role === 'giam_sat') {
+        btns.push(`<button id="heroProgressBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-spa-navy border border-spa-sand text-xs font-semibold hover:border-spa-leaf transition"><i data-lucide="sprout" class="w-4 h-4 text-spa-leaf"></i><span>Cập nhật tiến độ</span></button>`);
+      }
+      if (user.role === 'truong_co_gioi') {
+        const pendingCount = state.bookings.filter(b => b.status === 'cho_duyet').length;
+        btns.push(`<button id="heroApproveBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Duyệt ngay (${pendingCount} chờ)</span></button>`);
+      }
+      if (user.role === 'tai_xe') {
+        btns.push(`<button id="heroTripsBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition"><i data-lucide="ticket" class="w-4 h-4"></i><span>Xem lệnh điều xe</span></button>`);
+      }
+      if (user.role === 'admin') {
+        btns.push(`<button id="heroUserBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-spa-navy border border-spa-sand text-xs font-semibold hover:border-spa-gold transition"><i data-lucide="user-plus" class="w-4 h-4 text-spa-scarlet"></i><span>Thêm người dùng</span></button>`);
+      }
+      actions.innerHTML = btns.join('');
+
+      document.getElementById('heroBookBtn')?.addEventListener('click', () => openBookingModal());
+      document.getElementById('heroProgressBtn')?.addEventListener('click', () => {
+        const myProj = state.projects.filter(p => p.supervisorIds.includes(user.id));
+        if (myProj.length) openProgressModal(myProj[0].id);
+        else showToast('Bạn chưa được Admin gán dự án nào.', 'warn');
+      });
+      document.getElementById('heroApproveBtn')?.addEventListener('click', () => { state.activeTab = 'fleet'; renderApp(); });
+      document.getElementById('heroTripsBtn')?.addEventListener('click', () => { state.activeTab = 'my_trips'; renderApp(); });
+      document.getElementById('heroUserBtn')?.addEventListener('click', () => openUserModal());
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderApp() {
+      renderLoginScreen();
+      if (!state.isAuthenticated) return;
+      destroyCharts();
+      renderRoleSwitcher();
+      renderNav();
+      renderHero();
+      updateNotifBadge();
+
+      const view = document.getElementById('appView');
+      const tab = state.activeTab;
+
+      if (tab === 'dashboard') renderDashboardView(view);
+      else if (tab === 'projects') renderProjectsView(view);
+      else if (tab === 'fleet') renderFleetView(view);
+      else if (tab === 'vehicles') renderVehiclesView(view);
+      else if (tab === 'my_trips') renderMyTripsView(view);
+      else if (tab === 'admin_users') renderAdminUsersView(view);
+      else if (tab === 'admin_assign') renderAdminAssignView(view);
+      else if (tab === 'issues') renderIssuesView(view);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- DASHBOARD ---
+    function renderDashboardView(container) {
+      const user = getCurrentUser();
+      const myProjects = user.role === 'giam_sat'
+        ? state.projects.filter(p => p.supervisorIds.includes(user.id))
+        : state.projects;
+      const avgPct = myProjects.length
+        ? Math.round(myProjects.reduce((s, p) => s + calcProjectPct(p), 0) / myProjects.length)
+        : 0;
+      const pendingBookings = state.bookings.filter(b => b.status === 'cho_duyet').length;
+      const readyVehicles = state.vehicles.filter(v => v.status === 'san_sang').length;
+      const myTripsCount = state.bookings.filter(b => b.driverId === user.id && (b.status === 'da_duyet' || b.status === 'cho_duyet')).length;
+
+      const kpiHtml = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-spa-navy/60">${user.role === 'giam_sat' ? 'Dự án phụ trách' : 'Tổng dự án'}</span>
+              <span class="w-8 h-8 rounded-2xl bg-spa-leafSoft flex items-center justify-center"><i data-lucide="trees" class="w-4 h-4 text-spa-leaf"></i></span>
+            </div>
+            <div class="mt-3 text-2xl sm:text-3xl font-bold text-spa-navy">${myProjects.length}</div>
+            <div class="mt-1 text-[11px] font-medium text-spa-leaf">Tiến độ TB: ${avgPct}%</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-spa-navy/60">Phiếu chờ duyệt</span>
+              <span class="w-8 h-8 rounded-2xl bg-spa-goldSoft flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4 text-amber-700"></i></span>
+            </div>
+            <div class="mt-3 text-2xl sm:text-3xl font-bold text-spa-scarlet">${pendingBookings}</div>
+            <div class="mt-1 text-[11px] text-spa-navy/55">Cần Trưởng cơ giới xử lý</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-spa-navy/60">${user.role === 'tai_xe' ? 'Chuyến sắp tới' : 'Xe sẵn sàng'}</span>
+              <span class="w-8 h-8 rounded-2xl bg-sky-50 flex items-center justify-center"><i data-lucide="truck" class="w-4 h-4 text-sky-700"></i></span>
+            </div>
+            <div class="mt-3 text-2xl sm:text-3xl font-bold text-spa-navy">${user.role === 'tai_xe' ? myTripsCount : `${readyVehicles}/${state.vehicles.length}`}</div>
+            <div class="mt-1 text-[11px] text-spa-navy/55">${user.role === 'tai_xe' ? 'Lệnh được phân công' : 'Đang hoạt động bình thường'}</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-spa-navy/60">Báo cáo sự cố mở</span>
+              <span class="w-8 h-8 rounded-2xl bg-rose-50 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4 text-spa-scarlet"></i></span>
+            </div>
+            <div class="mt-3 text-2xl sm:text-3xl font-bold text-spa-navy">${state.issues.filter(i => i.status !== 'da_xong').length}</div>
+            <div class="mt-1 text-[11px] text-spa-navy/55">Đồng bộ kiểu Sun Worker</div>
+          </div>
+        </div>
+      `;
+
+      // Specific layout for Driver
+      if (user.role === 'tai_xe') {
+        const trips = state.bookings.filter(b => b.driverId === user.id && b.status !== 'tu_choi');
+        container.innerHTML = kpiHtml + `
+          <div class="space-y-3">
+            <h2 class="text-base font-bold text-spa-navy flex items-center gap-2">
+              <i data-lucide="ticket" class="w-4 h-4 text-spa-scarlet"></i> Lệnh điều xe của bạn
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${trips.map(b => renderBoardingPassCard(b, true)).join('') || `<div class="bg-white rounded-3xl p-8 text-center text-sm text-spa-navy/50 border border-spa-sand">Bạn chưa có chuyến xe nào.</div>`}
+            </div>
+          </div>
+        `;
+        bindBoardingPassActions();
+        return;
+      }
+
+      // Main Executive / Supervisor / Fleet / Admin Dashboard
+      container.innerHTML = kpiHtml + `
+        <div class="grid lg:grid-cols-3 gap-5">
+          <!-- Chart: Project Progress -->
+          <div class="lg:col-span-2 bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="font-bold text-base text-spa-navy">Tiến độ thi công cây xanh theo dự án</h2>
+                <p class="text-xs text-spa-navy/55">Tự động tổng hợp trung bình 4 hạng mục: Bóng mát, Bụi/hoa, Thảm cỏ, Tưới</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-spa-cream text-[11px] font-semibold text-spa-navy border border-spa-sand">% hoàn thành</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="projectProgressChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Fleet Booking Status -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe flex flex-col">
+            <div class="mb-3">
+              <h2 class="font-bold text-base text-spa-navy">Tình trạng phiếu điều xe</h2>
+              <p class="text-xs text-spa-navy/55">Phân bổ toàn bộ đội xe cơ giới</p>
+            </div>
+            <div class="relative h-56 flex-1">
+              <canvas id="bookingStatusChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Progress Logs + Upcoming Dispatch -->
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-base text-spa-navy">Nhật ký thi công mới nhất</h2>
+              <button data-goto="projects" class="text-xs font-semibold text-spa-scarlet hover:underline">Xem tất cả</button>
+            </div>
+            <div class="space-y-3">
+              ${state.progressLogs.slice(0, 4).map(log => {
+                const p = getProject(log.projectId);
+                const u = getUser(log.userId);
+                return `<div class="p-3.5 rounded-2xl bg-spa-cream/60 border border-spa-sand flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-2xl bg-spa-leafSoft text-spa-leaf flex items-center justify-center shrink-0">
+                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <span class="font-semibold text-xs text-spa-navy">${escapeHtml(p?.name || 'Dự án')}</span>
+                      <span class="text-[10px] text-spa-navy/50">${escapeHtml(log.time)}</span>
+                    </div>
+                    <p class="text-xs text-spa-navy/75 mt-1"><span class="font-semibold text-spa-leaf">+${log.delta} ${escapeHtml(log.unit)}</span> (${escapeHtml(CATEGORY_LABELS[log.category])}) · ${escapeHtml(log.note)}</p>
+                    <div class="text-[10px] text-spa-navy/50 mt-1">Cập nhật bởi: ${escapeHtml(u?.name || '')}</div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-base text-spa-navy">Lịch điều động xe sắp tới</h2>
+              <button data-goto="fleet" class="text-xs font-semibold text-spa-scarlet hover:underline">Mở lịch xe</button>
+            </div>
+            <div class="space-y-3">
+              ${state.bookings.slice(0, 4).map(b => {
+                const v = getVehicle(b.vehicleId);
+                const p = getProject(b.projectId);
+                const d = getUser(b.driverId);
+                return `<div class="p-3.5 rounded-2xl border border-spa-sand hover:border-spa-gold/50 transition flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-bold text-spa-scarlet">${escapeHtml(b.code)}</span>
+                      <span class="text-xs font-semibold text-spa-navy truncate">${escapeHtml(v?.name || 'Xe')}</span>
+                    </div>
+                    <div class="text-[11px] text-spa-navy/65 mt-0.5">${escapeHtml(b.date)} · ${escapeHtml(b.startTime)}–${escapeHtml(b.endTime)} · ${escapeHtml(p?.name || '')}</div>
+                    <div class="text-[10px] text-spa-navy/50 mt-0.5">Tài xế: ${escapeHtml(d?.name || 'Chưa gán')}</div>
+                  </div>
+                  <div class="shrink-0">${statusBadgeBooking(b.status)}</div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeTab = btn.dataset.goto; renderApp(); });
+      });
+
+      // Render Charts
+      const pCtx = document.getElementById('projectProgressChart');
+      if (pCtx && window.Chart) {
+        chartInstances.push(new Chart(pCtx, {
+          type: 'bar',
+          data: {
+            labels: myProjects.map(p => p.name.length > 22 ? p.name.slice(0, 22) + '…' : p.name),
+            datasets: [{
+              label: '% Hoàn thành',
+              data: myProjects.map(calcProjectPct),
+              backgroundColor: myProjects.map(p => calcProjectPct(p) < 60 ? '#C8102E' : '#1F6E4A'),
+              borderRadius: 10,
+              maxBarThickness: 42
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#F1EAE0' } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        }));
+      }
+
+      const bCtx = document.getElementById('bookingStatusChart');
+      if (bCtx && window.Chart) {
+        const counts = [
+          state.bookings.filter(b => b.status === 'cho_duyet').length,
+          state.bookings.filter(b => b.status === 'da_duyet').length,
+          state.bookings.filter(b => b.status === 'hoan_thanh').length,
+          state.bookings.filter(b => b.status === 'tu_choi').length
+        ];
+        chartInstances.push(new Chart(bCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Chờ duyệt', 'Đã duyệt', 'Hoàn thành', 'Từ chối'],
+            datasets: [{
+              data: counts,
+              backgroundColor: ['#E5AE13', '#1F6E4A', '#14233C', '#C8102E'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }
+          }
+        }));
+      }
+    }
+
+    // --- PROJECTS VIEW ---
+    function renderProjectsView(container) {
+      const user = getCurrentUser();
+      const projects = user.role === 'giam_sat'
+        ? state.projects.filter(p => p.supervisorIds.includes(user.id))
+        : state.projects;
+      const canEdit = user.role === 'giam_sat' || user.role === 'admin';
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-spa-navy">${user.role === 'giam_sat' ? 'Dự án cây xanh bạn phụ trách' : 'Danh sách dự án thi công cây xanh'}</h2>
+            <p class="text-xs text-spa-navy/60">Theo dõi chi tiết 4 hạng mục cảnh quan & lịch sử cập nhật hiện trường</p>
+          </div>
+          ${user.role === 'admin' ? `<button id="addProjectBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold hover:bg-spa-scarletDark transition"><i data-lucide="plus" class="w-4 h-4"></i>Thêm dự án</button>` : ''}
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          ${projects.map(p => {
+            const pct = calcProjectPct(p);
+            const sups = p.supervisorIds.map(id => getUser(id)?.name).filter(Boolean).join(', ') || 'Chưa gán';
+            const warn = pct < 60;
+            return `
+              <article class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-bold tracking-wider text-spa-scarlet uppercase">${escapeHtml(p.code)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${warn ? 'bg-rose-50 text-spa-scarlet' : 'bg-spa-leafSoft text-spa-leaf'}">${warn ? 'Cần đẩy nhanh' : 'Đúng tiến độ'}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-spa-navy mt-1">${escapeHtml(p.name)}</h3>
+                    <div class="text-xs text-spa-navy/60 mt-0.5 flex items-center gap-1">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-gold"></i> ${escapeHtml(p.zone)} · Hạn: ${escapeHtml(p.endDate)}
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-2xl font-bold ${warn ? 'text-spa-scarlet' : 'text-spa-leaf'}">${pct}%</div>
+                    <div class="text-[10px] text-spa-navy/50">Tổng thể</div>
+                  </div>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="w-full h-2.5 bg-spa-cream rounded-full overflow-hidden border border-spa-sand">
+                  <div class="h-full rounded-full transition-all duration-500 ${warn ? 'bg-gradient-to-r from-spa-scarlet to-spa-gold' : 'bg-gradient-to-r from-spa-leaf to-emerald-500'}" style="width:${pct}%"></div>
+                </div>
+
+                <!-- 4 Landscape Categories -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${Object.entries(p.items).map(([k, it]) => {
+                    const iPct = it.plan > 0 ? Math.min(100, Math.round((it.done / it.plan) * 100)) : 0;
+                    return `<div class="p-2.5 rounded-2xl bg-spa-cream/65 border border-spa-sand">
+                      <div class="flex items-center justify-between text-[11px] font-medium text-spa-navy/75">
+                        <span>${escapeHtml(CATEGORY_LABELS[k])}</span>
+                        <span class="font-bold text-spa-navy">${iPct}%</span>
+                      </div>
+                      <div class="text-xs font-semibold text-spa-navy mt-0.5">${it.done.toLocaleString('vi-VN')} / ${it.plan.toLocaleString('vi-VN')} ${escapeHtml(it.unit)}</div>
+                    </div>`;
+                  }).join('')}
+                </div>
+
+                <div class="pt-3 border-t border-spa-sand flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="text-spa-navy/65 flex items-center gap-1.5">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-spa-gold"></i>
+                    <span>Giám sát: <strong class="text-spa-navy">${escapeHtml(sups)}</strong></span>
+                  </div>
+                  ${canEdit ? `<button data-update-proj="${p.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-spa-navy text-white text-xs font-semibold hover:bg-spa-scarlet transition"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i>Cập nhật tiến độ</button>` : `<span class="text-[11px] text-spa-navy/45 italic">Chế độ chỉ xem</span>`}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-update-proj]').forEach(btn => {
+        btn.addEventListener('click', () => openProgressModal(btn.dataset.updateProj));
+      });
+      document.getElementById('addProjectBtn')?.addEventListener('click', () => openAddProjectModal());
+    }
+
+    // --- FLEET BOOKING & APPROVAL VIEW (Layout synced with dangkyxesgc.vercel.app) ---
+    let fleetUI = {
+      subTab: 'book', // 'book' | 'approve' | 'manage'
+      selectedDate: '2026-12-22',
+      calYear: 2026,
+      calMonth: 11, // 0-indexed (11 = December)
+      selVehicleId: '',
+      selStartSlot: '08:00',
+      selEndSlot: '10:30',
+      bookingFilter: 'all'
+    };
+
+    const TIME_SLOTS_30 = (() => {
+      const slots = [];
+      for (let h = 7; h <= 17; h++) {
+        slots.push(`${String(h).padStart(2, '0')}:00`);
+        if (h < 17) slots.push(`${String(h).padStart(2, '0')}:30`);
+      }
+      slots.push('17:30');
+      return slots;
+    })();
+
+    function timeToMins(t) {
+      if (!t || !t.includes(':')) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function add30Mins(t) {
+      const total = timeToMins(t) + 30;
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function getSlotBooking(vehicleId, dateStr, slot) {
+      const sMin = timeToMins(slot);
+      return state.bookings.find(b =>
+        b.vehicleId === vehicleId &&
+        b.date === dateStr &&
+        b.status !== 'tu_choi' &&
+        sMin >= timeToMins(b.startTime) &&
+        sMin < timeToMins(b.endTime)
+      );
+    }
+
+    function renderCompactCalendarHTML() {
+      const year = fleetUI.calYear;
+      const month = fleetUI.calMonth;
+      const firstDay = new Date(year, month, 1);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      // Monday-first offset (0 = Mon ... 6 = Sun)
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const monthLabel = `Tháng ${month + 1}, ${year}`;
+      const dow = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+      const cells = [];
+      for (let i = 0; i < startOffset; i++) {
+        cells.push(`<div class="h-9"></div>`);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isSelected = dStr === fleetUI.selectedDate;
+        const dayBookings = state.bookings.filter(b => b.date === dStr && b.status !== 'tu_choi');
+        const hasPending = dayBookings.some(b => b.status === 'cho_duyet');
+        const hasApproved = dayBookings.some(b => b.status === 'da_duyet' || b.status === 'hoan_thanh');
+
+        cells.push(`
+          <button type="button" data-cal-date="${dStr}" class="h-9 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition border ${isSelected ? 'bg-spa-scarlet text-white border-spa-scarlet shadow-sm' : 'bg-white text-spa-navy border-transparent hover:border-spa-gold/50 hover:bg-spa-ivory'}">
+            <span>${d}</span>
+            <span class="flex items-center gap-0.5 h-1.5 mt-0.5">
+              ${hasPending ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-spa-gold' : 'bg-amber-400'}"></span>` : ''}
+              ${hasApproved ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-spa-leaf'}"></span>` : ''}
+            </span>
+          </button>
+        `);
+      }
+
+      return `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="calendar-days" class="w-4 h-4 text-spa-scarlet"></i>
+              <h3 class="font-bold text-sm text-spa-navy">${monthLabel}</h3>
+              <span class="hidden sm:inline-block text-[11px] text-spa-navy/55">· Đang chọn: <strong class="text-spa-scarlet">${escapeHtml(fleetUI.selectedDate)}</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="hidden md:flex items-center gap-3 text-[10px] text-spa-navy/60 mr-2">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-spa-leaf"></span>Đã duyệt</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Chờ duyệt</span>
+              </div>
+              <button type="button" id="calPrevBtn" class="p-1.5 rounded-full border border-spa-sand hover:bg-spa-cream text-spa-navy" aria-label="Tháng trước">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" id="calNextBtn" class="p-1.5 rounded-full border border-spa-sand hover:bg-spa-cream text-spa-navy" aria-label="Tháng sau">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-spa-navy/45 mb-1">
+            ${dow.map(x => `<div>${x}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+            ${cells.join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlotMatrixHTML() {
+      const dateStr = fleetUI.selectedDate;
+      const selV = fleetUI.selVehicleId || state.vehicles.find(v => v.status !== 'bao_duong')?.id || '';
+      const selStart = timeToMins(fleetUI.selStartSlot);
+      const selEnd = timeToMins(fleetUI.selEndSlot);
+
+      return `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm text-spa-navy flex items-center gap-1.5">
+                <i data-lucide="grid-3x3" class="w-4 h-4 text-spa-gold"></i>
+                Bảng khung giờ 30 phút · Ngày ${escapeHtml(dateStr)}
+              </h3>
+              <p class="text-[11px] text-spa-navy/60">Bấm trực tiếp vào ô trống để chọn xe & khung giờ nhanh cho phiếu đăng ký bên dưới</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-semibold text-spa-navy/70">
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-cream border border-spa-sand"></span>Trống</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-gold/40 border border-spa-gold"></span>Đang chọn</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-300"></span>Chờ duyệt</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-leaf"></span>Đã duyệt</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-1">
+            <table class="w-full border-collapse min-w-[820px] text-[10px]">
+              <thead>
+                <tr>
+                  <th class="sticky left-0 z-10 bg-spa-ivory border border-spa-sand px-2.5 py-2 text-left text-[11px] font-bold text-spa-navy w-[180px]">Xe & Tài xế</th>
+                  ${TIME_SLOTS_30.slice(0, -1).map(slot => `
+                    <th class="border border-spa-sand bg-spa-ivory px-0.5 py-2 font-semibold text-spa-navy/70 ${slot.endsWith(':00') ? 'text-spa-navy' : 'text-spa-navy/40'}">${slot.endsWith(':00') ? slot.slice(0, 2) + 'h' : ':30'}</th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${state.vehicles.map(v => {
+                  const drv = getUser(v.defaultDriverId);
+                  const isMaint = v.status === 'bao_duong';
+                  return `
+                    <tr>
+                      <td class="sticky left-0 z-10 bg-white border border-spa-sand px-2.5 py-2 align-middle">
+                        <div class="font-bold text-[11px] text-spa-navy leading-tight">${escapeHtml(v.name)}</div>
+                        <div class="text-[10px] text-spa-scarlet font-semibold">${escapeHtml(v.plate)}</div>
+                        <div class="text-[9px] text-spa-navy/55 truncate">${escapeHtml(drv?.name || 'Chưa gán')}${drv?.phone ? ' · ' + escapeHtml(drv.phone) : ''}</div>
+                      </td>
+                      ${TIME_SLOTS_30.slice(0, -1).map(slot => {
+                        const bk = getSlotBooking(v.id, dateStr, slot);
+                        const sMin = timeToMins(slot);
+                        const inSelection = !bk && !isMaint && v.id === selV && sMin >= selStart && sMin < selEnd;
+                        let cellCls = 'bg-spa-cream/40 hover:bg-spa-goldSoft/60 cursor-pointer';
+                        let title = `${v.name} · ${slot}–${add30Mins(slot)} (Trống — bấm để chọn)`;
+                        let inner = '';
+                        if (isMaint) {
+                          cellCls = 'bg-rose-50/70 cursor-not-allowed';
+                          title = `${v.name} đang bảo dưỡng`;
+                          inner = `<span class="text-rose-300 font-bold">×</span>`;
+                        } else if (bk) {
+                          if (bk.status === 'cho_duyet') {
+                            cellCls = 'bg-amber-300/90 text-amber-950 cursor-pointer';
+                            title = `Chờ duyệt · ${bk.code} (${bk.startTime}–${bk.endTime}) · ${bk.purpose}`;
+                          } else {
+                            cellCls = 'bg-spa-leaf text-white cursor-pointer';
+                            title = `Đã duyệt · ${bk.code} (${bk.startTime}–${bk.endTime}) · ${bk.purpose}`;
+                          }
+                        } else if (inSelection) {
+                          cellCls = 'bg-spa-gold/45 border-spa-gold cursor-pointer';
+                          title = `Khung giờ đang chọn: ${slot}`;
+                        }
+                        return `<td data-slot-vid="${v.id}" data-slot-time="${slot}" data-slot-booked="${bk ? bk.id : ''}" data-slot-maint="${isMaint ? '1' : '0'}" title="${escapeHtml(title)}" class="border border-spa-sand h-9 text-center transition ${cellCls}">${inner}</td>`;
+                      }).join('')}
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFleetStatusCardsHTML() {
+      return `
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-sm text-spa-navy flex items-center gap-1.5">
+            <i data-lucide="truck" class="w-4 h-4 text-spa-scarlet"></i>
+            Tình trạng đội xe & Thông tin tài xế
+          </h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${state.vehicles.map(v => {
+              const drv = getUser(v.defaultDriverId);
+              return `
+                <div class="bg-white rounded-2xl p-4 border border-spa-sand shadow-luxe flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-spa-scarlet">${escapeHtml(v.plate)}</div>
+                    <div class="font-bold text-sm text-spa-navy truncate mt-0.5">${escapeHtml(v.name)}</div>
+                    <div class="text-[11px] text-spa-navy/55">${escapeHtml(v.type)}</div>
+                    <div class="mt-2 pt-2 border-t border-spa-sand text-[11px] text-spa-navy/80 space-y-0.5">
+                      <div class="flex items-center gap-1.5"><i data-lucide="user" class="w-3 h-3 text-spa-gold"></i><strong>${escapeHtml(drv?.name || 'Chưa gán tài xế')}</strong></div>
+                      <div class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3 h-3 text-spa-leaf"></i><span>${escapeHtml(drv?.phone || '—')}</span></div>
+                    </div>
+                  </div>
+                  <div class="shrink-0">${statusBadgeVehicle(v.status)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInlineBookingFormHTML() {
+      const user = getCurrentUser();
+      const canBook = user.role === 'giam_sat' || user.role === 'truong_co_gioi' || user.role === 'admin';
+      const defaultVid = fleetUI.selVehicleId || state.vehicles.find(v => v.status !== 'bao_duong')?.id || '';
+
+      if (!canBook) {
+        return `<div class="bg-white rounded-3xl p-5 border border-spa-sand text-xs text-spa-navy/65">Vai trò <strong>${escapeHtml(ROLE_META[user.role].label)}</strong> ở chế độ chỉ xem lịch xe. Chuyển sang Giám sát, Trưởng cơ giới hoặc Admin để tạo phiếu đăng ký xe.</div>`;
+      }
+
+      return `
+        <form id="inlineBookForm" class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-spa-sand pb-3">
+            <div>
+              <h3 class="font-bold text-base text-spa-navy flex items-center gap-2">
+                <i data-lucide="file-plus-2" class="w-4 h-4 text-spa-scarlet"></i>
+                Đăng ký xe trực tiếp
+              </h3>
+              <p class="text-[11px] text-spa-navy/55">Chọn nhanh trên ma trận 30 phút phía trên hoặc điền trực tiếp khung giờ bên dưới</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-spa-ivory border border-spa-gold/40 text-[10px] font-bold text-spa-scarlet uppercase">Mẫu DangkyxeSGC</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label class="font-semibold text-spa-navy block mb-1">Xe cơ giới *</label>
+              <select id="ibVeh" required class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
+                ${state.vehicles.map(v => {
+                  const drv = getUser(v.defaultDriverId);
+                  return `<option value="${v.id}" ${v.id === defaultVid ? 'selected' : ''} ${v.status === 'bao_duong' ? 'disabled' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)})${drv ? ' · TX: ' + escapeHtml(drv.name) : ''}${v.status === 'bao_duong' ? ' [Bảo dưỡng]' : ''}</option>`;
+                }).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="font-semibold text-spa-navy block mb-1">Ngày sử dụng *</label>
+              <input id="ibDate" type="date" required value="${escapeHtml(fleetUI.selectedDate)}" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-semibold text-spa-navy block mb-1">Từ giờ *</label>
+                <select id="ibStart" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-2 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
+                  ${TIME_SLOTS_30.slice(0, -1).map(s => `<option value="${s}" ${s === fleetUI.selStartSlot ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold text-spa-navy block mb-1">Đến giờ *</label>
+                <select id="ibEnd" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-2 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
+                  ${TIME_SLOTS_30.slice(1).map(s => `<option value="${s}" ${s === fleetUI.selEndSlot ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="font-semibold text-spa-navy block mb-1">Người đăng ký & SĐT</label>
+              <input id="ibRequester" type="text" value="${escapeHtml(user.name)} · ${escapeHtml(user.phone)}" readonly class="w-full rounded-2xl border border-spa-sand bg-spa-cream/70 px-3 py-2.5 text-spa-navy/75" />
+            </div>
+            <div>
+              <label class="font-semibold text-spa-navy block mb-1">Địa điểm / tuyến đường *</label>
+              <input id="ibLoc" type="text" required placeholder="VD: Vườn ươm → Cổng số 2 DT975" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+            </div>
+          </div>
+
+          <div class="text-xs">
+            <label class="font-semibold text-spa-navy block mb-1">Nội dung công việc / Ghi chú *</label>
+            <textarea id="ibPurp" rows="2" required placeholder="VD: Cẩu 12 cây bàng Đài Loan ra hố trồng..." class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 p-3 focus:outline-none focus:ring-2 focus:ring-spa-gold"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-spa-navy/55">Hệ thống tự động kiểm tra trùng lịch trước khi gửi Trưởng cơ giới duyệt.</span>
+            <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Gửi đăng ký xe</span>
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderFleetView(container) {
+      const user = getCurrentUser();
+      const canApprove = user.role === 'truong_co_gioi' || user.role === 'admin';
+      const bookings = user.role === 'giam_sat'
+        ? state.bookings.filter(b => b.requesterId === user.id || state.projects.find(p => p.id === b.projectId)?.supervisorIds.includes(user.id))
+        : state.bookings;
+
+      const subTabsHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-spa-navy">Đăng ký & Điều động đội xe cơ giới</h2>
+            <p class="text-xs text-spa-navy/60">Bố cục lịch tháng · ma trận 30 phút · form đăng ký nhanh (theo chuẩn DangkyxeSGC)</p>
+          </div>
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-spa-sand shadow-sm">
+            <button type="button" data-fsub="book" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${fleetUI.subTab === 'book' ? 'bg-spa-scarlet text-white' : 'text-spa-navy/70 hover:text-spa-scarlet'}">Lịch & Đăng ký</button>
+            <button type="button" data-fsub="approve" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${fleetUI.subTab === 'approve' ? 'bg-spa-scarlet text-white' : 'text-spa-navy/70 hover:text-spa-scarlet'}">Phiếu & Duyệt xe (${state.bookings.filter(b => b.status === 'cho_duyet').length})</button>
+            ${canApprove ? `<button type="button" data-fsub="manage" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${fleetUI.subTab === 'manage' ? 'bg-spa-scarlet text-white' : 'text-spa-navy/70 hover:text-spa-scarlet'}">Quản lý xe</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      if (fleetUI.subTab === 'book') {
+        container.innerHTML = subTabsHtml + `
+          <div class="space-y-5">
+            ${renderCompactCalendarHTML()}
+            ${renderSlotMatrixHTML()}
+            ${renderInlineBookingFormHTML()}
+            ${renderFleetStatusCardsHTML()}
+          </div>
+        `;
+      } else if (fleetUI.subTab === 'approve') {
+        const filtered = fleetUI.bookingFilter === 'all' ? bookings : bookings.filter(b => b.status === fleetUI.bookingFilter);
+        container.innerHTML = subTabsHtml + `
+          <div id="bookingFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-bf="all" class="bf-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${fleetUI.bookingFilter === 'all' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand'}">Tất cả (${bookings.length})</button>
+            <button data-bf="cho_duyet" class="bf-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${fleetUI.bookingFilter === 'cho_duyet' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand'}">Chờ duyệt (${bookings.filter(b => b.status === 'cho_duyet').length})</button>
+            <button data-bf="da_duyet" class="bf-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${fleetUI.bookingFilter === 'da_duyet' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand'}">Đã duyệt (${bookings.filter(b => b.status === 'da_duyet').length})</button>
+            <button data-bf="hoan_thanh" class="bf-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${fleetUI.bookingFilter === 'hoan_thanh' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand'}">Hoàn thành (${bookings.filter(b => b.status === 'hoan_thanh').length})</button>
+            <button data-bf="tu_choi" class="bf-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${fleetUI.bookingFilter === 'tu_choi' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand'}">Từ chối (${bookings.filter(b => b.status === 'tu_choi').length})</button>
+          </div>
+          <div id="bookingCardsGrid" class="grid md:grid-cols-2 gap-4">
+            ${filtered.length ? filtered.map(b => renderBoardingPassCard(b, false, canApprove)).join('') : `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-spa-navy/50 border border-spa-sand">Không có phiếu nào ở trạng thái này.</div>`}
+          </div>
+        `;
+      } else if (fleetUI.subTab === 'manage' && canApprove) {
+        container.innerHTML = subTabsHtml + `
+          <div class="bg-white rounded-3xl p-5 border border-spa-sand shadow-luxe space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-spa-navy">Quản lý danh mục xe (Thêm / Sửa tên / Xóa)</h3>
+                <p class="text-[11px] text-spa-navy/55">Thay đổi sẽ cập nhật đồng bộ sang ma trận 30 phút và thẻ trạng thái đội xe</p>
+              </div>
+              <button type="button" id="fmAddVehBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold hover:bg-spa-scarletDark transition"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Thêm xe</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${state.vehicles.map(v => {
+                const drv = getUser(v.defaultDriverId);
+                return `
+                  <div class="p-4 rounded-2xl bg-spa-cream/60 border border-spa-sand space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex-1 min-w-0">
+                        <input data-edit-vname="${v.id}" type="text" value="${escapeHtml(v.name)}" class="w-full font-bold text-sm text-spa-navy bg-white border border-spa-sand rounded-xl px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+                        <div class="text-[11px] text-spa-scarlet font-semibold mt-1">${escapeHtml(v.plate)} · ${escapeHtml(v.type)}</div>
+                      </div>
+                      <button type="button" data-del-veh="${v.id}" class="p-1.5 rounded-xl text-spa-scarlet hover:bg-rose-50" title="Xóa xe">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span class="text-spa-navy/70">TX: <strong>${escapeHtml(drv?.name || 'Chưa gán')}</strong></span>
+                      <select data-fm-vstatus="${v.id}" class="rounded-xl border border-spa-sand bg-white px-2 py-1 font-medium cursor-pointer">
+                        <option value="san_sang" ${v.status === 'san_sang' ? 'selected' : ''}>Sẵn sàng</option>
+                        <option value="dang_chay" ${v.status === 'dang_chay' ? 'selected' : ''}>Đang chạy</option>
+                        <option value="bao_duong" ${v.status === 'bao_duong' ? 'selected' : ''}>Bảo dưỡng</option>
+                      </select>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Bind sub-tabs
+      container.querySelectorAll('[data-fsub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fleetUI.subTab = btn.dataset.fsub;
+          renderFleetView(container);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      // Bind calendar
+      document.getElementById('calPrevBtn')?.addEventListener('click', () => {
+        fleetUI.calMonth--;
+        if (fleetUI.calMonth < 0) { fleetUI.calMonth = 11; fleetUI.calYear--; }
+        renderFleetView(container);
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('calNextBtn')?.addEventListener('click', () => {
+        fleetUI.calMonth++;
+        if (fleetUI.calMonth > 11) { fleetUI.calMonth = 0; fleetUI.calYear++; }
+        renderFleetView(container);
+        if (window.lucide) lucide.createIcons();
+      });
+      container.querySelectorAll('[data-cal-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fleetUI.selectedDate = btn.dataset.calDate;
+          renderFleetView(container);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      // Bind 30-min slot clicks
+      container.querySelectorAll('[data-slot-vid]').forEach(td => {
+        td.addEventListener('click', () => {
+          if (td.dataset.slotMaint === '1') return;
+          if (td.dataset.slotBooked) {
+            const bk = state.bookings.find(x => x.id === td.dataset.slotBooked);
+            if (bk) showToast(`${bk.code}: ${bk.startTime}–${bk.endTime} · ${bk.purpose}`, 'warn');
+            return;
+          }
+          const vid = td.dataset.slotVid;
+          const time = td.dataset.slotTime;
+          fleetUI.selVehicleId = vid;
+          fleetUI.selStartSlot = time;
+          fleetUI.selEndSlot = timeToMins(time) + 60 <= timeToMins('17:30')
+            ? `${String(Math.floor((timeToMins(time)+60)/60)).padStart(2,'0')}:${String((timeToMins(time)+60)%60).padStart(2,'0')}`
+            : add30Mins(time);
+          renderFleetView(container);
+          if (window.lucide) lucide.createIcons();
+          document.getElementById('inlineBookForm')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      // Bind inline booking form
+      document.getElementById('ibDate')?.addEventListener('change', (e) => {
+        fleetUI.selectedDate = e.target.value;
+        renderFleetView(container);
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('inlineBookForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const vid = document.getElementById('ibVeh').value;
+        const date = document.getElementById('ibDate').value;
+        const startTime = document.getElementById('ibStart').value;
+        const endTime = document.getElementById('ibEnd').value;
+        const location = document.getElementById('ibLoc').value.trim();
+        const purpose = document.getElementById('ibPurp').value.trim();
+
+        if (timeToMins(endTime) <= timeToMins(startTime)) {
+          showToast('Giờ kết thúc phải lớn hơn giờ bắt đầu.', 'error');
+          return;
+        }
+        const conflict = state.bookings.find(b =>
+          b.vehicleId === vid &&
+          b.date === date &&
+          b.status !== 'tu_choi' &&
+          timeToMins(startTime) < timeToMins(b.endTime) &&
+          timeToMins(endTime) > timeToMins(b.startTime)
+        );
+        if (conflict) {
+          showToast(`Trùng lịch với phiếu ${conflict.code} (${conflict.startTime}–${conflict.endTime}). Vui lòng chọn giờ khác.`, 'error');
+          return;
+        }
+
+        const veh = getVehicle(vid);
+        const code = 'LDX-' + String(Math.floor(1000 + Math.random() * 9000));
+        const newBk = {
+          id: 'bk_' + Date.now(),
+          code,
+          projectId: '',
+          requesterId: user.id,
+          vehicleId: vid,
+          driverId: veh?.defaultDriverId || '',
+          date,
+          startTime,
+          endTime,
+          location,
+          purpose,
+          status: 'cho_duyet',
+          rejectReason: '',
+          approvedBy: '',
+          driverConfirmed: false
+        };
+        state.bookings.unshift(newBk);
+        pushNotif({
+          roleTarget: 'truong_co_gioi',
+          title: `Phiếu xe mới ${code} chờ duyệt`,
+          body: `${user.name} đăng ký ${veh?.name || 'Xe'} ngày ${date} (${startTime}–${endTime}) tại ${location}.`
+        });
+        saveState();
+        showToast(`Đã gửi phiếu đăng ký ${code} thành công!`);
+        fleetUI.selectedDate = date;
+        fleetUI.selStartSlot = startTime;
+        fleetUI.selEndSlot = endTime;
+        renderFleetView(container);
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // Bind approve filter pills
+      container.querySelectorAll('.bf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fleetUI.bookingFilter = btn.dataset.bf;
+          renderFleetView(container);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      // Bind fleet manage actions
+      container.querySelectorAll('[data-edit-vname]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const v = getVehicle(inp.dataset.editVname);
+          if (!v || !inp.value.trim()) return;
+          v.name = inp.value.trim();
+          saveState();
+          showToast(`Đã đổi tên xe ${v.plate} thành "${v.name}"`);
+        });
+      });
+      container.querySelectorAll('[data-fm-vstatus]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const v = getVehicle(sel.dataset.fmVstatus);
+          if (!v) return;
+          v.status = sel.value;
+          saveState();
+          showToast(`Đã cập nhật trạng thái xe ${v.plate}`);
+        });
+      });
+      container.querySelectorAll('[data-del-veh]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const vid = btn.dataset.delVeh;
+          const v = getVehicle(vid);
+          if (!v) return;
+          openModal('Xóa xe khỏi danh mục?', `
+            <div class="space-y-4 text-xs">
+              <p class="text-spa-navy/80">Bạn chắc chắn muốn xóa <strong>${escapeHtml(v.name)} (${escapeHtml(v.plate)})</strong>?</p>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+                <button type="button" id="confirmDelVehBtn" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Xác nhận xóa</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('confirmDelVehBtn').addEventListener('click', () => {
+            state.vehicles = state.vehicles.filter(x => x.id !== vid);
+            saveState();
+            closeModal();
+            showToast(`Đã xóa xe ${v.plate}`, 'warn');
+            renderFleetView(container);
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+      });
+      document.getElementById('fmAddVehBtn')?.addEventListener('click', () => {
+        openModal('Thêm xe cơ giới mới', `
+          <form id="fmAddVehForm" class="space-y-3 text-xs">
+            <div><label class="font-semibold block mb-1">Tên xe</label><input required id="fmNvName" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: Xe cẩu 8T"></div>
+            <div><label class="font-semibold block mb-1">Biển số</label><input required id="fmNvPlate" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: 68C-123.45"></div>
+            <div><label class="font-semibold block mb-1">Loại xe</label><input required id="fmNvType" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: Cẩu / Tưới tiêu / Vận chuyển"></div>
+            <div><label class="font-semibold block mb-1">Tài xế mặc định</label>
+              <select id="fmNvDrv" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+                ${state.users.filter(u => u.role === 'tai_xe').map(u => `<option value="${u.id}">${escapeHtml(u.name)} (${escapeHtml(u.phone)})</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+              <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Lưu xe</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('fmAddVehForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.vehicles.push({
+            id: 'v_' + Date.now(),
+            name: document.getElementById('fmNvName').value.trim(),
+            plate: document.getElementById('fmNvPlate').value.trim(),
+            type: document.getElementById('fmNvType').value.trim(),
+            defaultDriverId: document.getElementById('fmNvDrv').value,
+            status: 'san_sang'
+          });
+          saveState();
+          closeModal();
+          showToast('Đã thêm xe mới vào đội xe.');
+          renderFleetView(container);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      bindBoardingPassActions();
+    }
+
+    function renderBoardingPassCard(b, isDriverMode = false, canApprove = false) {
+      const v = getVehicle(b.vehicleId);
+      const p = getProject(b.projectId);
+      const req = getUser(b.requesterId);
+      const drv = getUser(b.driverId);
+
+      return `
+        <div class="boarding-pass rounded-3xl p-5 shadow-luxe overflow-hidden flex flex-col justify-between gap-3">
+          <div>
+            <!-- Top Row: Flight-style Dispatch Header -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-spa-ivory border border-spa-gold/40 text-[11px] font-bold tracking-wider text-spa-scarlet">${escapeHtml(b.code)}</span>
+                <span class="text-xs font-medium text-spa-navy/55">${escapeHtml(b.date)}</span>
+              </div>
+              ${statusBadgeBooking(b.status)}
+            </div>
+
+            <!-- Route / Time Display -->
+            <div class="mt-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xl font-bold text-spa-navy">${escapeHtml(b.startTime)}</div>
+                <div class="text-[11px] text-spa-navy/55">Xuất phát</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center">
+                <div class="w-full flex items-center gap-1.5 text-spa-gold">
+                  <span class="w-2 h-2 rounded-full border-2 border-spa-gold"></span>
+                  <span class="flex-1 border-t border-dashed border-spa-gold/60"></span>
+                  <i data-lucide="truck" class="w-4 h-4 text-spa-scarlet"></i>
+                  <span class="flex-1 border-t border-dashed border-spa-gold/60"></span>
+                  <span class="w-2 h-2 rounded-full bg-spa-scarlet"></span>
+                </div>
+                <span class="text-[10px] font-semibold text-spa-navy/60 mt-1 truncate max-w-[160px]">${escapeHtml(v?.plate || '')}</span>
+              </div>
+              <div class="text-right">
+                <div class="text-xl font-bold text-spa-navy">${escapeHtml(b.endTime)}</div>
+                <div class="text-[11px] text-spa-navy/55">Dự kiến về</div>
+              </div>
+            </div>
+
+            <div class="mt-3 text-xs space-y-1 text-spa-navy/80">
+              <div class="font-semibold text-spa-navy">${escapeHtml(v?.name || 'Xe chưa gán')} · <span class="font-normal text-spa-navy/65">${escapeHtml(p?.name || '')}</span></div>
+              <div class="flex items-start gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-scarlet mt-0.5 shrink-0"></i><span>${escapeHtml(b.location)}</span></div>
+              <div class="text-spa-navy/65 italic">"${escapeHtml(b.purpose)}"</div>
+              ${b.rejectReason ? `<div class="text-spa-scarlet font-medium bg-rose-50 px-2.5 py-1.5 rounded-xl">Lý do từ chối: ${escapeHtml(b.rejectReason)}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="boarding-divider pt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-3 text-[11px] text-spa-navy/65">
+              <span>Tài xế: <strong class="text-spa-navy">${escapeHtml(drv?.name || 'Chưa gán')}</strong></span>
+              <span>YC: <strong class="text-spa-navy">${escapeHtml(req?.name || '')}</strong></span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              ${canApprove && b.status === 'cho_duyet' ? `
+                <button data-approve="${b.id}" class="px-3 py-1.5 rounded-full bg-spa-leaf text-white font-semibold hover:opacity-90 transition">Duyệt</button>
+                <button data-reject="${b.id}" class="px-3 py-1.5 rounded-full bg-rose-50 text-spa-scarlet border border-rose-200 font-semibold hover:bg-rose-100 transition">Từ chối</button>
+              ` : ''}
+              ${isDriverMode && b.status === 'da_duyet' && !b.driverConfirmed ? `
+                <button data-confirm-trip="${b.id}" class="px-3.5 py-1.5 rounded-full bg-spa-scarlet text-white font-semibold hover:bg-spa-scarletDark transition">Xác nhận nhận lệnh</button>
+              ` : ''}
+              ${isDriverMode && b.status === 'da_duyet' && b.driverConfirmed ? `
+                <button data-finish-trip="${b.id}" class="px-3.5 py-1.5 rounded-full bg-spa-leaf text-white font-semibold hover:opacity-90 transition">Hoàn thành chuyến</button>
+              ` : ''}
+              ${isDriverMode && b.driverConfirmed && b.status === 'da_duyet' ? `<span class="text-[10px] font-semibold text-spa-leaf flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i>Đã nhận</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindBoardingPassActions() {
+      document.querySelectorAll('[data-approve]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.approve;
+          const b = state.bookings.find(x => x.id === id);
+          if (!b) return;
+          openApproveModal(b);
+        });
+      });
+
+      document.querySelectorAll('[data-reject]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.reject;
+          const b = state.bookings.find(x => x.id === id);
+          if (!b) return;
+          openModal('Từ chối phiếu điều xe ' + b.code, `
+            <form id="rejectForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-spa-navy mb-1">Lý do từ chối / đề nghị đổi giờ</label>
+                <textarea id="rejectReasonInput" required rows="3" placeholder="Ví dụ: Trùng lịch cẩu bên DT975, vui lòng dời sang ca chiều 14:00..." class="w-full rounded-2xl border border-spa-sand p-3 text-xs focus:outline-none focus:ring-2 focus:ring-spa-scarlet"></textarea>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand text-xs font-semibold">Hủy</button>
+                <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold">Xác nhận từ chối</button>
+              </div>
+            </form>
+          `);
+          document.getElementById('rejectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            b.status = 'tu_choi';
+            b.rejectReason = document.getElementById('rejectReasonInput').value.trim();
+            b.approvedBy = getCurrentUser().id;
+            pushNotif({
+              roleTarget: 'giam_sat',
+              userId: b.requesterId,
+              title: `Phiếu ${b.code} bị từ chối`,
+              body: b.rejectReason
+            });
+            saveState();
+            closeModal();
+            showToast('Đã từ chối phiếu ' + b.code, 'warn');
+            renderApp();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-confirm-trip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = state.bookings.find(x => x.id === btn.dataset.confirmTrip);
+          if (!b) return;
+          b.driverConfirmed = true;
+          pushNotif({
+            roleTarget: 'truong_co_gioi',
+            title: `Tài xế đã nhận lệnh ${b.code}`,
+            body: `${getCurrentUser().name} đã xác nhận thực hiện chuyến xe ngày ${b.date}.`
+          });
+          saveState();
+          showToast('Đã xác nhận nhận lệnh ' + b.code);
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-finish-trip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = state.bookings.find(x => x.id === btn.dataset.finishTrip);
+          if (!b) return;
+          b.status = 'hoan_thanh';
+          pushNotif({
+            roleTarget: 'giam_sat',
+            userId: b.requesterId,
+            title: `Chuyến xe ${b.code} hoàn thành`,
+            body: `Tài xế ${getCurrentUser().name} đã báo hoàn thành chuyến.`
+          });
+          saveState();
+          showToast('Đã đánh dấu hoàn thành chuyến ' + b.code);
+          renderApp();
+        });
+      });
+    }
+
+    // --- VEHICLES MANAGEMENT (Fleet Head) ---
+    function renderVehiclesView(container) {
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-spa-navy">Danh mục đội xe cơ giới</h2>
+            <p class="text-xs text-spa-navy/60">Cập nhật nhanh trạng thái Sẵn sàng / Đang chạy / Bảo dưỡng</p>
+          </div>
+          <button id="addVehicleBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold hover:bg-spa-scarletDark transition"><i data-lucide="plus" class="w-4 h-4"></i>Thêm xe</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${state.vehicles.map(v => {
+            const drv = getUser(v.defaultDriverId);
+            return `<div class="bg-white rounded-3xl p-5 border border-spa-sand shadow-luxe space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold text-spa-scarlet uppercase">${escapeHtml(v.plate)}</span>
+                  <h3 class="font-bold text-sm text-spa-navy mt-0.5">${escapeHtml(v.name)}</h3>
+                  <div class="text-xs text-spa-navy/55">${escapeHtml(v.type)}</div>
+                </div>
+                ${statusBadgeVehicle(v.status)}
+              </div>
+              <div class="text-xs text-spa-navy/70 pt-2 border-t border-spa-sand flex items-center justify-between gap-2">
+                <span>Tài xế chính: <strong class="text-spa-navy">${escapeHtml(drv?.name || 'Chưa gán')}</strong></span>
+                <select data-vstatus="${v.id}" class="text-[11px] rounded-xl border border-spa-sand px-2 py-1 bg-spa-cream font-medium cursor-pointer">
+                  <option value="san_sang" ${v.status === 'san_sang' ? 'selected' : ''}>Sẵn sàng</option>
+                  <option value="dang_chay" ${v.status === 'dang_chay' ? 'selected' : ''}>Đang chạy</option>
+                  <option value="bao_duong" ${v.status === 'bao_duong' ? 'selected' : ''}>Bảo dưỡng</option>
+                </select>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-vstatus]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const v = getVehicle(sel.dataset.vstatus);
+          if (!v) return;
+          v.status = sel.value;
+          saveState();
+          showToast(`Đã cập nhật trạng thái xe ${v.plate}`);
+          renderApp();
+        });
+      });
+
+      document.getElementById('addVehicleBtn')?.addEventListener('click', () => {
+        openModal('Thêm xe cơ giới mới', `
+          <form id="addVehicleForm" class="space-y-3.5 text-xs">
+            <div><label class="font-semibold block mb-1">Tên xe</label><input required id="nvName" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: Xe cẩu 8T"></div>
+            <div><label class="font-semibold block mb-1">Biển số</label><input required id="nvPlate" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: 68C-123.45"></div>
+            <div><label class="font-semibold block mb-1">Loại xe</label><input required id="nvType" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: Cẩu / Tưới tiêu / Vận chuyển"></div>
+            <div><label class="font-semibold block mb-1">Tài xế mặc định</label>
+              <select id="nvDrv" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+                ${state.users.filter(u => u.role === 'tai_xe').map(u => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+              <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Lưu xe</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('addVehicleForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.vehicles.push({
+            id: 'v_' + Date.now(),
+            name: document.getElementById('nvName').value.trim(),
+            plate: document.getElementById('nvPlate').value.trim(),
+            type: document.getElementById('nvType').value.trim(),
+            defaultDriverId: document.getElementById('nvDrv').value,
+            status: 'san_sang'
+          });
+          saveState();
+          closeModal();
+          showToast('Đã thêm xe mới vào đội xe.');
+          renderApp();
+        });
+      });
+    }
+
+    // --- DRIVER TRIPS ---
+    function renderMyTripsView(container) {
+      const user = getCurrentUser();
+      const trips = state.bookings.filter(b => b.driverId === user.id);
+      container.innerHTML = `
+        <div>
+          <h2 class="text-lg font-bold text-spa-navy">Lịch chạy xe của tôi</h2>
+          <p class="text-xs text-spa-navy/60">Toàn bộ lệnh điều động được Trưởng bộ phận cơ giới gửi cho bạn</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          ${trips.length ? trips.map(b => renderBoardingPassCard(b, true, false)).join('') : `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-spa-navy/50 border border-spa-sand">Chưa có chuyến xe nào được phân công cho bạn.</div>`}
+        </div>
+      `;
+      bindBoardingPassActions();
+    }
+
+    // --- ADMIN: USERS MANAGEMENT ---
+    function renderAdminUsersView(container) {
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-spa-navy">Quản lý tài khoản người dùng toàn công ty</h2>
+            <p class="text-xs text-spa-navy/60">Chỉ Admin mới có quyền thêm, sửa vai trò hoặc khóa/mở khóa tài khoản</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="resetToCleanBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-spa-scarlet border border-rose-200 text-xs font-semibold hover:bg-rose-50 transition"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Xóa dữ liệu mẫu</button>
+            <button id="adminAddUserBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition"><i data-lucide="user-plus" class="w-4 h-4"></i>Thêm tài khoản</button>
+          </div>
+        </div>
+
+        <!-- Firebase Realtime Database Config Panel -->
+        <div class="bg-white rounded-3xl p-5 border border-spa-sand shadow-luxe space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm text-spa-navy flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-spa-scarlet"></i>
+                Kết nối Firebase Realtime Database
+              </h3>
+              <p class="text-[11px] text-spa-navy/60">Tự động đồng bộ dự án, tiến độ, tài khoản, lịch xe & sự cố theo thời gian thực (tự động lưu & đồng bộ mỗi 30 giây)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${fbStatus === 'online' ? 'bg-spa-leafSoft text-spa-leaf' : fbStatus === 'connecting' ? 'bg-amber-100 text-amber-900' : 'bg-rose-50 text-spa-scarlet'}">
+              ${fbStatus === 'online' ? 'Đã kết nối Realtime' : fbStatus === 'connecting' ? 'Đang kết nối...' : 'Đang lưu cục bộ'}
+            </span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="sm:col-span-2">
+              <label class="font-semibold text-spa-navy/75 block mb-1">Database URL</label>
+              <input id="fbUrlInput" type="url" value="${escapeHtml(fbConfig.dbUrl)}" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+            </div>
+            <div>
+              <label class="font-semibold text-spa-navy/75 block mb-1">Nhánh dữ liệu (Node)</label>
+              <input id="fbNodeInput" type="text" value="${escapeHtml(fbConfig.nodePath)}" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-spa-gold" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[10px] text-spa-navy/50">Đặt Rules đọc/ghi phù hợp trên Firebase Console (cap-nhat-tien-do) để mọi thiết bị cập nhật trực tiếp.</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="fbSaveBtn" class="px-3.5 py-1.5 rounded-full border border-spa-sand bg-spa-cream text-xs font-semibold text-spa-navy hover:border-spa-gold">Lưu cấu hình</button>
+              <button type="button" id="fbPullBtn" class="px-3.5 py-1.5 rounded-full bg-spa-navy text-white text-xs font-semibold hover:opacity-90">Kéo dữ liệu về</button>
+              <button type="button" id="fbPushBtn" class="px-3.5 py-1.5 rounded-full bg-spa-leaf text-white text-xs font-semibold hover:opacity-90">Đẩy lên Firebase</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-spa-sand shadow-luxe overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[680px]">
+            <thead class="bg-spa-ivory border-b border-spa-sand text-spa-navy/70 uppercase text-[10px] tracking-wider">
+              <tr>
+                <th class="px-5 py-3.5">Nhân sự</th>
+                <th class="px-5 py-3.5">SĐT / Mật khẩu</th>
+                <th class="px-5 py-3.5">Vai trò & Nhiệm vụ</th>
+                <th class="px-5 py-3.5">Trạng thái</th>
+                <th class="px-5 py-3.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-spa-sand">
+              ${state.users.map(u => {
+                const meta = ROLE_META[u.role];
+                const permsCount = (u.permissions || DEFAULT_ROLE_PERMS[u.role] || []).length;
+                return `<tr class="hover:bg-spa-cream/40 transition">
+                  <td class="px-5 py-3.5">
+                    <div class="font-semibold text-spa-navy">${escapeHtml(u.name)}</div>
+                    <div class="text-[11px] text-spa-navy/55">${escapeHtml(u.dept)}</div>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <div class="font-mono font-semibold text-spa-navy">${escapeHtml(u.phone)}</div>
+                    <div class="text-[10px] text-spa-navy/55 font-mono">MK: ${escapeHtml(u.password || '')}</div>
+                  </td>
+                  <td class="px-5 py-3.5 space-y-1">
+                    <select data-urole="${u.id}" class="text-[11px] rounded-full px-2.5 py-1 border font-semibold cursor-pointer ${meta.color}">
+                      ${Object.entries(ROLE_META).map(([k, m]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}
+                    </select>
+                    <div class="text-[10px] text-spa-navy/55">${permsCount}/${ALL_PERMISSIONS.length} chức năng được cấp</div>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${u.status === 'active' ? 'bg-spa-leafSoft text-spa-leaf' : 'bg-slate-100 text-slate-500'}">${u.status === 'active' ? 'Đang hoạt động' : 'Đã khóa'}</span>
+                  </td>
+                  <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
+                    <button data-edit-user="${u.id}" class="text-[11px] font-semibold text-spa-navy hover:text-spa-scarlet hover:underline">Sửa quyền / MK</button>
+                    <button data-toggle-lock="${u.id}" class="text-[11px] font-semibold ${u.status === 'active' ? 'text-spa-scarlet hover:underline' : 'text-spa-leaf hover:underline'}">
+                      ${u.status === 'active' ? 'Khóa' : 'Mở khóa'}
+                    </button>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('fbSaveBtn')?.addEventListener('click', () => {
+        fbConfig.dbUrl = document.getElementById('fbUrlInput').value.trim() || DEFAULT_FIREBASE_URL;
+        fbConfig.nodePath = document.getElementById('fbNodeInput').value.trim() || 'sun_green_ops_v1';
+        saveFirebaseConfig(fbConfig);
+        showToast('Đã lưu cấu hình Firebase. Đang kiểm tra kết nối...');
+        startFirebasePolling();
+      });
+      document.getElementById('fbPullBtn')?.addEventListener('click', () => pullFromFirebase(false));
+      document.getElementById('fbPushBtn')?.addEventListener('click', () => pushToFirebase(false));
+
+      document.getElementById('adminAddUserBtn')?.addEventListener('click', () => openUserModal());
+      document.getElementById('resetToCleanBtn')?.addEventListener('click', () => {
+        openModal('Xóa toàn bộ dữ liệu mẫu trước khi công bố?', `
+          <div class="space-y-4 text-xs">
+            <p class="text-spa-navy/80 leading-relaxed">Thao tác này sẽ xóa tất cả <strong>dự án mẫu, xe cơ giới mẫu, phiếu đăng ký xe, nhật ký, sự cố và các tài khoản mẫu</strong> để bạn tự thiết lập dữ liệu thật từ đầu. Tài khoản <strong>admin</strong> đang đăng nhập sẽ được giữ nguyên.</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+              <button type="button" id="confirmCleanLaunchBtn" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Xác nhận làm sạch</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('confirmCleanLaunchBtn').addEventListener('click', () => {
+          const adminUser = state.users.find(u => u.id === state.currentUserId) || state.users.find(u => u.role === 'admin');
+          state.users = adminUser ? [adminUser] : [{ id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] }];
+          state.projects = [];
+          state.progressLogs = [];
+          state.vehicles = [];
+          state.bookings = [];
+          state.notifications = [];
+          state.issues = [];
+          state.currentUserId = state.users[0].id;
+          state.isAuthenticated = true;
+          saveState();
+          closeModal();
+          showToast('Đã xóa toàn bộ dữ liệu mẫu. Bạn có thể bắt đầu thiết lập dữ liệu thật!');
+          renderApp();
+        });
+      });
+
+      container.querySelectorAll('[data-edit-user]').forEach(btn => {
+        btn.addEventListener('click', () => openUserModal(btn.dataset.editUser));
+      });
+
+      container.querySelectorAll('[data-urole]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const u = getUser(sel.dataset.urole);
+          if (!u) return;
+          u.role = sel.value;
+          u.permissions = [...(DEFAULT_ROLE_PERMS[u.role] || [])];
+          saveState();
+          showToast(`Đã đổi vai trò & quyền mặc định của ${u.name} thành ${ROLE_META[u.role].label}`);
+          renderApp();
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-lock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = getUser(btn.dataset.toggleLock);
+          if (!u) return;
+          if (u.id === state.currentUserId) {
+            showToast('Không thể khóa tài khoản Admin đang đăng nhập.', 'error');
+            return;
+          }
+          u.status = u.status === 'active' ? 'locked' : 'active';
+          saveState();
+          showToast(u.status === 'active' ? `Đã mở khóa ${u.name}` : `Đã khóa ${u.name}`, u.status === 'active' ? 'success' : 'warn');
+          renderApp();
+        });
+      });
+    }
+
+    // --- ADMIN: ASSIGN SUPERVISOR ↔ PROJECT & VEHICLE ↔ DRIVER ---
+    function renderAdminAssignView(container) {
+      const supervisors = state.users.filter(u => u.role === 'giam_sat');
+      const drivers = state.users.filter(u => u.role === 'tai_xe');
+
+      container.innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- Assign Supervisors to Projects -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-spa-navy flex items-center gap-2"><i data-lucide="trees" class="w-4 h-4 text-spa-leaf"></i>Gán Giám sát ↔ Dự án cây xanh</h2>
+              <p class="text-xs text-spa-navy/60">Giám sát chỉ xem và cập nhật được những dự án được tích chọn bên dưới</p>
+            </div>
+            <div class="space-y-3">
+              ${state.projects.map(p => `
+                <div class="p-4 rounded-2xl bg-spa-cream/60 border border-spa-sand space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold text-spa-scarlet uppercase">${escapeHtml(p.code)}</span>
+                      <div class="font-semibold text-sm text-spa-navy">${escapeHtml(p.name)}</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${supervisors.map(s => {
+                      const assigned = p.supervisorIds.includes(s.id);
+                      return `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium cursor-pointer transition ${assigned ? 'bg-spa-leaf text-white border-spa-leaf' : 'bg-white text-spa-navy border-spa-sand hover:border-spa-leaf'}">
+                        <input type="checkbox" class="sr-only assign-sup-cb" data-pid="${p.id}" data-sid="${s.id}" ${assigned ? 'checked' : ''} />
+                        <i data-lucide="${assigned ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                        <span>${escapeHtml(s.name)}</span>
+                      </label>`;
+                    }).join('') || `<span class="text-xs text-spa-navy/50">Chưa có tài khoản Giám sát nào.</span>`}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Assign Default Drivers to Vehicles -->
+          <section class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-spa-navy flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-spa-scarlet"></i>Gán Xe ↔ Tài xế mặc định</h2>
+              <p class="text-xs text-spa-navy/60">Khi duyệt phiếu, hệ thống tự động gợi ý tài xế mặc định của xe</p>
+            </div>
+            <div class="space-y-3">
+              ${state.vehicles.map(v => `
+                <div class="p-4 rounded-2xl bg-spa-cream/60 border border-spa-sand flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-sm text-spa-navy">${escapeHtml(v.name)}</div>
+                    <div class="text-xs text-spa-navy/60">${escapeHtml(v.plate)} · ${escapeHtml(v.type)}</div>
+                  </div>
+                  <select data-assign-drv="${v.id}" class="rounded-full border border-spa-sand bg-white px-3.5 py-1.5 text-xs font-semibold text-spa-navy cursor-pointer focus:outline-none focus:ring-2 focus:ring-spa-gold">
+                    <option value="">-- Chưa gán --</option>
+                    ${drivers.map(d => `<option value="${d.id}" ${v.defaultDriverId === d.id ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      container.querySelectorAll('.assign-sup-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const p = getProject(cb.dataset.pid);
+          const sid = cb.dataset.sid;
+          if (!p) return;
+          if (cb.checked && !p.supervisorIds.includes(sid)) {
+            p.supervisorIds.push(sid);
+            pushNotif({ roleTarget: 'giam_sat', userId: sid, title: 'Được phân công dự án mới', body: `Admin đã gán bạn phụ trách dự án ${p.name}.` });
+          } else if (!cb.checked) {
+            p.supervisorIds = p.supervisorIds.filter(id => id !== sid);
+          }
+          saveState();
+          showToast('Đã cập nhật phân công giám sát cho ' + p.code);
+          renderApp();
+        });
+      });
+
+      container.querySelectorAll('[data-assign-drv]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const v = getVehicle(sel.dataset.assignDrv);
+          if (!v) return;
+          v.defaultDriverId = sel.value;
+          saveState();
+          showToast(`Đã gán tài xế cho xe ${v.plate}`);
+          renderApp();
+        });
+      });
+    }
+
+    // --- ISSUE REPORTS (Sun Worker-inspired quick discrepancy reporting) ---
+    function renderIssuesView(container) {
+      const user = getCurrentUser();
+      const canResolve = user.role === 'quan_ly_phong' || user.role === 'truong_co_gioi' || user.role === 'admin';
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-spa-navy">Phản ánh sai lệch & Sự cố hiện trường</h2>
+            <p class="text-xs text-spa-navy/60">Thiết kế theo tính năng "Báo cáo sai lệch" trên Sun Worker để xử lý tức thời</p>
+          </div>
+          <button id="createIssueBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold hover:bg-spa-scarletDark transition"><i data-lucide="plus" class="w-4 h-4"></i>Gửi báo cáo mới</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          ${state.issues.map(is => {
+            const u = getUser(is.userId);
+            const badge = is.status === 'da_xong'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-spa-leafSoft text-spa-leaf">Đã xử lý</span>'
+              : is.status === 'dang_xu_ly'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Đang xử lý</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-spa-scarlet">Mới</span>';
+            return `<div class="bg-white rounded-3xl p-5 border border-spa-sand shadow-luxe space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-spa-scarlet">${escapeHtml(is.type)}</span>
+                  <h3 class="font-bold text-sm text-spa-navy">${escapeHtml(is.ref)}</h3>
+                </div>
+                ${badge}
+              </div>
+              <p class="text-xs text-spa-navy/75 leading-relaxed">${escapeHtml(is.desc)}</p>
+              <div class="pt-2 border-t border-spa-sand flex items-center justify-between gap-2 text-[11px] text-spa-navy/55">
+                <span>${escapeHtml(u?.name || '')} · ${escapeHtml(is.time)}</span>
+                ${canResolve && is.status !== 'da_xong' ? `<button data-resolve-issue="${is.id}" class="text-spa-leaf font-semibold hover:underline">Đánh dấu đã xử lý</button>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+      document.getElementById('createIssueBtn')?.addEventListener('click', () => openIssueModal());
+      container.querySelectorAll('[data-resolve-issue]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const it = state.issues.find(i => i.id === btn.dataset.resolveIssue);
+          if (!it) return;
+          it.status = 'da_xong';
+          saveState();
+          showToast('Đã cập nhật trạng thái xử lý sự cố.');
+          renderApp();
+        });
+      });
+    }
+
+    // =========================================================================
+    // MODALS (Progress, Booking, Approve, User, Project, Issue)
+    // =========================================================================
+    function openProgressModal(projectId) {
+      const p = getProject(projectId);
+      if (!p) return;
+      openModal('Cập nhật tiến độ · ' + p.name, `
+        <form id="progForm" class="space-y-3.5 text-xs">
+          <div>
+            <label class="font-semibold block mb-1">Hạng mục thi công</label>
+            <select id="pgCat" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              ${Object.entries(p.items).map(([k, it]) => `<option value="${k}">${escapeHtml(CATEGORY_LABELS[k])} (Hiện tại: ${it.done}/${it.plan} ${escapeHtml(it.unit)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Khối lượng thực hiện thêm hôm nay</label>
+            <input id="pgDelta" type="number" min="1" required value="10" class="w-full rounded-2xl border border-spa-sand px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Ghi chú hiện trường / vướng mắc</label>
+            <textarea id="pgNote" rows="3" required placeholder="Mô tả vị trí đã thi công, chất lượng cây, hoặc vướng mắc..." class="w-full rounded-2xl border border-spa-sand p-3"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-leaf text-white font-semibold">Lưu cập nhật</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('progForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = document.getElementById('pgCat').value;
+        const delta = Math.max(0, Number(document.getElementById('pgDelta').value || 0));
+        const note = document.getElementById('pgNote').value.trim();
+        const item = p.items[cat];
+        item.done = Math.min(item.plan, item.done + delta);
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        state.progressLogs.unshift({
+          id: 'pl_' + Date.now(),
+          projectId: p.id,
+          category: cat,
+          delta,
+          unit: item.unit,
+          note,
+          userId: getCurrentUser().id,
+          time: stamp
+        });
+        pushNotif({
+          roleTarget: 'quan_ly_phong',
+          title: `Cập nhật tiến độ · ${p.code}`,
+          body: `${getCurrentUser().name} báo cáo +${delta} ${item.unit} (${CATEGORY_LABELS[cat]}). Tiến độ tổng: ${calcProjectPct(p)}%.`
+        });
+        saveState();
+        closeModal();
+        showToast(`Đã cập nhật ${p.name} (${calcProjectPct(p)}%)`);
+        renderApp();
+      });
+    }
+
+    function openBookingModal() {
+      const user = getCurrentUser();
+      const myProjects = user.role === 'giam_sat'
+        ? state.projects.filter(p => p.supervisorIds.includes(user.id))
+        : state.projects;
+      if (!myProjects.length) {
+        showToast('Bạn chưa được Admin gán dự án nào để đăng ký xe.', 'warn');
+        return;
+      }
+      openModal('Tạo phiếu đăng ký xe cơ giới', `
+        <form id="bookForm" class="space-y-3 text-xs">
+          <div>
+            <label class="font-semibold block mb-1">Dự án</label>
+            <select id="bkProj" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              ${myProjects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Chọn xe cơ giới</label>
+            <select id="bkVeh" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              ${state.vehicles.map(v => `<option value="${v.id}" ${v.status === 'bao_duong' ? 'disabled' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)}) ${v.status === 'bao_duong' ? '- Đang bảo dưỡng' : ''}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="font-semibold block mb-1">Ngày</label><input id="bkDate" type="date" required value="2026-12-23" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
+            <div><label class="font-semibold block mb-1">Giờ đi</label><input id="bkStart" type="time" required value="08:00" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
+            <div><label class="font-semibold block mb-1">Giờ về</label><input id="bkEnd" type="time" required value="11:30" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Địa điểm tập kết / tuyến đường</label>
+            <input id="bkLoc" required placeholder="VD: Cổng số 2 · Vườn ươm → DT975" class="w-full rounded-2xl border border-spa-sand px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Nội dung công việc</label>
+            <textarea id="bkPurp" rows="2" required placeholder="VD: Cẩu 12 cây bàng Đài Loan ra hố trồng..." class="w-full rounded-2xl border border-spa-sand p-2.5"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Gửi phiếu đăng ký</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('bookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const veh = getVehicle(document.getElementById('bkVeh').value);
+        const code = 'LDX-' + String(Math.floor(1000 + Math.random() * 9000));
+        const b = {
+          id: 'bk_' + Date.now(),
+          code,
+          projectId: document.getElementById('bkProj').value,
+          requesterId: user.id,
+          vehicleId: veh.id,
+          driverId: veh.defaultDriverId || '',
+          date: document.getElementById('bkDate').value,
+          startTime: document.getElementById('bkStart').value,
+          endTime: document.getElementById('bkEnd').value,
+          location: document.getElementById('bkLoc').value.trim(),
+          purpose: document.getElementById('bkPurp').value.trim(),
+          status: 'cho_duyet',
+          rejectReason: '',
+          approvedBy: '',
+          driverConfirmed: false
+        };
+        state.bookings.unshift(b);
+        pushNotif({
+          roleTarget: 'truong_co_gioi',
+          title: `Phiếu xe mới ${code} chờ duyệt`,
+          body: `${user.name} đăng ký ${veh.name} ngày ${b.date} (${b.startTime}–${b.endTime}).`
+        });
+        saveState();
+        closeModal();
+        showToast('Đã gửi phiếu đăng ký ' + code);
+        renderApp();
+      });
+    }
+
+    function openApproveModal(b) {
+      const drivers = state.users.filter(u => u.role === 'tai_xe');
+      openModal('Duyệt & Điều động · ' + b.code, `
+        <form id="approveForm" class="space-y-3.5 text-xs">
+          <div class="p-3 rounded-2xl bg-spa-ivory border border-spa-sand text-spa-navy/80">
+            <strong>${escapeHtml(getProject(b.projectId)?.name || '')}</strong> · ${escapeHtml(b.date)} (${escapeHtml(b.startTime)}–${escapeHtml(b.endTime)})<br/>
+            <span>${escapeHtml(b.purpose)}</span>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Xác nhận xe điều động</label>
+            <select id="apVeh" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              ${state.vehicles.map(v => `<option value="${v.id}" ${v.id === b.vehicleId ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Phân công tài xế</label>
+            <select id="apDrv" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              ${drivers.map(d => `<option value="${d.id}" ${d.id === b.driverId ? 'selected' : ''}>${escapeHtml(d.name)} (${escapeHtml(d.phone)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-leaf text-white font-semibold">Phê duyệt & Gửi lệnh</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('approveForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        b.vehicleId = document.getElementById('apVeh').value;
+        b.driverId = document.getElementById('apDrv').value;
+        b.status = 'da_duyet';
+        b.approvedBy = getCurrentUser().id;
+        const v = getVehicle(b.vehicleId);
+        const drv = getUser(b.driverId);
+        pushNotif({
+          roleTarget: 'tai_xe',
+          userId: b.driverId,
+          title: `Lệnh điều xe mới ${b.code}`,
+          body: `${v?.name || 'Xe'} (${v?.plate || ''}) · ${b.date} ${b.startTime}–${b.endTime} tại ${b.location}.`
+        });
+        pushNotif({
+          roleTarget: 'giam_sat',
+          userId: b.requesterId,
+          title: `Phiếu ${b.code} đã được duyệt`,
+          body: `Xe ${v?.plate || ''} · Tài xế: ${drv?.name || ''}.`
+        });
+        saveState();
+        closeModal();
+        showToast('Đã duyệt và gửi lệnh điều xe tới ' + (drv?.name || 'tài xế'));
+        renderApp();
+      });
+    }
+
+    function openUserModal(editUserId = null) {
+      const existing = editUserId ? getUser(editUserId) : null;
+      const initialRole = existing ? existing.role : 'giam_sat';
+      const initialPerms = existing ? (existing.permissions || DEFAULT_ROLE_PERMS[existing.role] || []) : DEFAULT_ROLE_PERMS.giam_sat;
+
+      openModal(existing ? `Cập nhật tài khoản · ${existing.name}` : 'Thêm tài khoản người dùng mới', `
+        <form id="userForm" class="space-y-3 text-xs">
+          <div><label class="font-semibold block mb-1">Họ và tên *</label><input id="nuName" required value="${escapeHtml(existing?.name || '')}" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="VD: Nguyễn Văn A"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="font-semibold block mb-1">Số điện thoại đăng nhập *</label><input id="nuPhone" required value="${escapeHtml(existing?.phone || '')}" class="w-full rounded-2xl border border-spa-sand px-3 py-2 font-mono" placeholder="0905112233"></div>
+            <div><label class="font-semibold block mb-1">Mật khẩu *</label><input id="nuPassword" required value="${escapeHtml(existing?.password || '123456')}" class="w-full rounded-2xl border border-spa-sand px-3 py-2 font-mono" placeholder="Nhập mật khẩu cấp"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="font-semibold block mb-1">Bộ phận *</label><input id="nuDept" required value="${escapeHtml(existing?.dept || '')}" class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="Tổ Giám sát 3"></div>
+            <div><label class="font-semibold block mb-1">Vai trò</label>
+              <select id="nuRole" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+                ${Object.entries(ROLE_META).map(([k, m]) => `<option value="${k}" ${initialRole === k ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="pt-1">
+            <div class="font-semibold text-spa-navy mb-1.5">Danh sách chức năng & nhiệm vụ được phép:</div>
+            <div id="nuPermGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-spa-cream/60 p-3 rounded-2xl border border-spa-sand">
+              ${ALL_PERMISSIONS.map(pm => `
+                <label class="inline-flex items-center gap-2 cursor-pointer text-[11px] text-spa-navy/85">
+                  <input type="checkbox" class="nu-perm-cb rounded accent-[#C8102E]" value="${pm.key}" ${initialPerms.includes(pm.key) ? 'checked' : ''} />
+                  <span>${escapeHtml(pm.label)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">${existing ? 'Lưu thay đổi' : 'Tạo tài khoản'}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('nuRole').addEventListener('change', (e) => {
+        const defaults = DEFAULT_ROLE_PERMS[e.target.value] || [];
+        document.querySelectorAll('.nu-perm-cb').forEach(cb => {
+          cb.checked = defaults.includes(cb.value);
+        });
+      });
+
+      document.getElementById('userForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('nuPhone').value.trim();
+        const dup = state.users.find(u => (String(u.phone || '').trim().toLowerCase() === phone.toLowerCase() || (normalizePhone(phone).length > 0 && normalizePhone(u.phone) === normalizePhone(phone))) && (!existing || u.id !== existing.id));
+        if (dup) {
+          showToast(`Số điện thoại ${phone} đã thuộc về ${dup.name}.`, 'error');
+          return;
+        }
+        const perms = Array.from(document.querySelectorAll('.nu-perm-cb:checked')).map(cb => cb.value);
+        if (existing) {
+          existing.name = document.getElementById('nuName').value.trim();
+          existing.phone = phone;
+          existing.password = document.getElementById('nuPassword').value;
+          existing.dept = document.getElementById('nuDept').value.trim();
+          existing.role = document.getElementById('nuRole').value;
+          existing.permissions = perms;
+          showToast(`Đã cập nhật tài khoản ${existing.name}.`);
+        } else {
+          state.users.push({
+            id: 'u_' + Date.now(),
+            name: document.getElementById('nuName').value.trim(),
+            email: '',
+            phone,
+            password: document.getElementById('nuPassword').value,
+            dept: document.getElementById('nuDept').value.trim(),
+            role: document.getElementById('nuRole').value,
+            permissions: perms,
+            status: 'active'
+          });
+          showToast('Đã tạo tài khoản mới thành công.');
+        }
+        saveState();
+        closeModal();
+        renderApp();
+      });
+    }
+
+    function openAddProjectModal() {
+      openModal('Thêm dự án thi công cây xanh', `
+        <form id="projAddForm" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="font-semibold block mb-1">Mã dự án</label><input id="npCode" required class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="SPA-CX05"></div>
+            <div><label class="font-semibold block mb-1">Hạn hoàn thành</label><input id="npEnd" type="date" required value="2027-03-30" class="w-full rounded-2xl border border-spa-sand px-3 py-2"></div>
+          </div>
+          <div><label class="font-semibold block mb-1">Tên dự án</label><input id="npName" required class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="Cảnh quan Công viên Trung tâm"></div>
+          <div><label class="font-semibold block mb-1">Khu vực</label><input id="npZone" required class="w-full rounded-2xl border border-spa-sand px-3 py-2" placeholder="Nam Đảo · Phân khu B"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Lưu dự án</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('projAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.projects.push({
+          id: 'p_' + Date.now(),
+          code: document.getElementById('npCode').value.trim(),
+          name: document.getElementById('npName').value.trim(),
+          zone: document.getElementById('npZone').value.trim(),
+          startDate: '2026-12-22',
+          endDate: document.getElementById('npEnd').value,
+          status: 'dang_thi_cong',
+          supervisorIds: [],
+          items: {
+            cay_bong_mat: { plan: 100, done: 0, unit: 'cây' },
+            cay_bui: { plan: 500, done: 0, unit: 'm²' },
+            tham_co: { plan: 1000, done: 0, unit: 'm²' },
+            tuoi_tieu: { plan: 100, done: 0, unit: '%' }
+          }
+        });
+        saveState();
+        closeModal();
+        showToast('Đã tạo dự án mới. Vào mục Gán dự án & xe để phân công Giám sát.');
+        renderApp();
+      });
+    }
+
+    function openIssueModal() {
+      openModal('Gửi báo cáo sự cố / sai lệch nhanh', `
+        <form id="issueForm" class="space-y-3 text-xs">
+          <div>
+            <label class="font-semibold block mb-1">Phân loại</label>
+            <select id="isType" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
+              <option value="Kỹ thuật xe">Kỹ thuật xe cơ giới</option>
+              <option value="Mặt bằng">Vướng mặt bằng thi công</option>
+              <option value="Vật tư cây xanh">Thiếu / lỗi vật tư cây xanh</option>
+              <option value="Sai lệch lịch">Sai lệch lịch điều xe</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Liên quan đến (dự án / xe)</label>
+            <input id="isRef" required placeholder="VD: Xe cẩu 68C-045.12 hoặc DT975" class="w-full rounded-2xl border border-spa-sand px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Mô tả chi tiết</label>
+            <textarea id="isDesc" rows="3" required placeholder="Mô tả tình trạng để quản lý xử lý kịp thời..." class="w-full rounded-2xl border border-spa-sand p-3"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Gửi báo cáo</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('issueForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        state.issues.unshift({
+          id: 'is_' + Date.now(),
+          userId: getCurrentUser().id,
+          ref: document.getElementById('isRef').value.trim(),
+          type: document.getElementById('isType').value,
+          desc: document.getElementById('isDesc').value.trim(),
+          status: 'moi',
+          time: stamp
+        });
+        pushNotif({
+          roleTarget: 'quan_ly_phong',
+          title: 'Báo cáo sự cố mới',
+          body: `${getCurrentUser().name} báo ${document.getElementById('isType').value}: ${document.getElementById('isRef').value.trim()}`
+        });
+        saveState();
+        closeModal();
+        showToast('Đã gửi báo cáo sự cố thành công.');
+        renderApp();
+      });
+    }
+
+    // =========================================================================
+    // GLOBAL EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('toggleLoginPwd')?.addEventListener('click', () => {
+      const inp = document.getElementById('loginPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawUser = document.getElementById('loginPhone').value.trim();
+      const normUser = normalizePhone(rawUser);
+      const pwd = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginError');
+      const found = state.users.find(u => {
+        const matchText = String(u.phone || '').trim().toLowerCase() === rawUser.toLowerCase();
+        const matchDigits = normUser.length > 0 && normalizePhone(u.phone) === normUser;
+        return (matchText || matchDigits) && u.password === pwd;
+      });
+      if (!found) {
+        errBox.textContent = 'Số điện thoại hoặc mật khẩu không đúng. Vui lòng kiểm tra lại với Admin.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (found.status === 'locked') {
+        errBox.textContent = 'Tài khoản của bạn đang bị khóa. Vui lòng liên hệ Admin.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      state.isAuthenticated = true;
+      state.currentUserId = found.id;
+      state.activeTab = 'dashboard';
+      saveState();
+      showToast(`Đăng nhập thành công: ${found.name} (${ROLE_META[found.role].label})`);
+      renderApp();
+    });
+
+    function doLogout() {
+      state.isAuthenticated = false;
+      saveState();
+      document.getElementById('loginPassword').value = '';
+      renderApp();
+    }
+    document.getElementById('logoutBtn')?.addEventListener('click', doLogout);
+    document.getElementById('logoutBtnMobile')?.addEventListener('click', doLogout);
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      state.activeTab = 'dashboard';
+      renderApp();
+    });
+
+    document.getElementById('openIssueBtn').addEventListener('click', () => openIssueModal());
+
+    document.getElementById('notifBtn').addEventListener('click', () => {
+      renderNotifDrawer();
+      document.getElementById('notifModal').classList.remove('hidden');
+    });
+    document.getElementById('closeNotifBtn').addEventListener('click', () => {
+      document.getElementById('notifModal').classList.add('hidden');
+    });
+    document.getElementById('notifModal').addEventListener('click', (e) => {
+      if (e.target.id === 'notifModal') document.getElementById('notifModal').classList.add('hidden');
+    });
+    document.getElementById('markAllReadBtn').addEventListener('click', () => {
+      getMyNotifications().forEach(n => { n.read = true; });
+      saveState();
+      updateNotifBadge();
+      renderNotifDrawer();
+    });
+
+    document.getElementById('closeGenericModal').addEventListener('click', closeModal);
+    document.getElementById('genericModal').addEventListener('click', (e) => {
+      if (e.target.id === 'genericModal') closeModal();
+    });
+
+    // Boot
+    renderApp();
+    startFirebasePolling();
+  </script>
+</body>
+</html>
