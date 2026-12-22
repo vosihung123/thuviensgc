@@ -4,44 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phú Quốc Landscape · Thi công cây xanh & Cơ giới</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            spa: {
-              scarlet: '#C8102E',
-              scarletDark: '#9F0B23',
-              gold: '#E5AE13',
-              goldSoft: '#FDF3D1',
-              amber: '#F39C12',
-              navy: '#14233C',
-              navySoft: '#1E3254',
-              cream: '#FAF7F2',
-              ivory: '#FFFBF5',
-              sand: '#EFE7DC',
-              leaf: '#1F6E4A',
-              leafSoft: '#E8F5EE'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['"Playfair Display"', 'Georgia', 'serif']
-          },
-          boxShadow: {
-            luxe: '0 10px 30px -10px rgba(20, 35, 60, 0.08), 0 2px 6px -1px rgba(20, 35, 60, 0.04)',
-            glow: '0 12px 28px -8px rgba(200, 16, 46, 0.22)'
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body {
       background-color: #FAF7F2;
@@ -97,6 +64,11 @@
     .animate-view { animation: fadeSlide 0.25s ease-out; }
     .toast-enter { animation: fadeSlide 0.2s ease-out; }
   </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-right-1{right:-.25rem}.-right-16{right:-4rem}.-top-1{top:-.25rem}.-top-16{top:-4rem}.bottom-0{bottom:0}.bottom-20{bottom:5rem}.left-0{left:0}.left-3\.5{left:.875rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\/2{top:50%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.col-span-2{grid-column:span 2/span 2}.col-span-6{grid-column:span 6/span 6}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-3\.5{margin-top:.875rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-64{height:16rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-full{height:100%}.max-h-72{max-height:18rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[180px\]{width:180px}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[18px\]{min-width:18px}.min-w-\[680px\]{min-width:680px}.min-w-\[820px\]{min-width:820px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-\[130px\]{max-width:130px}.max-w-\[160px\]{max-width:160px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-spa-sand>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 231 220/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-spa-gold{--tw-border-opacity:1;border-color:rgb(229 174 19/var(--tw-border-opacity,1))}.border-spa-gold\/30{border-color:rgba(229,174,19,.3)}.border-spa-gold\/40{border-color:rgba(229,174,19,.4)}.border-spa-gold\/60{border-color:rgba(229,174,19,.6)}.border-spa-leaf{--tw-border-opacity:1;border-color:rgb(31 110 74/var(--tw-border-opacity,1))}.border-spa-leaf\/20{border-color:rgba(31,110,74,.2)}.border-spa-leaf\/25{border-color:rgba(31,110,74,.25)}.border-spa-leaf\/30{border-color:rgba(31,110,74,.3)}.border-spa-sand{--tw-border-opacity:1;border-color:rgb(239 231 220/var(--tw-border-opacity,1))}.border-spa-scarlet{--tw-border-opacity:1;border-color:rgb(200 16 46/var(--tw-border-opacity,1))}.border-spa-scarlet\/20{border-color:rgba(200,16,46,.2)}.border-transparent{border-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.bg-amber-300\/90{background-color:rgba(252,211,77,.9)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-spa-cream{--tw-bg-opacity:1;background-color:rgb(250 247 242/var(--tw-bg-opacity,1))}.bg-spa-cream\/40{background-color:hsla(38,44%,96%,.4)}.bg-spa-cream\/60{background-color:hsla(38,44%,96%,.6)}.bg-spa-cream\/65{background-color:hsla(38,44%,96%,.65)}.bg-spa-cream\/70{background-color:hsla(38,44%,96%,.7)}.bg-spa-gold{--tw-bg-opacity:1;background-color:rgb(229 174 19/var(--tw-bg-opacity,1))}.bg-spa-gold\/40{background-color:rgba(229,174,19,.4)}.bg-spa-gold\/45{background-color:rgba(229,174,19,.45)}.bg-spa-goldSoft{--tw-bg-opacity:1;background-color:rgb(253 243 209/var(--tw-bg-opacity,1))}.bg-spa-ivory{--tw-bg-opacity:1;background-color:rgb(255 251 245/var(--tw-bg-opacity,1))}.bg-spa-leaf{--tw-bg-opacity:1;background-color:rgb(31 110 74/var(--tw-bg-opacity,1))}.bg-spa-leafSoft{--tw-bg-opacity:1;background-color:rgb(232 245 238/var(--tw-bg-opacity,1))}.bg-spa-navy{--tw-bg-opacity:1;background-color:rgb(20 35 60/var(--tw-bg-opacity,1))}.bg-spa-navy\/40{background-color:rgba(20,35,60,.4)}.bg-spa-navy\/45{background-color:rgba(20,35,60,.45)}.bg-spa-scarlet{--tw-bg-opacity:1;background-color:rgb(200 16 46/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-spa-gold\/25{--tw-gradient-from:rgba(229,174,19,.25) var(--tw-gradient-from-position);--tw-gradient-to:rgba(229,174,19,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-spa-leaf{--tw-gradient-from:#1f6e4a var(--tw-gradient-from-position);--tw-gradient-to:rgba(31,110,74,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-spa-scarlet{--tw-gradient-from:#c8102e var(--tw-gradient-from-position);--tw-gradient-to:rgba(200,16,46,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-spa-scarlet\/10{--tw-gradient-to:rgba(200,16,46,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(200,16,46,.1) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-spa-gold{--tw-gradient-to:#e5ae13 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:.25rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pl-10{padding-left:2.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-1\.5{padding-right:.375rem}.pr-10{padding-right:2.5rem}.pr-3\.5{padding-right:.875rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-display{font-family:Playfair Display,Georgia,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-spa-gold{--tw-text-opacity:1;color:rgb(229 174 19/var(--tw-text-opacity,1))}.text-spa-leaf{--tw-text-opacity:1;color:rgb(31 110 74/var(--tw-text-opacity,1))}.text-spa-navy{--tw-text-opacity:1;color:rgb(20 35 60/var(--tw-text-opacity,1))}.text-spa-navy\/40{color:rgba(20,35,60,.4)}.text-spa-navy\/45{color:rgba(20,35,60,.45)}.text-spa-navy\/50{color:rgba(20,35,60,.5)}.text-spa-navy\/55{color:rgba(20,35,60,.55)}.text-spa-navy\/60{color:rgba(20,35,60,.6)}.text-spa-navy\/65{color:rgba(20,35,60,.65)}.text-spa-navy\/70{color:rgba(20,35,60,.7)}.text-spa-navy\/75{color:rgba(20,35,60,.75)}.text-spa-navy\/80{color:rgba(20,35,60,.8)}.text-spa-navy\/85{color:rgba(20,35,60,.85)}.text-spa-scarlet{--tw-text-opacity:1;color:rgb(200 16 46/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.accent-\[\#C8102E\]{accent-color:#c8102e}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-glow{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-glow{--tw-shadow:0 12px 28px -8px rgba(200,16,46,.22);--tw-shadow-colored:0 12px 28px -8px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-luxe{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-luxe{--tw-shadow:0 10px 30px -10px rgba(20,35,60,.08),0 2px 6px -1px rgba(20,35,60,.04);--tw-shadow-colored:0 10px 30px -10px var(--tw-shadow-color),0 2px 6px -1px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur-2xl{--tw-blur:blur(40px)}.blur-2xl,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-500{transition-duration:.5s}.hover\:border-spa-gold:hover{--tw-border-opacity:1;border-color:rgb(229 174 19/var(--tw-border-opacity,1))}.hover\:border-spa-gold\/50:hover{border-color:rgba(229,174,19,.5)}.hover\:border-spa-leaf:hover{--tw-border-opacity:1;border-color:rgb(31 110 74/var(--tw-border-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-spa-cream:hover{--tw-bg-opacity:1;background-color:rgb(250 247 242/var(--tw-bg-opacity,1))}.hover\:bg-spa-cream\/40:hover{background-color:hsla(38,44%,96%,.4)}.hover\:bg-spa-gold\/25:hover{background-color:rgba(229,174,19,.25)}.hover\:bg-spa-goldSoft:hover{--tw-bg-opacity:1;background-color:rgb(253 243 209/var(--tw-bg-opacity,1))}.hover\:bg-spa-goldSoft\/60:hover{background-color:hsla(46,92%,91%,.6)}.hover\:bg-spa-ivory:hover{--tw-bg-opacity:1;background-color:rgb(255 251 245/var(--tw-bg-opacity,1))}.hover\:bg-spa-sand\/60:hover{background-color:hsla(35,37%,90%,.6)}.hover\:bg-spa-scarlet:hover{--tw-bg-opacity:1;background-color:rgb(200 16 46/var(--tw-bg-opacity,1))}.hover\:bg-spa-scarletDark:hover{--tw-bg-opacity:1;background-color:rgb(159 11 35/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-spa-navy:hover{--tw-text-opacity:1;color:rgb(20 35 60/var(--tw-text-opacity,1))}.hover\:text-spa-scarlet:hover{--tw-text-opacity:1;color:rgb(200 16 46/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-90:hover{opacity:.9}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-spa-gold:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(229 174 19/var(--tw-ring-opacity,1))}.focus\:ring-spa-scarlet:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(200 16 46/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:gap-4{gap:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-7{padding-top:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:inline{display:inline}.md\:flex{display:flex}.md\:inline-flex{display:inline-flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:pb-10{padding-bottom:2.5rem}}@media (min-width:1024px){.lg\:bottom-6{bottom:1.5rem}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+<style>
+@media (min-width:1024px){header>div{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}#desktopNav{order:3;width:100%;justify-content:center}}
+@media (max-width:639px){header .font-display{font-size:1rem}header .leading-tight>div+div{display:none}#mobileNav{overflow-x:auto;justify-content:flex-start}#mobileNav>*{flex:1 0 auto}}
+</style>
 </head>
 <body class="min-h-screen pb-24 md:pb-10">
 
@@ -294,6 +266,8 @@
     // STATE & REALISTIC SEED DATA (Client-side with safe localStorage persistence)
     // =========================================================================
     const STORAGE_KEY = 'phuquoc_landscape_plg_v3';
+
+    const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 
     const ROLE_META = {
       giam_sat: {
@@ -1988,7 +1962,7 @@
       return `Lỗi kết nối mạng / CORS: ${errMsg || 'Không thể gửi yêu cầu tới Firebase (hãy kiểm tra lại Database URL hoặc thử mở file HTML trực tiếp ngoài trình duyệt).'}`;
     }
 
-    async function fetchWithRegionFallback(method, bodyStr) {
+    async function fetchWithRegionFallback(method, bodyStr, headers = {}) {
       const primaryUrl = (fbConfig.dbUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
       const candidates = [primaryUrl];
       if (primaryUrl === DEFAULT_FIREBASE_URL) candidates.push(ALT_FIREBASE_URL_SG);
@@ -1998,9 +1972,9 @@
       for (const base of candidates) {
         const endpoint = buildFirebaseEndpoint(base);
         try {
-          const opts = { method, cache: 'no-store' };
+          const opts = { method, cache: 'no-store', headers: { ...headers } };
           if (bodyStr !== undefined) {
-            opts.headers = { 'Content-Type': 'application/json' };
+            opts.headers['Content-Type'] = 'application/json';
             opts.body = bodyStr;
           }
           const res = await fetch(endpoint, opts);
@@ -2014,7 +1988,7 @@
           const text = await res.text().catch(() => '');
           lastErr = { status: res.status, message: text.slice(0, 120) };
           // If permission denied, no need to retry another region
-          if (res.status === 401 || res.status === 403) break;
+          if (res.status === 401 || res.status === 403 || res.status === 412) break;
         } catch (e) {
           lastErr = { status: 0, message: e?.message || 'Failed to fetch' };
         }
@@ -2036,107 +2010,154 @@
       }
     }
 
-    async function pushToFirebase(silent = true) {
-      if (!fbConfig.enabled) return false;
-      try {
-        fbPushInFlight = true;
-        const payload = getSharedPayload();
-        const result = await fetchWithRegionFallback('PUT', JSON.stringify(payload));
-        if (!result.ok) {
-          fbLastError = explainFirebaseError(result.error.status, result.error.message);
-          updateFirebaseStatusUI('offline', result.error.status ? `Lỗi ${result.error.status}` : 'Chưa kết nối');
-          updateFirebaseDiagBox();
-          if (!silent) showToast(fbLastError, 'error');
-          return false;
-        }
-        fbDirty = false;
-        fbLastError = '';
-        fbLastRemoteHash = JSON.stringify(SHARED_KEYS.map(k => payload[k]));
-        const now = new Date();
-        const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-        updateFirebaseStatusUI('online', `Đã lưu ${hhmm}`);
-        updateFirebaseDiagBox();
-        if (!silent) showToast('Đã đẩy dữ liệu lên Firebase Realtime thành công!');
-        return true;
-      } finally {
-        fbPushInFlight = false;
+    // ===== SYNC-START: đồng bộ gộp 3 chiều, không ghi đè dữ liệu của người khác =====
+    function canon(v) {
+      if (Array.isArray(v)) return v.length ? '[' + v.map(canon).join(',') + ']' : '';
+      if (v && typeof v === 'object') {
+        const body = Object.keys(v).sort().map(k => [k, canon(v[k])]).filter(e => e[1] !== '').map(e => e[0] + ':' + e[1]).join(',');
+        return body ? '{' + body + '}' : '';
       }
+      return v === undefined || v === null ? '' : JSON.stringify(v);
+    }
+    const same = (a, b) => canon(a) === canon(b);
+    const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+    const isRecordList = v => Array.isArray(v) && v.every(x => isObj(x) && (x.id !== undefined || x.name !== undefined));
+    function merge3(b, l, r, key) {
+      if (same(l, r)) return r;
+      if (same(l, b)) return r;
+      if (same(r, b)) return l;
+      if (l === undefined) return r;
+      if (r === undefined) return l;
+      if (key === 'done' && typeof l === 'number' && typeof r === 'number') return Math.round((r + l - Number(b || 0)) * 1000) / 1000;
+      if (isRecordList(l) && isRecordList(r)) {
+        const idOf = x => String(x.id !== undefined ? x.id : x.name);
+        const toMap = a => new Map((a || []).filter(Boolean).map(x => [idOf(x), x]));
+        const bm = toMap(b), lm = toMap(l), rm = toMap(r);
+        const order = [...[...rm.keys()].filter(k => !lm.has(k) && !bm.has(k)), ...lm.keys(), ...[...rm.keys()].filter(k => !lm.has(k) && bm.has(k))];
+        return order.map(k => merge3(bm.get(k), lm.get(k), rm.get(k))).filter(x => x !== undefined);
+      }
+      if (isObj(l) && isObj(r)) {
+        const out = {};
+        new Set([...Object.keys(r), ...Object.keys(l)]).forEach(k => {
+          const v = merge3(b ? b[k] : undefined, l[k], r[k], k);
+          if (v !== undefined) out[k] = v;
+        });
+        return out;
+      }
+      return l;
     }
 
-    async function pullFromFirebase(silent = true) {
-      if (!fbConfig.enabled || fbPushInFlight) return false;
-      const result = await fetchWithRegionFallback('GET');
-      if (!result.ok) {
-        fbLastError = explainFirebaseError(result.error.status, result.error.message);
-        updateFirebaseStatusUI('offline', result.error.status ? `Lỗi ${result.error.status}` : 'Chưa kết nối');
-        updateFirebaseDiagBox();
-        if (!silent) showToast(fbLastError, 'error');
-        return false;
+    function keepRefs(old, next) {
+      if (Array.isArray(next)) {
+        const byId = new Map((Array.isArray(old) ? old : []).filter(x => isObj(x) && x.id !== undefined).map(x => [x.id, x]));
+        return next.map(x => (isObj(x) && byId.has(x.id)) ? keepRefs(byId.get(x.id), x) : x);
       }
-      fbLastError = '';
-      const data = await result.res.json();
-      if (!data || typeof data !== 'object') {
-        updateFirebaseStatusUI('online', 'Realtime đã kết nối');
-        updateFirebaseDiagBox();
-        await pushToFirebase(true);
-        return true;
+      if (isObj(next) && isObj(old)) {
+        Object.keys(old).forEach(k => { if (!(k in next)) delete old[k]; });
+        Object.keys(next).forEach(k => { old[k] = isObj(next[k]) ? keepRefs(old[k], next[k]) : next[k]; });
+        return old;
       }
-      const incoming = {};
-      SHARED_KEYS.forEach(k => {
-        if (Array.isArray(data[k])) incoming[k] = data[k];
-        else incoming[k] = state[k] || [];
-      });
-      const hash = JSON.stringify(SHARED_KEYS.map(k => incoming[k]));
-      updateFirebaseStatusUI('online', 'Realtime Firebase');
+      return next;
+    }
+
+    const BASE_KEY = STORAGE_KEY + '_base';
+    const clone = v => JSON.parse(JSON.stringify(v));
+    const pickShared = src => Object.fromEntries(SHARED_KEYS.map(k => [k, clone(Object.values(src[k] || []).filter(Boolean))]));
+    // Firebase bỏ mảng rỗng, cần dựng lại để giao diện không lỗi
+    function normalizeShared(d) {
+      (d.projects || []).forEach(p => { p.supervisorIds = p.supervisorIds || []; p.items = p.items || {}; p.trees = p.trees || []; });
+      return d;
+    }
+    function loadBase() {
+      try { return JSON.parse(localStorage.getItem(BASE_KEY)); } catch (e) { return null; }
+    }
+    let syncRunning = false;
+
+    function reportSyncError(error, silent) {
+      fbLastError = explainFirebaseError(error.status, error.message);
+      updateFirebaseStatusUI('offline', error.status ? `Lỗi ${error.status}` : 'Chưa kết nối');
       updateFirebaseDiagBox();
-      if (hash !== fbLastRemoteHash) {
-        fbLastRemoteHash = hash;
-        SHARED_KEYS.forEach(k => { state[k] = incoming[k]; });
-        if (!state.users.some(u => u.role === 'admin')) {
-          state.users.unshift({ id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] });
-        }
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        const activeTag = document.activeElement?.tagName;
-        const modalOpen = !document.getElementById('genericModal')?.classList.contains('hidden');
-        if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
-          renderApp();
-        }
-        if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!');
-      } else if (!silent) {
-        showToast('Dữ liệu trên máy đã khớp mới nhất với Firebase.');
-      }
-      return true;
+      if (!silent) showToast(fbLastError, 'error');
+      return false;
     }
 
-    function startFirebasePolling() {
-      if (fbSyncTimer) { clearInterval(fbSyncTimer); fbSyncTimer = null; }
-      if (fbAutoSaveTimer) { clearInterval(fbAutoSaveTimer); fbAutoSaveTimer = null; }
-      if (!fbConfig.enabled) {
-        updateFirebaseStatusUI('offline', 'Đã tắt đồng bộ');
-        return;
-      }
-      pullFromFirebase(true);
-      // Tự động lưu & đồng bộ lên Firebase mỗi 30 giây
-      fbAutoSaveTimer = setInterval(() => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (fbDirty) {
-          pushToFirebase(true);
+    async function syncNow(silent = true) {
+      if (!fbConfig.enabled || syncRunning) return false;
+      syncRunning = true;
+      try {
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const got = await fetchWithRegionFallback('GET', undefined, { 'X-Firebase-ETag': 'true' });
+          if (!got.ok) return reportSyncError(got.error, silent);
+          const etag = got.res.headers.get('ETag');
+          const data = await got.res.json();
+          const base = loadBase();
+          const local = pickShared(state);
+          let remote = null, merged = local;
+          if (data && typeof data === 'object') {
+            remote = pickShared(data);
+            // Máy chưa từng đồng bộ: lấy dữ liệu trên máy chủ làm chuẩn
+            merged = base ? Object.fromEntries(SHARED_KEYS.map(k => [k, merge3(base[k], local[k], remote[k]) || []])) : remote;
+          }
+          if (!remote || !same(merged, remote)) {
+            const body = JSON.stringify({ ...merged, updatedAt: Date.now() });
+            let put = await fetchWithRegionFallback('PUT', body, etag ? { 'if-match': etag } : {});
+            // Trình duyệt chặn header if-match thì vẫn lưu được (dữ liệu đã gộp ở trên)
+            if (!put.ok && !put.error.status && etag) put = await fetchWithRegionFallback('PUT', body);
+            if (!put.ok) {
+              if (put.error.status === 412) continue; // có người vừa lưu trước, gộp lại
+              return reportSyncError(put.error, silent);
+            }
+          }
+          // Giữ lại thao tác người dùng vừa làm trong lúc đang gửi
+          const now = pickShared(state);
+          const next = normalizeShared(Object.fromEntries(SHARED_KEYS.map(k => [k, merge3(local[k], now[k], merged[k]) || []])));
+          const changed = !same(next, now);
+          fbDirty = !same(next, merged);
+          try { localStorage.setItem(BASE_KEY, JSON.stringify(merged)); } catch (e) {}
+          SHARED_KEYS.forEach(k => { state[k] = keepRefs(state[k], next[k]); });
+          if (!state.users.some(u => u.role === 'admin')) state.users.unshift(createInitialState().users[0]);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          fbLastError = '';
+          const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+          updateFirebaseStatusUI('online', `Đồng bộ ${t}`);
+          updateFirebaseDiagBox();
+          if (changed) {
+            const tag = document.activeElement?.tagName;
+            const modalOpen = !document.getElementById('genericModal')?.classList.contains('hidden');
+            if (!modalOpen && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) renderApp();
+          }
+          if (!silent) showToast('Đã đồng bộ dữ liệu.');
+          return true;
         }
-      }, 30000);
-      fbSyncTimer = setInterval(() => {
-        if (!fbDirty) pullFromFirebase(true);
-      }, 30000);
+        return reportSyncError({ status: 412, message: 'Dữ liệu đang được nhiều người lưu cùng lúc, sẽ thử lại.' }, silent);
+      } catch (e) {
+        return reportSyncError({ status: 0, message: e?.message }, silent);
+      } finally {
+        syncRunning = false;
+        if (fbDirty && fbStatus === 'online') scheduleSync();
+      }
+    }
+    const pushToFirebase = (silent = true) => syncNow(silent);
+    const pullFromFirebase = (silent = true) => syncNow(silent);
+
+    function scheduleSync() {
+      clearTimeout(fbSyncTimer);
+      fbSyncTimer = setTimeout(() => syncNow(true), 800);
+    }
+    function startFirebasePolling() {
+      clearInterval(fbAutoSaveTimer);
+      if (!fbConfig.enabled) return updateFirebaseStatusUI('offline', 'Đã tắt đồng bộ');
+      syncNow(true);
+      fbAutoSaveTimer = setInterval(() => syncNow(true), 15000);
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       fbDirty = true;
-      if (fbConfig.enabled) {
-        updateFirebaseStatusUI(fbStatus === 'offline' ? 'offline' : 'connecting', 'Chờ tự lưu (30s)');
-      }
+      if (fbConfig.enabled) scheduleSync();
     }
+    window.addEventListener('online', () => syncNow(true));
+    // ===== SYNC-END =====
 
     let state = loadState();
     let chartInstances = [];
@@ -2168,6 +2189,7 @@
     }
 
     function statusBadgeBooking(status) {
+      if (status === 'da_huy') return '<span class="px-2.5 py-1 rounded-full bg-spa-sand text-[11px] font-semibold">Đã huỷ</span>';
       const map = {
         cho_duyet: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-200">Chờ duyệt</span>',
         da_duyet: '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-spa-leafSoft text-spa-leaf border border-spa-leaf/25">Đã duyệt</span>',
@@ -2471,14 +2493,14 @@
               <span class="w-8 h-8 rounded-2xl bg-rose-50 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4 text-spa-scarlet"></i></span>
             </div>
             <div class="mt-3 text-2xl sm:text-3xl font-bold text-spa-navy">${state.issues.filter(i => i.status !== 'da_xong').length}</div>
-            <div class="mt-1 text-[11px] text-spa-navy/55">Đồng bộ kiểu Sun Worker</div>
+            <div class="mt-1 text-[11px] text-spa-navy/55">Cần theo dõi, xử lý</div>
           </div>
         </div>
       `;
 
       // Specific layout for Driver
       if (user.role === 'tai_xe') {
-        const trips = state.bookings.filter(b => b.driverId === user.id && b.status !== 'tu_choi');
+        const trips = state.bookings.filter(b => b.driverId === user.id && isActiveBooking(b));
         container.innerHTML = kpiHtml + `
           <div class="space-y-3">
             <h2 class="text-base font-bold text-spa-navy flex items-center gap-2">
@@ -2501,7 +2523,7 @@
             <div class="flex items-center justify-between mb-4">
               <div>
                 <h2 class="font-bold text-base text-spa-navy">Tiến độ thi công cây xanh theo dự án</h2>
-                <p class="text-xs text-spa-navy/55">Tự động tổng hợp trung bình 4 hạng mục: Bóng mát, Bụi/hoa, Thảm cỏ, Tưới</p>
+                <p class="text-xs text-spa-navy/55">Trung bình % các hạng mục: đất màu, cây lớn, cây bụi tầm trung, cây bụi thảm, cỏ thảm</p>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-spa-cream text-[11px] font-semibold text-spa-navy border border-spa-sand">% hoàn thành</span>
             </div>
@@ -2789,7 +2811,7 @@
     // --- FLEET BOOKING & APPROVAL VIEW (Layout synced with dangkyxesgc.vercel.app) ---
     let fleetUI = {
       subTab: 'book', // 'book' | 'approve' | 'manage'
-      selectedDate: '2026-12-22',
+      selectedDate: todayISO(),
       calYear: 2026,
       calMonth: 11, // 0-indexed (11 = December)
       selVehicleId: '',
@@ -2798,15 +2820,14 @@
       bookingFilter: 'all'
     };
 
-    const TIME_SLOTS_30 = (() => {
-      const slots = [];
-      for (let h = 7; h <= 17; h++) {
-        slots.push(`${String(h).padStart(2, '0')}:00`);
-        if (h < 17) slots.push(`${String(h).padStart(2, '0')}:30`);
-      }
-      slots.push('17:30');
-      return slots;
-    })();
+    const toHHMM = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const TIME_SLOTS_30 = Array.from({ length: 20 }, (_, i) => toHHMM(420 + i * 30));
+    const isLunch = slot => slot >= '11:00' && slot < '13:00';
+    const isPastSlot = (date, slot) => new Date(`${date}T${slot}:00`) <= new Date();
+    const isActiveBooking = b => b.status !== 'tu_choi' && b.status !== 'da_huy';
+    const findConflict = (list, vid, date, start, end, skipId) => (list || []).find(b => b && b.id !== skipId && b.vehicleId === vid && b.date === date && isActiveBooking(b) && start < b.endTime && end > b.startTime);
+    const routeText = b => b.fromLocation ? `${b.fromLocation} → ${b.toLocation}` : (b.location || '');
+    let pick = null; // { vid, date, from, to }
 
     function timeToMins(t) {
       if (!t || !t.includes(':')) return 0;
@@ -2826,7 +2847,7 @@
       return state.bookings.find(b =>
         b.vehicleId === vehicleId &&
         b.date === dateStr &&
-        b.status !== 'tu_choi' &&
+        isActiveBooking(b) &&
         sMin >= timeToMins(b.startTime) &&
         sMin < timeToMins(b.endTime)
       );
@@ -2849,7 +2870,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isSelected = dStr === fleetUI.selectedDate;
-        const dayBookings = state.bookings.filter(b => b.date === dStr && b.status !== 'tu_choi');
+        const dayBookings = state.bookings.filter(b => b.date === dStr && isActiveBooking(b));
         const hasPending = dayBookings.some(b => b.status === 'cho_duyet');
         const hasApproved = dayBookings.some(b => b.status === 'da_duyet' || b.status === 'hoan_thanh');
 
@@ -2896,83 +2917,30 @@
     }
 
     function renderSlotMatrixHTML() {
-      const dateStr = fleetUI.selectedDate;
-      const selV = fleetUI.selVehicleId || state.vehicles.find(v => v.status !== 'bao_duong')?.id || '';
-      const selStart = timeToMins(fleetUI.selStartSlot);
-      const selEnd = timeToMins(fleetUI.selEndSlot);
-
-      return `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-spa-sand shadow-luxe space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-sm text-spa-navy flex items-center gap-1.5">
-                <i data-lucide="grid-3x3" class="w-4 h-4 text-spa-gold"></i>
-                Bảng khung giờ 30 phút · Ngày ${escapeHtml(dateStr)}
-              </h3>
-              <p class="text-[11px] text-spa-navy/60">Bấm trực tiếp vào ô trống để chọn xe & khung giờ nhanh cho phiếu đăng ký bên dưới</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 text-[10px] font-semibold text-spa-navy/70">
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-cream border border-spa-sand"></span>Trống</span>
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-gold/40 border border-spa-gold"></span>Đang chọn</span>
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-300"></span>Chờ duyệt</span>
-              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-spa-leaf"></span>Đã duyệt</span>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto pb-1">
-            <table class="w-full border-collapse min-w-[820px] text-[10px]">
-              <thead>
-                <tr>
-                  <th class="sticky left-0 z-10 bg-spa-ivory border border-spa-sand px-2.5 py-2 text-left text-[11px] font-bold text-spa-navy w-[180px]">Xe & Tài xế</th>
-                  ${TIME_SLOTS_30.slice(0, -1).map(slot => `
-                    <th class="border border-spa-sand bg-spa-ivory px-0.5 py-2 font-semibold text-spa-navy/70 ${slot.endsWith(':00') ? 'text-spa-navy' : 'text-spa-navy/40'}">${slot.endsWith(':00') ? slot.slice(0, 2) + 'h' : ':30'}</th>
-                  `).join('')}
-                </tr>
-              </thead>
-              <tbody>
-                ${state.vehicles.map(v => {
-                  const drv = getUser(v.defaultDriverId);
-                  const isMaint = v.status === 'bao_duong';
-                  return `
-                    <tr>
-                      <td class="sticky left-0 z-10 bg-white border border-spa-sand px-2.5 py-2 align-middle">
-                        <div class="font-bold text-[11px] text-spa-navy leading-tight">${escapeHtml(v.name)}</div>
-                        <div class="text-[10px] text-spa-scarlet font-semibold">${escapeHtml(v.plate)}</div>
-                        <div class="text-[9px] text-spa-navy/55 truncate">${escapeHtml(drv?.name || 'Chưa gán')}${drv?.phone ? ' · ' + escapeHtml(drv.phone) : ''}</div>
-                      </td>
-                      ${TIME_SLOTS_30.slice(0, -1).map(slot => {
-                        const bk = getSlotBooking(v.id, dateStr, slot);
-                        const sMin = timeToMins(slot);
-                        const inSelection = !bk && !isMaint && v.id === selV && sMin >= selStart && sMin < selEnd;
-                        let cellCls = 'bg-spa-cream/40 hover:bg-spa-goldSoft/60 cursor-pointer';
-                        let title = `${v.name} · ${slot}–${add30Mins(slot)} (Trống — bấm để chọn)`;
-                        let inner = '';
-                        if (isMaint) {
-                          cellCls = 'bg-rose-50/70 cursor-not-allowed';
-                          title = `${v.name} đang bảo dưỡng`;
-                          inner = `<span class="text-rose-300 font-bold">×</span>`;
-                        } else if (bk) {
-                          if (bk.status === 'cho_duyet') {
-                            cellCls = 'bg-amber-300/90 text-amber-950 cursor-pointer';
-                            title = `Chờ duyệt · ${bk.code} (${bk.startTime}–${bk.endTime}) · ${bk.purpose}`;
-                          } else {
-                            cellCls = 'bg-spa-leaf text-white cursor-pointer';
-                            title = `Đã duyệt · ${bk.code} (${bk.startTime}–${bk.endTime}) · ${bk.purpose}`;
-                          }
-                        } else if (inSelection) {
-                          cellCls = 'bg-spa-gold/45 border-spa-gold cursor-pointer';
-                          title = `Khung giờ đang chọn: ${slot}`;
-                        }
-                        return `<td data-slot-vid="${v.id}" data-slot-time="${slot}" data-slot-booked="${bk ? bk.id : ''}" data-slot-maint="${isMaint ? '1' : '0'}" title="${escapeHtml(title)}" class="border border-spa-sand h-9 text-center transition ${cellCls}">${inner}</td>`;
-                      }).join('')}
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      const date = fleetUI.selectedDate;
+      const head = TIME_SLOTS_30.map(t => `<th style="min-width:38px;font-size:10px;padding:4px 1px">${t}</th>`).join('');
+      const rows = state.vehicles.map(v => {
+        const maint = v.status === 'bao_duong';
+        const cells = TIME_SLOTS_30.map(slot => {
+          const bk = getSlotBooking(v.id, date, slot);
+          const chosen = pick && pick.vid === v.id && pick.date === date && slot >= pick.from && slot <= pick.to && !isLunch(slot);
+          let bg = '#E8F5EE', label = 'Trống';
+          if (maint) { bg = '#E5E7EB'; label = 'Xe đang bảo dưỡng'; }
+          else if (bk) { bg = bk.status === 'cho_duyet' ? '#F5C542' : '#C8102E'; label = `${bk.code} · ${bk.startTime}–${bk.endTime}`; }
+          else if (isLunch(slot)) { bg = '#F3EFE7'; label = 'Nghỉ trưa'; }
+          else if (isPastSlot(date, slot)) { bg = '#D1D5DB'; label = 'Đã qua'; }
+          if (chosen) { bg = '#14233C'; label = 'Đang chọn'; }
+          return `<td style="padding:1px"><button type="button" data-slot-vid="${v.id}" data-slot-time="${slot}" title="${slot} · ${escapeHtml(label)}" aria-label="${escapeHtml(v.name)} ${slot} ${escapeHtml(label)}" style="display:block;width:100%;height:32px;border-radius:5px;background:${bg}"></button></td>`;
+        }).join('');
+        return `<tr><th style="position:sticky;left:0;background:#fff;text-align:left;font-size:11px;padding:2px 8px 2px 0;min-width:130px">${escapeHtml(v.name)}<div style="font-weight:400;opacity:.6">${escapeHtml(v.plate)}</div></th>${cells}</tr>`;
+      }).join('');
+      const legend = [['#E8F5EE','Trống'],['#14233C','Đang chọn'],['#F5C542','Chờ duyệt'],['#C8102E','Đã duyệt'],['#F3EFE7','Nghỉ trưa'],['#D1D5DB','Đã qua / bảo dưỡng']]
+        .map(([c, t]) => `<span class="inline-flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:${c};border:1px solid #ccc"></span>${t}</span>`).join('');
+      return `<div id="slotCard" class="bg-white rounded-3xl p-4 border border-spa-sand">
+        <h3 class="font-bold text-sm text-spa-navy">Bước 2 · Chọn xe và khung giờ ngày ${date.split('-').reverse().join('/')}</h3>
+        <p class="text-xs text-spa-navy/60 mb-2">Bấm ô giờ bắt đầu, rồi bấm ô giờ cuối trên cùng xe đó.</p>
+        <div id="slotScroll" class="overflow-x-auto"><table style="border-collapse:collapse"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="flex flex-wrap gap-3 mt-2 text-xs text-spa-navy/70">${legend}</div></div>`;
     }
 
     function renderFleetStatusCardsHTML() {
@@ -3007,81 +2975,116 @@
 
     function renderInlineBookingFormHTML() {
       const user = getCurrentUser();
-      const canBook = user.role === 'giam_sat' || user.role === 'truong_co_gioi' || user.role === 'admin';
-      const defaultVid = fleetUI.selVehicleId || state.vehicles.find(v => v.status !== 'bao_duong')?.id || '';
+      if (!hasPerm(user, 'dang_ky_xe')) return '';
+      const v = pick && getVehicle(pick.vid);
+      const summary = v ? `<strong>${escapeHtml(v.name)} (${escapeHtml(v.plate)})</strong><br>Ngày ${pick.date.split('-').reverse().join('/')} · ${pick.from} – ${add30Mins(pick.to)}`
+        : 'Chưa chọn. Hãy chọn ngày ở lịch, rồi chọn xe và ô giờ ở bảng phía trên.';
+      const cls = 'w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3.5 py-2.5 text-sm';
+      const field = (id, label, attrs) => `<label class="block text-xs font-semibold text-spa-navy">${label}<input id="${id}" class="${cls} mt-1" ${attrs}></label>`;
+      const mine = state.projects.filter(p => user.role !== 'giam_sat' || p.supervisorIds.includes(user.id));
+      return `<form id="inlineBookForm" class="bg-white rounded-3xl p-4 border border-spa-sand space-y-3">
+        <h3 class="font-bold text-sm text-spa-navy">Bước 3 · Phiếu đăng ký xe</h3>
+        <div class="rounded-2xl bg-spa-goldSoft px-3.5 py-2.5 text-xs">${summary}</div>
+        ${field('ibName', 'Người đăng ký *', `required value="${escapeHtml(user.name)}"`)}
+        ${field('ibPhone', 'SĐT liên hệ', `type="tel" value="${normalizePhone(user.phone).length >= 9 ? escapeHtml(user.phone) : ''}"`)}
+        ${field('ibProj', 'Dự án / Đơn vị / Bộ phận *', 'required list="ibProjList"')}
+        <datalist id="ibProjList">${mine.map(p => `<option value="${escapeHtml(p.name)}">`).join('')}</datalist>
+        ${field('ibFrom', 'Địa điểm đi *', 'required')}
+        ${field('ibTo', 'Địa điểm đến *', 'required')}
+        <label class="block text-xs font-semibold text-spa-navy">Mục đích sử dụng *<textarea id="ibPurp" required rows="2" class="${cls} mt-1"></textarea></label>
+        <button type="submit" class="w-full py-3 rounded-full bg-spa-scarlet text-white text-sm font-semibold">Đăng ký xe</button></form>`;
+    }
 
-      if (!canBook) {
-        return `<div class="bg-white rounded-3xl p-5 border border-spa-sand text-xs text-spa-navy/65">Vai trò <strong>${escapeHtml(ROLE_META[user.role].label)}</strong> ở chế độ chỉ xem lịch xe. Chuyển sang Giám sát, Trưởng cơ giới hoặc Admin để tạo phiếu đăng ký xe.</div>`;
-      }
+    const DRAFT_IDS = ['ibName', 'ibPhone', 'ibProj', 'ibFrom', 'ibTo', 'ibPurp'];
+    function bindBookingFlow(container) {
+      const rerender = () => {
+        // giữ nội dung đang gõ và vị trí cuộn khi vẽ lại
+        const draft = DRAFT_IDS.map(id => [id, document.getElementById(id)?.value]);
+        const x = document.getElementById('slotScroll')?.scrollLeft || 0;
+        renderFleetView(container);
+        draft.forEach(([id, val]) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; });
+        const sc = document.getElementById('slotScroll'); if (sc) sc.scrollLeft = x;
+        if (window.lucide) lucide.createIcons();
+      };
+      container.querySelectorAll('[data-slot-vid]').forEach(btn => btn.addEventListener('click', () => {
+        const vid = btn.dataset.slotVid, slot = btn.dataset.slotTime, date = fleetUI.selectedDate;
+        const bk = getSlotBooking(vid, date, slot);
+        if (bk) return showToast(`${bk.code}: ${bk.startTime}–${bk.endTime} · ${bk.requesterName || getUser(bk.requesterId)?.name || ''} · ${bk.purpose}`, 'warn');
+        if (!hasPerm(getCurrentUser(), 'dang_ky_xe')) return showToast('Tài khoản này chỉ xem lịch.', 'warn');
+        if (getVehicle(vid)?.status === 'bao_duong') return showToast('Xe đang bảo dưỡng, vui lòng chọn xe khác.', 'error');
+        if (isLunch(slot)) return showToast('Khung nghỉ trưa 11:00–13:00.', 'warn');
+        if (isPastSlot(date, slot)) return showToast('Khung giờ đã qua.', 'error');
+        if (!pick || pick.vid !== vid || pick.date !== date) pick = { vid, date, from: slot, to: slot };
+        else if (pick.from === slot && pick.to === slot) pick = null;
+        else {
+          const from = slot < pick.from ? slot : pick.from, to = slot > pick.to ? slot : (slot < pick.from ? pick.to : slot);
+          pick = findConflict(state.bookings, vid, date, from, add30Mins(to)) ? { vid, date, from: slot, to: slot } : { vid, date, from, to };
+        }
+        rerender();
+      }));
+      document.getElementById('inlineBookForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!pick) return showToast('Vui lòng chọn xe và khung giờ trước.', 'error');
+        const val = id => document.getElementById(id).value.trim();
+        if (['ibName', 'ibProj', 'ibFrom', 'ibTo', 'ibPurp'].some(id => !val(id))) return showToast('Vui lòng điền đủ các ô có dấu *.', 'error');
+        reviewBooking({
+          vehicleId: pick.vid, date: pick.date, startTime: pick.from, endTime: add30Mins(pick.to),
+          requesterName: val('ibName'), requesterPhone: val('ibPhone'), projectName: val('ibProj'),
+          fromLocation: val('ibFrom'), toLocation: val('ibTo'), purpose: val('ibPurp')
+        });
+      });
+    }
 
-      return `
-        <form id="inlineBookForm" class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-spa-sand pb-3">
-            <div>
-              <h3 class="font-bold text-base text-spa-navy flex items-center gap-2">
-                <i data-lucide="file-plus-2" class="w-4 h-4 text-spa-scarlet"></i>
-                Đăng ký xe trực tiếp
-              </h3>
-              <p class="text-[11px] text-spa-navy/55">Chọn nhanh trên ma trận 30 phút phía trên hoặc điền trực tiếp khung giờ bên dưới</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-spa-ivory border border-spa-gold/40 text-[10px] font-bold text-spa-scarlet uppercase">Mẫu DangkyxeSGC</span>
-          </div>
+    function reviewBooking(data) {
+      const v = getVehicle(data.vehicleId);
+      const rows = [['Xe', `${v.name} (${v.plate})`], ['Ngày', data.date.split('-').reverse().join('/')], ['Khung giờ', `${data.startTime} – ${data.endTime}`],
+        ['Người đăng ký', data.requesterName], ['SĐT', data.requesterPhone || '—'], ['Dự án / Bộ phận', data.projectName],
+        ['Đi', data.fromLocation], ['Đến', data.toLocation], ['Mục đích', data.purpose]];
+      openModal('Xác nhận đăng ký xe', `<dl class="text-sm space-y-1.5">${rows.map(([k, val]) => `<div class="flex justify-between gap-4"><dt class="text-spa-navy/60">${k}</dt><dd class="font-semibold text-right">${escapeHtml(val)}</dd></div>`).join('')}</dl>
+        <div class="flex justify-end gap-2 mt-4"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand text-xs font-semibold">Sửa lại</button>
+        <button type="button" id="confirmBook" class="px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold">Xác nhận gửi</button></div>`);
+      document.getElementById('confirmBook').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'Đang kiểm tra lịch...'; submitBooking(data); });
+    }
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div class="sm:col-span-2 lg:col-span-2">
-              <label class="font-semibold text-spa-navy block mb-1">Xe cơ giới *</label>
-              <select id="ibVeh" required class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
-                ${state.vehicles.map(v => {
-                  const drv = getUser(v.defaultDriverId);
-                  return `<option value="${v.id}" ${v.id === defaultVid ? 'selected' : ''} ${v.status === 'bao_duong' ? 'disabled' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)})${drv ? ' · TX: ' + escapeHtml(drv.name) : ''}${v.status === 'bao_duong' ? ' [Bảo dưỡng]' : ''}</option>`;
-                }).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="font-semibold text-spa-navy block mb-1">Ngày sử dụng *</label>
-              <input id="ibDate" type="date" required value="${escapeHtml(fleetUI.selectedDate)}" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="font-semibold text-spa-navy block mb-1">Từ giờ *</label>
-                <select id="ibStart" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-2 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
-                  ${TIME_SLOTS_30.slice(0, -1).map(s => `<option value="${s}" ${s === fleetUI.selStartSlot ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="font-semibold text-spa-navy block mb-1">Đến giờ *</label>
-                <select id="ibEnd" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-2 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold">
-                  ${TIME_SLOTS_30.slice(1).map(s => `<option value="${s}" ${s === fleetUI.selEndSlot ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label class="font-semibold text-spa-navy block mb-1">Người đăng ký & SĐT</label>
-              <input id="ibRequester" type="text" value="${escapeHtml(user.name)} · ${escapeHtml(user.phone)}" readonly class="w-full rounded-2xl border border-spa-sand bg-spa-cream/70 px-3 py-2.5 text-spa-navy/75" />
-            </div>
-            <div>
-              <label class="font-semibold text-spa-navy block mb-1">Địa điểm / tuyến đường *</label>
-              <input id="ibLoc" type="text" required placeholder="VD: Vườn ươm → Cổng số 2 DT975" class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-spa-gold" />
-            </div>
-          </div>
-
-          <div class="text-xs">
-            <label class="font-semibold text-spa-navy block mb-1">Nội dung công việc / Ghi chú *</label>
-            <textarea id="ibPurp" rows="2" required placeholder="VD: Cẩu 12 cây bàng Đài Loan ra hố trồng..." class="w-full rounded-2xl border border-spa-sand bg-spa-cream/40 p-3 focus:outline-none focus:ring-2 focus:ring-spa-gold"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-spa-navy/55">Hệ thống tự động kiểm tra trùng lịch trước khi gửi Trưởng cơ giới duyệt.</span>
-            <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold shadow-glow hover:bg-spa-scarletDark transition">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span>Gửi đăng ký xe</span>
-            </button>
-          </div>
-        </form>
-      `;
+    // Ghi phiếu bằng lệnh có điều kiện: hai người đặt cùng giờ thì chỉ một người thành công
+    async function submitBooking(data) {
+      const user = getCurrentUser();
+      const booking = {
+        ...data, id: `bk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, code: 'LDX-' + String(Date.now()).slice(-6),
+        projectId: state.projects.find(p => p.name === data.projectName)?.id || '', location: `${data.fromLocation} → ${data.toLocation}`,
+        requesterId: user.id, driverId: getVehicle(data.vehicleId)?.defaultDriverId || '', status: 'cho_duyet',
+        rejectReason: '', approvedBy: '', driverConfirmed: false, createdAt: new Date().toISOString()
+      };
+      const fail = msg => { closeModal(); showToast(msg, 'error'); renderApp(); };
+      const taken = () => fail('Khung giờ vừa có người khác đăng ký. Vui lòng chọn giờ khác.');
+      try {
+        if (isPastSlot(data.date, data.startTime)) return fail('Giờ bắt đầu đã qua.');
+        if (findConflict(state.bookings, data.vehicleId, data.date, data.startTime, data.endTime)) return taken();
+        if (fbConfig.enabled) {
+          let saved = false;
+          for (let i = 0; i < 4 && !saved; i++) {
+            const got = await fetchWithRegionFallback('GET', undefined, { 'X-Firebase-ETag': 'true' });
+            if (!got.ok) return fail('Không kết nối được máy chủ nên phiếu CHƯA được gửi.');
+            const etag = got.res.headers.get('ETag');
+            const remote = (await got.res.json()) || pickShared(state);
+            const list = Object.values(remote.bookings || []).filter(Boolean);
+            if (findConflict(list, data.vehicleId, data.date, data.startTime, data.endTime)) { await syncNow(true); return taken(); }
+            const put = await fetchWithRegionFallback('PUT', JSON.stringify({ ...remote, bookings: [booking, ...list], updatedAt: Date.now() }), etag ? { 'if-match': etag } : {});
+            if (put.ok) saved = true;
+            else if (put.error.status !== 412) return fail('Không lưu được phiếu. Phiếu CHƯA được gửi.');
+          }
+          if (!saved) return fail('Máy chủ đang bận. Vui lòng gửi lại.');
+        }
+      } catch (e) { return fail('Lỗi kết nối, phiếu CHƯA được gửi.'); }
+      if (!state.bookings.some(b => b.id === booking.id)) state.bookings.unshift(booking);
+      pushNotif({ roleTarget: 'truong_co_gioi', title: `Phiếu xe mới ${booking.code} chờ duyệt`, body: `${booking.requesterName} đăng ký ${getVehicle(booking.vehicleId)?.name} ngày ${booking.date} (${booking.startTime}–${booking.endTime}).` });
+      saveState();
+      pick = null;
+      closeModal();
+      showToast(`Đã gửi phiếu ${booking.code}, đang chờ duyệt.`);
+      fleetUI.subTab = 'approve';
+      fleetUI.bookingFilter = 'all';
+      renderApp();
     }
 
     function renderFleetView(container) {
@@ -3095,7 +3098,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-spa-navy">Đăng ký & Điều động đội xe cơ giới</h2>
-            <p class="text-xs text-spa-navy/60">Bố cục lịch tháng · ma trận 30 phút · form đăng ký nhanh (theo chuẩn DangkyxeSGC)</p>
+            <p class="text-xs text-spa-navy/60">Chọn ngày, chọn xe và khung giờ, điền phiếu, chờ Trưởng cơ giới duyệt.</p>
           </div>
           <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-spa-sand shadow-sm">
             <button type="button" data-fsub="book" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${fleetUI.subTab === 'book' ? 'bg-spa-scarlet text-white' : 'text-spa-navy/70 hover:text-spa-scarlet'}">Lịch & Đăng ký</button>
@@ -3198,92 +3201,7 @@
         });
       });
 
-      // Bind 30-min slot clicks
-      container.querySelectorAll('[data-slot-vid]').forEach(td => {
-        td.addEventListener('click', () => {
-          if (td.dataset.slotMaint === '1') return;
-          if (td.dataset.slotBooked) {
-            const bk = state.bookings.find(x => x.id === td.dataset.slotBooked);
-            if (bk) showToast(`${bk.code}: ${bk.startTime}–${bk.endTime} · ${bk.purpose}`, 'warn');
-            return;
-          }
-          const vid = td.dataset.slotVid;
-          const time = td.dataset.slotTime;
-          fleetUI.selVehicleId = vid;
-          fleetUI.selStartSlot = time;
-          fleetUI.selEndSlot = timeToMins(time) + 60 <= timeToMins('17:30')
-            ? `${String(Math.floor((timeToMins(time)+60)/60)).padStart(2,'0')}:${String((timeToMins(time)+60)%60).padStart(2,'0')}`
-            : add30Mins(time);
-          renderFleetView(container);
-          if (window.lucide) lucide.createIcons();
-          document.getElementById('inlineBookForm')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
-
-      // Bind inline booking form
-      document.getElementById('ibDate')?.addEventListener('change', (e) => {
-        fleetUI.selectedDate = e.target.value;
-        renderFleetView(container);
-        if (window.lucide) lucide.createIcons();
-      });
-      document.getElementById('inlineBookForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const vid = document.getElementById('ibVeh').value;
-        const date = document.getElementById('ibDate').value;
-        const startTime = document.getElementById('ibStart').value;
-        const endTime = document.getElementById('ibEnd').value;
-        const location = document.getElementById('ibLoc').value.trim();
-        const purpose = document.getElementById('ibPurp').value.trim();
-
-        if (timeToMins(endTime) <= timeToMins(startTime)) {
-          showToast('Giờ kết thúc phải lớn hơn giờ bắt đầu.', 'error');
-          return;
-        }
-        const conflict = state.bookings.find(b =>
-          b.vehicleId === vid &&
-          b.date === date &&
-          b.status !== 'tu_choi' &&
-          timeToMins(startTime) < timeToMins(b.endTime) &&
-          timeToMins(endTime) > timeToMins(b.startTime)
-        );
-        if (conflict) {
-          showToast(`Trùng lịch với phiếu ${conflict.code} (${conflict.startTime}–${conflict.endTime}). Vui lòng chọn giờ khác.`, 'error');
-          return;
-        }
-
-        const veh = getVehicle(vid);
-        const code = 'LDX-' + String(Math.floor(1000 + Math.random() * 9000));
-        const newBk = {
-          id: 'bk_' + Date.now(),
-          code,
-          projectId: '',
-          requesterId: user.id,
-          vehicleId: vid,
-          driverId: veh?.defaultDriverId || '',
-          date,
-          startTime,
-          endTime,
-          location,
-          purpose,
-          status: 'cho_duyet',
-          rejectReason: '',
-          approvedBy: '',
-          driverConfirmed: false
-        };
-        state.bookings.unshift(newBk);
-        pushNotif({
-          roleTarget: 'truong_co_gioi',
-          title: `Phiếu xe mới ${code} chờ duyệt`,
-          body: `${user.name} đăng ký ${veh?.name || 'Xe'} ngày ${date} (${startTime}–${endTime}) tại ${location}.`
-        });
-        saveState();
-        showToast(`Đã gửi phiếu đăng ký ${code} thành công!`);
-        fleetUI.selectedDate = date;
-        fleetUI.selStartSlot = startTime;
-        fleetUI.selEndSlot = endTime;
-        renderFleetView(container);
-        if (window.lucide) lucide.createIcons();
-      });
+      bindBookingFlow(container);
 
       // Bind approve filter pills
       container.querySelectorAll('.bf-btn').forEach(btn => {
@@ -3375,6 +3293,13 @@
       bindBoardingPassActions();
     }
 
+    // Giám sát (người đăng ký hoặc phụ trách dự án) xác nhận hoàn thành sau giờ xuất phát
+    function canFinishTrip(b) {
+      const u = getCurrentUser();
+      const mine = b.requesterId === u.id || (u.role === 'giam_sat' && getProject(b.projectId)?.supervisorIds.includes(u.id));
+      return b.status === 'da_duyet' && isPastSlot(b.date, b.startTime) && (mine || u.role === 'admin');
+    }
+
     function renderBoardingPassCard(b, isDriverMode = false, canApprove = false) {
       const v = getVehicle(b.vehicleId);
       const p = getProject(b.projectId);
@@ -3417,7 +3342,9 @@
 
             <div class="mt-3 text-xs space-y-1 text-spa-navy/80">
               <div class="font-semibold text-spa-navy">${escapeHtml(v?.name || 'Xe chưa gán')} · <span class="font-normal text-spa-navy/65">${escapeHtml(p?.name || '')}</span></div>
-              <div class="flex items-start gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-scarlet mt-0.5 shrink-0"></i><span>${escapeHtml(b.location)}</span></div>
+              <div class="flex items-start gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-scarlet mt-0.5 shrink-0"></i><span>${escapeHtml(routeText(b))}</span></div>
+              ${b.requesterName ? `<div>Người đăng ký: ${escapeHtml(b.requesterName)} ${escapeHtml(b.requesterPhone || '')} · ${escapeHtml(b.projectName)}</div>` : ''}
+              ${b.cancelReason ? `<div class="text-spa-navy/60">Lý do huỷ: ${escapeHtml(b.cancelReason)}</div>` : ''}
               <div class="text-spa-navy/65 italic">"${escapeHtml(b.purpose)}"</div>
               ${b.rejectReason ? `<div class="text-spa-scarlet font-medium bg-rose-50 px-2.5 py-1.5 rounded-xl">Lý do từ chối: ${escapeHtml(b.rejectReason)}</div>` : ''}
             </div>
@@ -3434,12 +3361,12 @@
                 <button data-approve="${b.id}" class="px-3 py-1.5 rounded-full bg-spa-leaf text-white font-semibold hover:opacity-90 transition">Duyệt</button>
                 <button data-reject="${b.id}" class="px-3 py-1.5 rounded-full bg-rose-50 text-spa-scarlet border border-rose-200 font-semibold hover:bg-rose-100 transition">Từ chối</button>
               ` : ''}
+              ${!isDriverMode && canApprove && b.status === 'da_duyet' ? `<button data-reason="revoke" data-id="${b.id}" class="px-3 py-1.5 rounded-full bg-spa-goldSoft font-semibold">Thu hồi</button>` : ''}
+              ${!isDriverMode && b.status === 'cho_duyet' && b.requesterId === getCurrentUser().id ? `<button data-reason="cancel" data-id="${b.id}" class="px-3 py-1.5 rounded-full border border-spa-sand font-semibold">Huỷ phiếu</button>` : ''}
               ${isDriverMode && b.status === 'da_duyet' && !b.driverConfirmed ? `
                 <button data-confirm-trip="${b.id}" class="px-3.5 py-1.5 rounded-full bg-spa-scarlet text-white font-semibold hover:bg-spa-scarletDark transition">Xác nhận nhận lệnh</button>
               ` : ''}
-              ${isDriverMode && b.status === 'da_duyet' && b.driverConfirmed ? `
-                <button data-finish-trip="${b.id}" class="px-3.5 py-1.5 rounded-full bg-spa-leaf text-white font-semibold hover:opacity-90 transition">Hoàn thành chuyến</button>
-              ` : ''}
+              ${!isDriverMode && canFinishTrip(b) ? `<button data-finish-trip="${b.id}" class="px-3.5 py-1.5 rounded-full bg-spa-leaf text-white font-semibold">Xác nhận hoàn thành</button>` : ''}
               ${isDriverMode && b.driverConfirmed && b.status === 'da_duyet' ? `<span class="text-[10px] font-semibold text-spa-leaf flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i>Đã nhận</span>` : ''}
             </div>
           </div>
@@ -3448,6 +3375,23 @@
     }
 
     function bindBoardingPassActions() {
+      document.querySelectorAll('[data-reason]').forEach(btn => btn.addEventListener('click', () => {
+        const b = state.bookings.find(x => x.id === btn.dataset.id);
+        if (!b) return;
+        const revoke = btn.dataset.reason === 'revoke';
+        openModal(`${revoke ? 'Thu hồi' : 'Huỷ'} phiếu ${b.code}`, `<form id="reasonForm" class="space-y-3"><label class="block text-xs font-semibold">Lý do *<textarea id="reasonText" required rows="3" class="w-full rounded-2xl border border-spa-sand p-3 text-sm mt-1"></textarea></label><button class="w-full py-2.5 rounded-full bg-spa-scarlet text-white text-xs font-semibold">Xác nhận ${revoke ? 'thu hồi' : 'huỷ'}</button></form>`);
+        document.getElementById('reasonForm').addEventListener('submit', e => {
+          e.preventDefault();
+          if (b.status !== (revoke ? 'da_duyet' : 'cho_duyet')) { closeModal(); showToast('Phiếu đã đổi trạng thái, vui lòng xem lại.', 'warn'); return renderApp(); }
+          const reason = document.getElementById('reasonText').value.trim();
+          if (revoke) { b.status = 'tu_choi'; b.rejectReason = 'Thu hồi: ' + reason; b.approvedBy = getCurrentUser().id; }
+          else { b.status = 'da_huy'; b.cancelReason = reason; }
+          pushNotif(revoke ? { roleTarget: 'giam_sat', userId: b.requesterId, title: `Phiếu ${b.code} bị thu hồi`, body: reason }
+            : { roleTarget: 'truong_co_gioi', title: `Phiếu ${b.code} đã huỷ`, body: reason });
+          if (revoke && b.driverId) pushNotif({ roleTarget: 'tai_xe', userId: b.driverId, title: `Huỷ lệnh ${b.code}`, body: reason });
+          saveState(); closeModal(); renderApp();
+        });
+      }));
       document.querySelectorAll('[data-approve]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.approve;
@@ -3512,16 +3456,15 @@
       document.querySelectorAll('[data-finish-trip]').forEach(btn => {
         btn.addEventListener('click', () => {
           const b = state.bookings.find(x => x.id === btn.dataset.finishTrip);
-          if (!b) return;
+          if (!b || !canFinishTrip(b)) return;
           b.status = 'hoan_thanh';
-          pushNotif({
-            roleTarget: 'giam_sat',
-            userId: b.requesterId,
-            title: `Chuyến xe ${b.code} hoàn thành`,
-            body: `Tài xế ${getCurrentUser().name} đã báo hoàn thành chuyến.`
-          });
+          b.completedBy = getCurrentUser().id;
+          b.completedAt = new Date().toISOString();
+          const note = { title: `Chuyến xe ${b.code} hoàn thành`, body: `${getCurrentUser().name} đã xác nhận hoàn thành chuyến.` };
+          pushNotif({ roleTarget: 'truong_co_gioi', ...note });
+          if (b.driverId) pushNotif({ roleTarget: 'tai_xe', userId: b.driverId, ...note });
           saveState();
-          showToast('Đã đánh dấu hoàn thành chuyến ' + b.code);
+          showToast('Đã xác nhận hoàn thành chuyến ' + b.code);
           renderApp();
         });
       });
@@ -4037,79 +3980,9 @@
     }
 
     function openBookingModal() {
-      const user = getCurrentUser();
-      const myProjects = user.role === 'giam_sat'
-        ? state.projects.filter(p => p.supervisorIds.includes(user.id))
-        : state.projects;
-      if (!myProjects.length) {
-        showToast('Bạn chưa được Admin gán dự án nào để đăng ký xe.', 'warn');
-        return;
-      }
-      openModal('Tạo phiếu đăng ký xe cơ giới', `
-        <form id="bookForm" class="space-y-3 text-xs">
-          <div>
-            <label class="font-semibold block mb-1">Dự án</label>
-            <select id="bkProj" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
-              ${myProjects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="font-semibold block mb-1">Chọn xe cơ giới</label>
-            <select id="bkVeh" class="w-full rounded-2xl border border-spa-sand px-3 py-2 bg-white">
-              ${state.vehicles.map(v => `<option value="${v.id}" ${v.status === 'bao_duong' ? 'disabled' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.plate)}) ${v.status === 'bao_duong' ? '- Đang bảo dưỡng' : ''}</option>`).join('')}
-            </select>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="font-semibold block mb-1">Ngày</label><input id="bkDate" type="date" required value="2026-12-23" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
-            <div><label class="font-semibold block mb-1">Giờ đi</label><input id="bkStart" type="time" required value="08:00" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
-            <div><label class="font-semibold block mb-1">Giờ về</label><input id="bkEnd" type="time" required value="11:30" class="w-full rounded-2xl border border-spa-sand px-2.5 py-2"></div>
-          </div>
-          <div>
-            <label class="font-semibold block mb-1">Địa điểm tập kết / tuyến đường</label>
-            <input id="bkLoc" required placeholder="VD: Cổng số 2 · Vườn ươm → DT975" class="w-full rounded-2xl border border-spa-sand px-3 py-2" />
-          </div>
-          <div>
-            <label class="font-semibold block mb-1">Nội dung công việc</label>
-            <textarea id="bkPurp" rows="2" required placeholder="VD: Cẩu 12 cây bàng Đài Loan ra hố trồng..." class="w-full rounded-2xl border border-spa-sand p-2.5"></textarea>
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-spa-sand font-semibold">Hủy</button>
-            <button type="submit" class="px-4 py-2 rounded-full bg-spa-scarlet text-white font-semibold">Gửi phiếu đăng ký</button>
-          </div>
-        </form>
-      `);
-      document.getElementById('bookForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const veh = getVehicle(document.getElementById('bkVeh').value);
-        const code = 'LDX-' + String(Math.floor(1000 + Math.random() * 9000));
-        const b = {
-          id: 'bk_' + Date.now(),
-          code,
-          projectId: document.getElementById('bkProj').value,
-          requesterId: user.id,
-          vehicleId: veh.id,
-          driverId: veh.defaultDriverId || '',
-          date: document.getElementById('bkDate').value,
-          startTime: document.getElementById('bkStart').value,
-          endTime: document.getElementById('bkEnd').value,
-          location: document.getElementById('bkLoc').value.trim(),
-          purpose: document.getElementById('bkPurp').value.trim(),
-          status: 'cho_duyet',
-          rejectReason: '',
-          approvedBy: '',
-          driverConfirmed: false
-        };
-        state.bookings.unshift(b);
-        pushNotif({
-          roleTarget: 'truong_co_gioi',
-          title: `Phiếu xe mới ${code} chờ duyệt`,
-          body: `${user.name} đăng ký ${veh.name} ngày ${b.date} (${b.startTime}–${b.endTime}).`
-        });
-        saveState();
-        closeModal();
-        showToast('Đã gửi phiếu đăng ký ' + code);
-        renderApp();
-      });
+      state.activeTab = 'fleet';
+      fleetUI.subTab = 'book';
+      renderApp();
     }
 
     function openApproveModal(b) {
@@ -4140,7 +4013,11 @@
       `);
       document.getElementById('approveForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        b.vehicleId = document.getElementById('apVeh').value;
+        const apVid = document.getElementById('apVeh').value;
+        if (b.status !== 'cho_duyet') { closeModal(); showToast('Phiếu này đã được xử lý hoặc đã huỷ.', 'warn'); return renderApp(); }
+        const clash = findConflict(state.bookings, apVid, b.date, b.startTime, b.endTime, b.id);
+        if (clash) return showToast(`Xe này đã có phiếu ${clash.code} trùng giờ.`, 'error');
+        b.vehicleId = apVid;
         b.driverId = document.getElementById('apDrv').value;
         b.status = 'da_duyet';
         b.approvedBy = getCurrentUser().id;
@@ -4269,7 +4146,7 @@
           code: document.getElementById('npCode').value.trim(),
           name: document.getElementById('npName').value.trim(),
           zone: document.getElementById('npZone').value.trim(),
-          startDate: '2026-12-22',
+          startDate: todayISO(),
           endDate: document.getElementById('npEnd').value,
           status: 'dang_thi_cong',
           supervisorIds: [],
