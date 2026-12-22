@@ -293,7 +293,7 @@
     // =========================================================================
     // STATE & REALISTIC SEED DATA (Client-side with safe localStorage persistence)
     // =========================================================================
-    const STORAGE_KEY = 'sun_greenops_spa_v1';
+    const STORAGE_KEY = 'phuquoc_landscape_plg_v2';
 
     const ROLE_META = {
       giam_sat: {
@@ -329,10 +329,12 @@
     };
 
     const CATEGORY_LABELS = {
-      cay_bong_mat: 'Cây bóng mát',
-      cay_bui: 'Cây bụi & hoa',
-      tham_co: 'Thảm cỏ',
-      tuoi_tieu: 'Hệ thống tưới'
+      mat_bang_dat: 'Đất màu mặt bằng',
+      cay_bong_mat: 'Cây lớn',
+      cay_tam_trung: 'Cây bụi tầm trung',
+      cay_bui: 'Cây bụi thảm',
+      tham_co: 'Cỏ thảm',
+      cong_thuc_hien: 'Công thực hiện'
     };
 
     const ALL_PERMISSIONS = [
@@ -380,101 +382,1392 @@
         ],
         projects: [
           {
-            id: 'p1',
-            code: 'SPA-CX01',
-            name: 'Cảnh quan Trục DT975 Phú Quốc',
-            zone: 'Nam Đảo · Phân khu A',
-            startDate: '2026-11-01',
-            endDate: '2027-01-15',
-            status: 'dang_thi_cong',
-            supervisorIds: ['u_gs1'],
-            items: {
-              cay_bong_mat: { plan: 320, done: 268, unit: 'cây' },
-              cay_bui: { plan: 1450, done: 1120, unit: 'm²' },
-              tham_co: { plan: 4200, done: 3150, unit: 'm²' },
-              tuoi_tieu: { plan: 100, done: 72, unit: '%' }
-            }
+                    "id": "plg_1",
+                    "code": "I.1",
+                    "name": "DT975 - P1",
+                    "zone": "DT 975",
+                    "pic": "Lợi, Liên",
+                    "startDate": "2026-11-01",
+                    "endDate": "2027-04-30",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 38957.71,
+                                        "done": 2010,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 628,
+                                        "done": 50,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 62,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 34711.69,
+                                        "done": 502.08,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 4246.02,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 4756.15,
+                                        "done": 32,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là",
+                                        "plan": 628,
+                                        "done": 50,
+                                        "unit": "Cây"
+                              }
+                    ]
           },
           {
-            id: 'p2',
-            code: 'SPA-CX02',
-            name: 'Công viên Hoàng hôn Bãi Kem',
-            zone: 'Nam Đảo · Ven biển',
-            startDate: '2026-10-15',
-            endDate: '2026-12-30',
-            status: 'can_chu_y',
-            supervisorIds: ['u_gs1'],
-            items: {
-              cay_bong_mat: { plan: 180, done: 98, unit: 'cây' },
-              cay_bui: { plan: 980, done: 540, unit: 'm²' },
-              tham_co: { plan: 2600, done: 1400, unit: 'm²' },
-              tuoi_tieu: { plan: 100, done: 45, unit: '%' }
-            }
+                    "id": "plg_2",
+                    "code": "I.2",
+                    "name": "DT975 - P2",
+                    "zone": "DT 975",
+                    "pic": "Trương",
+                    "startDate": "2026-11-01",
+                    "endDate": "2027-04-30",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 207586.29,
+                                        "done": 600,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 2566,
+                                        "done": 921,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 2127,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 190225.95,
+                                        "done": 666.67,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 17360.34,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 23485.17,
+                                        "done": 61,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là",
+                                        "plan": 62,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Me tây",
+                                        "plan": 2230,
+                                        "done": 921,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sứ trắng",
+                                        "plan": 274,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
           },
           {
-            id: 'p3',
-            code: 'SPA-CX03',
-            name: 'Đường dạo ven biển Thị trấn Hoàng Hôn',
-            zone: 'Sunset Town',
-            startDate: '2026-09-20',
-            endDate: '2026-12-25',
-            status: 'dang_thi_cong',
-            supervisorIds: ['u_gs2'],
-            items: {
-              cay_bong_mat: { plan: 150, done: 142, unit: 'cây' },
-              cay_bui: { plan: 820, done: 790, unit: 'm²' },
-              tham_co: { plan: 1900, done: 1850, unit: 'm²' },
-              tuoi_tieu: { plan: 100, done: 92, unit: '%' }
-            }
+                    "id": "plg_3",
+                    "code": "I.3",
+                    "name": "DT975 - P3",
+                    "zone": "DT 975",
+                    "pic": "Điệp + Vân",
+                    "startDate": "2026-11-01",
+                    "endDate": "2026-12-31",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 18810,
+                                        "done": 5710,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 655,
+                                        "done": 573,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 605,
+                                        "done": 20,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 18810,
+                                        "done": 8410,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 2578.04,
+                                        "done": 547,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là",
+                                        "plan": 377,
+                                        "done": 353,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Me tây",
+                                        "plan": 278,
+                                        "done": 220,
+                                        "unit": "Cây"
+                              }
+                    ]
           },
           {
-            id: 'p4',
-            code: 'SPA-CX04',
-            name: 'Vườn ươm & Khu phụ trợ Sun Premier',
-            zone: 'An Thới · Khu kỹ thuật',
-            startDate: '2026-11-10',
-            endDate: '2027-02-20',
-            status: 'dang_thi_cong',
-            supervisorIds: ['u_gs2'],
-            items: {
-              cay_bong_mat: { plan: 400, done: 210, unit: 'cây' },
-              cay_bui: { plan: 2200, done: 950, unit: 'm²' },
-              tham_co: { plan: 3000, done: 1200, unit: 'm²' },
-              tuoi_tieu: { plan: 100, done: 60, unit: '%' }
-            }
+                    "id": "plg_4",
+                    "code": "II.1",
+                    "name": "ĐẠI LỘ APEC - DT975",
+                    "zone": "ĐẠI LỘ APEC",
+                    "pic": "Bùi Trung Tính",
+                    "startDate": "2026-11-01",
+                    "endDate": "2027-04-30",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 29962,
+                                        "done": 790,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 597,
+                                        "done": 53,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 21781,
+                                        "done": 863.19,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 8181,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 3880.96,
+                                        "done": 242,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là Ấn",
+                                        "plan": 532,
+                                        "done": 53,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 20,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Lộc vừng",
+                                        "plan": 14,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chuông vàng",
+                                        "plan": 12,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cây bàng (*)",
+                                        "plan": 12,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Lim xẹt",
+                                        "plan": 7,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_5",
+                    "code": "II.2",
+                    "name": "DT975 - DT973",
+                    "zone": "ĐẠI LỘ APEC",
+                    "pic": "Bùi Trung Tính",
+                    "startDate": "2026-11-01",
+                    "endDate": "2027-04-30",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 18545,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 408,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 17254,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 1291,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 2364.95,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là Ấn",
+                                        "plan": 408,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_6",
+                    "code": "III.1",
+                    "name": "QUẢNG TRƯỜNG APEC",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "Bùi Trung Tính",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 1078.32,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 124,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1078.32,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 247.3,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Chà là Ấn",
+                                        "plan": 124,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_7",
+                    "code": "III.2",
+                    "name": "NHÀ BIỂU DIỄN ĐA NĂNG S2",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 20544.7,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 247,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 127,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 2684,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 17860.7,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 2767.22,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Lộc vừng",
+                                        "plan": 27,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Ban tây bắc",
+                                        "plan": 24,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Me tây",
+                                        "plan": 9,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chuông vàng",
+                                        "plan": 25,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Kèn hồng",
+                                        "plan": 47,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 109,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là Ấn Độ",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_8",
+                    "code": "III.3",
+                    "name": "TRUNG TÂM HỘI NGHỊ APEC S3",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 4590.05,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 142,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 200,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 2102.65,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 2487.4,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 676.86,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Lộc vừng",
+                                        "plan": 14,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Ban tây bắc",
+                                        "plan": 11,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đa búp đỏ",
+                                        "plan": 1,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Ngọc lan",
+                                        "plan": 2,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại hoa trắng",
+                                        "plan": 12,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chuông vàng",
+                                        "plan": 11,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 40,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Kè đỏ",
+                                        "plan": 39,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là Ấn Độ",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chuối cảnh",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_9",
+                    "code": "III.4",
+                    "name": "TÒA NHÀ S4  - W HOTEL",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 1805.95,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 74,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 35,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1156.15,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 649.8,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 278.34,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Dứa dại",
+                                        "plan": 1,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại hoa trắng",
+                                        "plan": 2,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại lá tù",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại hoa đỏ",
+                                        "plan": 5,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 42,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cọ xẻ",
+                                        "plan": 8,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là Ấn độ",
+                                        "plan": 10,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_10",
+                    "code": "III.5",
+                    "name": "TÒA NHÀ L6 - MARRIOTT",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 2651.81,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 77,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 95,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1846.31,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 805.5,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 378.15,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Dứa dại",
+                                        "plan": 2,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại hoa trắng",
+                                        "plan": 2,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đại lá tù",
+                                        "plan": 4,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Kèn Hồng",
+                                        "plan": 3,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Huỳnh liên",
+                                        "plan": 2,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 40,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là Ấn độ",
+                                        "plan": 24,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_11",
+                    "code": "III.6",
+                    "name": "VEN BIỂN S2, S3",
+                    "zone": "CỤM CÔNG TRÌNH APEC",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 4411.8,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 395,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1818.6,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 2593.2,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 939.77,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Dừa",
+                                        "plan": 371,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sộp",
+                                        "plan": 10,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Lộc vừng",
+                                        "plan": 5,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Bàng",
+                                        "plan": 9,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_12",
+                    "code": "IV.1",
+                    "name": "NHÀ GA VIP",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 28982.1,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 750,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 1412,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 12599.6,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 16382.5,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 4179.89,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Bàng đài loan",
+                                        "plan": 94,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Bàng ta",
+                                        "plan": 34,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cọ trơn",
+                                        "plan": 40,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cau vua",
+                                        "plan": 45,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là",
+                                        "plan": 52,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chuông vàng",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cọ mỹ",
+                                        "plan": 90,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 203,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Giáng hương đỏ",
+                                        "plan": 38,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Me tây",
+                                        "plan": 66,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Osaka đỏ",
+                                        "plan": 17,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Phượng vĩ",
+                                        "plan": 21,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sang lẻ cổ thụ",
+                                        "plan": 8,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sộp cổ thụ",
+                                        "plan": 3,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sứ trắng",
+                                        "plan": 33,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_13",
+                    "code": "IV.3a",
+                    "name": "Nhà ga T2 - Ngoại thất",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 36507.6,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 1251,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 2957,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 18334.3,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 18173.3,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 5595.01,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Giáng hương đỏ",
+                                        "plan": 207,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Bằng lăng",
+                                        "plan": 32,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cau vua",
+                                        "plan": 77,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Cọ trơn",
+                                        "plan": 42,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là",
+                                        "plan": 335,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Dừa",
+                                        "plan": 269,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Lộc vừng",
+                                        "plan": 24,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Me tây",
+                                        "plan": 143,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Phượng vĩ",
+                                        "plan": 52,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sanh",
+                                        "plan": 37,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sộp",
+                                        "plan": 6,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sứ trắng",
+                                        "plan": 27,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_14",
+                    "code": "IV.3b",
+                    "name": "Nhà ga T2 - Nội thất tầng 1 (L1)",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 1748.1,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 4522,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1748.1,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 604.5,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": []
+          },
+          {
+                    "id": "plg_15",
+                    "code": "IV.3c",
+                    "name": "Nhà ga T2 - Nội thất tầng 2 (L2)",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 908,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 85.81,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": []
+          },
+          {
+                    "id": "plg_16",
+                    "code": "IV.3d",
+                    "name": "Nhà ga T2 - Nội thất tầng 3 (L3)",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 843.5,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 79,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 1942,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 843.5,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 324.39,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Bàng đài loan",
+                                        "plan": 4,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đào tiên",
+                                        "plan": 21,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Hạnh phúc",
+                                        "plan": 22,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sanh",
+                                        "plan": 32,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_17",
+                    "code": "IV.3e",
+                    "name": "Nhà ga T2 - Nội thất tầng 4 (L4)",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 19,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 163,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 28.72,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Đào tiên",
+                                        "plan": 3,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sanh",
+                                        "plan": 16,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_18",
+                    "code": "IV.3f",
+                    "name": "Nhà ga T2 - Nội thất tầng 5 (L5)",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 1461.8,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 1,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 1642,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 1461.8,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 0,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 304.02,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Sanh",
+                                        "plan": 1,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
+          },
+          {
+                    "id": "plg_19",
+                    "code": "IV.4",
+                    "name": "TUYẾN ĐƯỜNG VÀO SÂN BAY",
+                    "zone": "SÂN BAY",
+                    "pic": "",
+                    "startDate": "2026-11-01",
+                    "endDate": "",
+                    "status": "dang_thi_cong",
+                    "supervisorIds": [],
+                    "items": {
+                              "mat_bang_dat": {
+                                        "plan": 12940.3,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cay_bong_mat": {
+                                        "plan": 399,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_tam_trung": {
+                                        "plan": 40,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              "cay_bui": {
+                                        "plan": 12757,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "tham_co": {
+                                        "plan": 183.3,
+                                        "done": 0,
+                                        "unit": "m²"
+                              },
+                              "cong_thuc_hien": {
+                                        "plan": 1748.98,
+                                        "done": 0,
+                                        "unit": "công"
+                              }
+                    },
+                    "trees": [
+                              {
+                                        "name": "Ban hoàng hậu",
+                                        "plan": 16,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Chà là",
+                                        "plan": 363,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Đỗ mai",
+                                        "plan": 8,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Hồng mỹ nhân",
+                                        "plan": 4,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              },
+                              {
+                                        "name": "Sứ trắng",
+                                        "plan": 8,
+                                        "done": 0,
+                                        "unit": "Cây"
+                              }
+                    ]
           }
-        ],
+],
         progressLogs: [
-          {
-            id: 'pl1',
-            projectId: 'p1',
-            category: 'cay_bong_mat',
-            delta: 24,
-            unit: 'cây',
-            note: 'Hoàn thành trồng & chống cọc đoạn nút giao C1–C3, đất ẩm tốt.',
-            userId: 'u_gs1',
-            time: '2026-12-22 09:40'
-          },
-          {
-            id: 'pl2',
-            projectId: 'p2',
-            category: 'tuoi_tieu',
-            delta: 10,
-            unit: '%',
-            note: 'Đã lắp xong nhánh ống nhỏ giọt khu bãi cỏ phía Tây. Chờ xe cẩu hạ bồn nước.',
-            userId: 'u_gs1',
-            time: '2026-12-21 16:15'
-          },
-          {
-            id: 'pl3',
-            projectId: 'p3',
-            category: 'tham_co',
-            delta: 180,
-            unit: 'm²',
-            note: 'Trải xong cỏ lá gừng lối đi sát bờ kè, nghiệm thu đợt 1 đạt.',
-            userId: 'u_gs2',
-            time: '2026-12-21 14:20'
-          }
+          { id: 'pl_dt1', projectId: 'plg_1', category: 'cay_bong_mat', delta: 50, unit: 'Cây', note: 'Dữ liệu nạp từ file Dự án PLG.xlsx (Chà là: 50/628 cây)', userId: 'u_admin', time: '2026-12-22 14:30' },
+          { id: 'pl_dt2', projectId: 'plg_2', category: 'cay_bong_mat', delta: 921, unit: 'Cây', note: 'Dữ liệu nạp từ file Dự án PLG.xlsx (Me tây: 921/2.230 cây)', userId: 'u_admin', time: '2026-12-22 14:30' },
+          { id: 'pl_dt3', projectId: 'plg_3', category: 'cay_bui', delta: 8410, unit: 'm²', note: 'Dữ liệu nạp từ file Dự án PLG.xlsx (Cây bụi thảm: 8.410/18.810 m²)', userId: 'u_admin', time: '2026-12-22 14:30' },
+          { id: 'pl_ap1', projectId: 'plg_4', category: 'cay_bong_mat', delta: 53, unit: 'Cây', note: 'Dữ liệu nạp từ file Dự án PLG.xlsx (Chà là Ấn: 53/532 cây)', userId: 'u_admin', time: '2026-12-22 14:30' }
         ],
         vehicles: [
           { id: 'v1', name: 'Xe cẩu tự hành 5T', plate: '68C-045.12', type: 'Cẩu / Nâng', defaultDriverId: 'u_tx1', status: 'san_sang' },
@@ -617,7 +1910,7 @@
           if (cfg && typeof cfg.dbUrl === 'string' && cfg.dbUrl.trim()) return cfg;
         }
       } catch (e) {}
-      return { dbUrl: DEFAULT_FIREBASE_URL, nodePath: 'sun_green_ops_v1', enabled: true };
+      return { dbUrl: DEFAULT_FIREBASE_URL, nodePath: 'plg_landscape_v2', enabled: true };
     }
 
     function saveFirebaseConfig(cfg) {
@@ -768,14 +2061,14 @@
     const getVehicle = (id) => state.vehicles.find(v => v.id === id);
 
     function calcProjectPct(project) {
-      const keys = Object.keys(project.items);
-      if (!keys.length) return 0;
-      const sum = keys.reduce((acc, k) => {
+      const keys = Object.keys(project.items || {}).filter(k => k !== 'cong_thuc_hien');
+      const active = keys.filter(k => project.items[k] && project.items[k].plan > 0);
+      if (!active.length) return 0;
+      const sum = active.reduce((acc, k) => {
         const it = project.items[k];
-        if (!it.plan || it.plan <= 0) return acc;
-        return acc + Math.min(100, (it.done / it.plan) * 100);
+        return acc + Math.min(100, (Number(it.done || 0) / Number(it.plan)) * 100);
       }, 0);
-      return Math.round(sum / keys.length);
+      return Math.round(sum / active.length);
     }
 
     function escapeHtml(str) {
@@ -1204,16 +2497,29 @@
       // Render Charts
       const pCtx = document.getElementById('projectProgressChart');
       if (pCtx && window.Chart) {
+        let chartLabels = [];
+        let chartValues = [];
+        if (myProjects.length > 6) {
+          const zones = [...new Set(myProjects.map(p => p.zone || 'Khác'))];
+          chartLabels = zones;
+          chartValues = zones.map(z => {
+            const zp = myProjects.filter(p => (p.zone || 'Khác') === z);
+            return zp.length ? Math.round(zp.reduce((s, p) => s + calcProjectPct(p), 0) / zp.length) : 0;
+          });
+        } else {
+          chartLabels = myProjects.map(p => p.name.length > 22 ? p.name.slice(0, 22) + '…' : p.name);
+          chartValues = myProjects.map(calcProjectPct);
+        }
         chartInstances.push(new Chart(pCtx, {
           type: 'bar',
           data: {
-            labels: myProjects.map(p => p.name.length > 22 ? p.name.slice(0, 22) + '…' : p.name),
+            labels: chartLabels,
             datasets: [{
               label: '% Hoàn thành',
-              data: myProjects.map(calcProjectPct),
-              backgroundColor: myProjects.map(p => calcProjectPct(p) < 60 ? '#C8102E' : '#1F6E4A'),
+              data: chartValues,
+              backgroundColor: chartValues.map(v => v >= 60 ? '#1F6E4A' : v > 0 ? '#E5AE13' : '#CBD5E1'),
               borderRadius: 10,
-              maxBarThickness: 42
+              maxBarThickness: 48
             }]
           },
           options: {
@@ -1258,61 +2564,81 @@
     }
 
     // --- PROJECTS VIEW ---
+    let selectedZoneFilter = 'all';
+
     function renderProjectsView(container) {
       const user = getCurrentUser();
-      const projects = user.role === 'giam_sat'
+      const baseProjects = user.role === 'giam_sat'
         ? state.projects.filter(p => p.supervisorIds.includes(user.id))
         : state.projects;
-      const canEdit = user.role === 'giam_sat' || user.role === 'admin';
+      const canEdit = hasPerm(user, 'cap_nhat_tien_do') || user.role === 'admin';
+      const zones = [...new Set(baseProjects.map(p => p.zone || 'Khác'))];
+      const projects = selectedZoneFilter === 'all'
+        ? baseProjects
+        : baseProjects.filter(p => (p.zone || 'Khác') === selectedZoneFilter);
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-spa-navy">${user.role === 'giam_sat' ? 'Dự án cây xanh bạn phụ trách' : 'Danh sách dự án thi công cây xanh'}</h2>
-            <p class="text-xs text-spa-navy/60">Theo dõi chi tiết 4 hạng mục cảnh quan & lịch sử cập nhật hiện trường</p>
+            <h2 class="text-lg font-bold text-spa-navy">${user.role === 'giam_sat' ? 'Dự án cây xanh bạn phụ trách' : `Danh sách dự án PLG (${baseProjects.length} hạng mục)`}</h2>
+            <p class="text-xs text-spa-navy/60">Dữ liệu thực tế nạp từ file Dự án PLG.xlsx · Bấm "Chi tiết cây lớn" để xem từng loài cây</p>
           </div>
           ${user.role === 'admin' ? `<button id="addProjectBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-spa-scarlet text-white text-xs font-semibold hover:bg-spa-scarletDark transition"><i data-lucide="plus" class="w-4 h-4"></i>Thêm dự án</button>` : ''}
         </div>
 
+        ${zones.length > 1 ? `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-zfilter="all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${selectedZoneFilter === 'all' ? 'bg-spa-navy text-white' : 'bg-white text-spa-navy border border-spa-sand hover:border-spa-gold'}">Tất cả (${baseProjects.length})</button>
+          ${zones.map(z => {
+            const cnt = baseProjects.filter(p => (p.zone || 'Khác') === z).length;
+            const act = selectedZoneFilter === z;
+            return `<button type="button" data-zfilter="${escapeHtml(z)}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${act ? 'bg-spa-scarlet text-white' : 'bg-white text-spa-navy border border-spa-sand hover:border-spa-gold'}">${escapeHtml(z)} (${cnt})</button>`;
+          }).join('')}
+        </div>` : ''}
+
         <div class="grid md:grid-cols-2 gap-5">
           ${projects.map(p => {
             const pct = calcProjectPct(p);
-            const sups = p.supervisorIds.map(id => getUser(id)?.name).filter(Boolean).join(', ') || 'Chưa gán';
-            const warn = pct < 60;
+            const sups = p.supervisorIds.map(id => getUser(id)?.name).filter(Boolean).join(', ') || p.pic || 'Chưa gán';
+            const warn = pct < 60 && pct > 0;
+            const visibleItems = Object.entries(p.items || {}).filter(([k, it]) => it && it.plan > 0);
+            const treeCount = Array.isArray(p.trees) ? p.trees.length : 0;
             return `
               <article class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-sand shadow-luxe flex flex-col gap-4">
                 <div class="flex items-start justify-between gap-3">
                   <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <span class="text-[11px] font-bold tracking-wider text-spa-scarlet uppercase">${escapeHtml(p.code)}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${warn ? 'bg-rose-50 text-spa-scarlet' : 'bg-spa-leafSoft text-spa-leaf'}">${warn ? 'Cần đẩy nhanh' : 'Đúng tiến độ'}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${pct >= 60 ? 'bg-spa-leafSoft text-spa-leaf' : warn ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'}">${pct >= 60 ? 'Đúng tiến độ' : pct > 0 ? 'Đang thi công' : 'Chưa khởi công'}</span>
                     </div>
                     <h3 class="font-bold text-base text-spa-navy mt-1">${escapeHtml(p.name)}</h3>
-                    <div class="text-xs text-spa-navy/60 mt-0.5 flex items-center gap-1">
-                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-gold"></i> ${escapeHtml(p.zone)} · Hạn: ${escapeHtml(p.endDate)}
+                    <div class="text-xs text-spa-navy/60 mt-0.5 flex flex-wrap items-center gap-1">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-spa-gold"></i>
+                      <span>${escapeHtml(p.zone)}</span>
+                      ${p.endDate ? `<span>· Hạn: ${escapeHtml(p.endDate)}</span>` : ''}
                     </div>
                   </div>
                   <div class="text-right shrink-0">
-                    <div class="text-2xl font-bold ${warn ? 'text-spa-scarlet' : 'text-spa-leaf'}">${pct}%</div>
+                    <div class="text-2xl font-bold ${pct >= 60 ? 'text-spa-leaf' : pct > 0 ? 'text-spa-scarlet' : 'text-spa-navy/40'}">${pct}%</div>
                     <div class="text-[10px] text-spa-navy/50">Tổng thể</div>
                   </div>
                 </div>
 
                 <!-- Progress bar -->
                 <div class="w-full h-2.5 bg-spa-cream rounded-full overflow-hidden border border-spa-sand">
-                  <div class="h-full rounded-full transition-all duration-500 ${warn ? 'bg-gradient-to-r from-spa-scarlet to-spa-gold' : 'bg-gradient-to-r from-spa-leaf to-emerald-500'}" style="width:${pct}%"></div>
+                  <div class="h-full rounded-full transition-all duration-500 ${pct >= 60 ? 'bg-gradient-to-r from-spa-leaf to-emerald-500' : 'bg-gradient-to-r from-spa-scarlet to-spa-gold'}" style="width:${pct}%"></div>
                 </div>
 
-                <!-- 4 Landscape Categories -->
+                <!-- Active Excel Categories -->
                 <div class="grid grid-cols-2 gap-2.5">
-                  ${Object.entries(p.items).map(([k, it]) => {
+                  ${visibleItems.map(([k, it]) => {
                     const iPct = it.plan > 0 ? Math.min(100, Math.round((it.done / it.plan) * 100)) : 0;
                     return `<div class="p-2.5 rounded-2xl bg-spa-cream/65 border border-spa-sand">
                       <div class="flex items-center justify-between text-[11px] font-medium text-spa-navy/75">
-                        <span>${escapeHtml(CATEGORY_LABELS[k])}</span>
-                        <span class="font-bold text-spa-navy">${iPct}%</span>
+                        <span class="truncate">${escapeHtml(CATEGORY_LABELS[k] || k)}</span>
+                        <span class="font-bold text-spa-navy ml-1">${iPct}%</span>
                       </div>
-                      <div class="text-xs font-semibold text-spa-navy mt-0.5">${it.done.toLocaleString('vi-VN')} / ${it.plan.toLocaleString('vi-VN')} ${escapeHtml(it.unit)}</div>
+                      <div class="text-xs font-semibold text-spa-navy mt-0.5">${Number(it.done).toLocaleString('vi-VN')} / ${Number(it.plan).toLocaleString('vi-VN')} ${escapeHtml(it.unit)}</div>
                     </div>`;
                   }).join('')}
                 </div>
@@ -1320,16 +2646,53 @@
                 <div class="pt-3 border-t border-spa-sand flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="text-spa-navy/65 flex items-center gap-1.5">
                     <i data-lucide="user-check" class="w-3.5 h-3.5 text-spa-gold"></i>
-                    <span>Giám sát: <strong class="text-spa-navy">${escapeHtml(sups)}</strong></span>
+                    <span>Phụ trách: <strong class="text-spa-navy">${escapeHtml(sups)}</strong></span>
                   </div>
-                  ${canEdit ? `<button data-update-proj="${p.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-spa-navy text-white text-xs font-semibold hover:bg-spa-scarlet transition"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i>Cập nhật tiến độ</button>` : `<span class="text-[11px] text-spa-navy/45 italic">Chế độ chỉ xem</span>`}
+                  <div class="flex items-center gap-1.5">
+                    ${treeCount > 0 ? `<button data-view-trees="${p.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-spa-ivory border border-spa-gold/40 text-spa-navy text-[11px] font-semibold hover:bg-spa-goldSoft transition"><i data-lucide="trees" class="w-3.5 h-3.5 text-spa-leaf"></i>${treeCount} loài cây</button>` : ''}
+                    ${canEdit ? `<button data-update-proj="${p.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-spa-navy text-white text-[11px] font-semibold hover:bg-spa-scarlet transition"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i>Cập nhật</button>` : ''}
+                  </div>
                 </div>
               </article>
             `;
-          }).join('')}
+          }).join('') || `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-spa-navy/50 border border-spa-sand">Không có dự án nào trong nhóm này.</div>`}
         </div>
       `;
 
+      container.querySelectorAll('[data-zfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedZoneFilter = btn.dataset.zfilter;
+          renderProjectsView(container);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+      container.querySelectorAll('[data-view-trees]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = getProject(btn.dataset.viewTrees);
+          if (!p || !Array.isArray(p.trees)) return;
+          openModal(`Danh mục cây lớn · ${p.name}`, `
+            <div class="space-y-2 text-xs">
+              <div class="grid grid-cols-12 gap-2 px-3 py-2 bg-spa-ivory rounded-xl font-bold text-spa-navy/70 border border-spa-sand">
+                <div class="col-span-6">Loài cây</div>
+                <div class="col-span-2 text-right">KH</div>
+                <div class="col-span-2 text-right">Đã trồng</div>
+                <div class="col-span-2 text-right">%</div>
+              </div>
+              <div class="max-h-72 overflow-y-auto space-y-1.5 pr-1">
+                ${p.trees.map(t => {
+                  const pct = t.plan > 0 ? Math.round((t.done / t.plan) * 100) : 0;
+                  return `<div class="grid grid-cols-12 gap-2 px-3 py-2 rounded-xl border border-spa-sand items-center">
+                    <div class="col-span-6 font-semibold text-spa-navy">${escapeHtml(t.name)}</div>
+                    <div class="col-span-2 text-right text-spa-navy/70">${t.plan}</div>
+                    <div class="col-span-2 text-right font-bold text-spa-leaf">${t.done}</div>
+                    <div class="col-span-2 text-right font-semibold ${pct >= 60 ? 'text-spa-leaf' : pct > 0 ? 'text-amber-700' : 'text-spa-navy/40'}">${pct}%</div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          `);
+        });
+      });
       container.querySelectorAll('[data-update-proj]').forEach(btn => {
         btn.addEventListener('click', () => openProgressModal(btn.dataset.updateProj));
       });
@@ -2777,11 +4140,14 @@
           status: 'dang_thi_cong',
           supervisorIds: [],
           items: {
-            cay_bong_mat: { plan: 100, done: 0, unit: 'cây' },
+            mat_bang_dat: { plan: 1000, done: 0, unit: 'm²' },
+            cay_bong_mat: { plan: 100, done: 0, unit: 'Cây' },
+            cay_tam_trung: { plan: 100, done: 0, unit: 'Cây' },
             cay_bui: { plan: 500, done: 0, unit: 'm²' },
             tham_co: { plan: 1000, done: 0, unit: 'm²' },
-            tuoi_tieu: { plan: 100, done: 0, unit: '%' }
-          }
+            cong_thuc_hien: { plan: 500, done: 0, unit: 'công' }
+          },
+          trees: []
         });
         saveState();
         closeModal();
