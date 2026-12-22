@@ -293,7 +293,7 @@
     // =========================================================================
     // STATE & REALISTIC SEED DATA (Client-side with safe localStorage persistence)
     // =========================================================================
-    const STORAGE_KEY = 'phuquoc_landscape_plg_v2';
+    const STORAGE_KEY = 'phuquoc_landscape_plg_v3';
 
     const ROLE_META = {
       giam_sat: {
@@ -372,13 +372,20 @@
         activeTab: 'dashboard',
         users: [
           { id: 'u_admin', name: 'Quản trị viên (Admin)', phone: 'admin', password: 'admin', email: '', dept: 'Quản trị hệ thống', role: 'admin', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.admin] },
-          { id: 'u_ql', name: 'Trần Thị Lan Anh', phone: '0905334556', password: '123456', email: 'lananh.tt@sungreen.vn', dept: 'Phòng Thi công Cây xanh', role: 'quan_ly_phong', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.quan_ly_phong] },
-          { id: 'u_cg', name: 'Lê Hoàng Nam', phone: '0913778990', password: '123456', email: 'nam.lh@sungreen.vn', dept: 'Bộ phận Cơ giới', role: 'truong_co_gioi', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.truong_co_gioi] },
-          { id: 'u_gs1', name: 'Nguyễn Minh Tuấn', phone: '0935221445', password: '123456', email: 'tuan.nm@sungreen.vn', dept: 'Tổ Giám sát 1', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
-          { id: 'u_gs2', name: 'Đặng Quốc Bảo', phone: '0935667889', password: '123456', email: 'bao.dq@sungreen.vn', dept: 'Tổ Giám sát 2', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
-          { id: 'u_tx1', name: 'Phạm Văn Hùng', phone: '0982104205', password: '123456', email: 'hung.pv@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] },
-          { id: 'u_tx2', name: 'Vũ Đức Thịnh', phone: '0982306407', password: '123456', email: 'thinh.vd@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] },
-          { id: 'u_tx3', name: 'Hoàng Văn Tài', phone: '0982508609', password: '123456', email: 'tai.hv@sungreen.vn', dept: 'Đội Xe Cơ giới', role: 'tai_xe', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.tai_xe] }
+          { id: 'u_loi', name: 'Bùi Văn Lợi', phone: 'loibv', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_giang', name: 'Dương Hoàng Giang', phone: 'giangdh', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_binh', name: 'Vũ Dương Bình', phone: 'binhvd', password: '123456', email: '', dept: 'Trưởng bộ phận Bảo trì sân cỏ', role: 'quan_ly_phong', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.quan_ly_phong] },
+          { id: 'u_van', name: 'Võ Đình Vân', phone: 'vanvd', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_tinh', name: 'Bùi Trung Tính', phone: 'tinhbt', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_tanh', name: 'Phan Kiến Tánh', phone: 'tanhpk', password: '123456', email: '', dept: 'Tổ trưởng Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_tu', name: 'Nguyễn Văn Tư', phone: 'tunv', password: '123456', email: '', dept: 'Chuyên viên Kỹ thuật Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_kiet', name: 'Văn Công Anh Kiệt', phone: 'kietvca', password: '123456', email: '', dept: 'Giám sát Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_ngocanh', name: 'Nguyễn Thị Ngọc Anh', phone: 'anhntn', password: '123456', email: '', dept: 'Giám sát cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_truong', name: 'Nguyễn Công Trương', phone: 'truongnc', password: '123456', email: '', dept: 'Giám sát Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_uyen', name: 'Lê Trần Phương Uyên', phone: 'uyenltp', password: '123456', email: '', dept: 'Tổ trưởng vườn ươm', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_thuy', name: 'Phan Thị Thủy', phone: 'thuypt', password: '123456', email: '', dept: 'Nhân viên cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_diep', name: 'Trần Công Điệp', phone: 'dieptc', password: '123456', email: '', dept: 'Giám sát Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] },
+          { id: 'u_lien', name: 'Phạm Thị Liên', phone: 'lienpt', password: '123456', email: '', dept: 'Giám sát Cây xanh', role: 'giam_sat', status: 'active', permissions: [...DEFAULT_ROLE_PERMS.giam_sat] }
         ],
         projects: [
           {
@@ -390,7 +397,10 @@
                     "startDate": "2026-11-01",
                     "endDate": "2027-04-30",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_loi",
+            "u_lien"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 38957.71,
@@ -441,7 +451,9 @@
                     "startDate": "2026-11-01",
                     "endDate": "2027-04-30",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_truong"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 207586.29,
@@ -504,7 +516,10 @@
                     "startDate": "2026-11-01",
                     "endDate": "2026-12-31",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_diep",
+            "u_van"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 18810,
@@ -561,7 +576,9 @@
                     "startDate": "2026-11-01",
                     "endDate": "2027-04-30",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_tinh"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 29962,
@@ -642,7 +659,9 @@
                     "startDate": "2026-11-01",
                     "endDate": "2027-04-30",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_tinh"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 18545,
@@ -693,7 +712,9 @@
                     "startDate": "2026-11-01",
                     "endDate": "",
                     "status": "dang_thi_cong",
-                    "supervisorIds": [],
+                    "supervisorIds": [
+            "u_tinh"
+          ],
                     "items": {
                               "mat_bang_dat": {
                                         "plan": 1078.32,
@@ -1770,20 +1791,20 @@
           { id: 'pl_ap1', projectId: 'plg_4', category: 'cay_bong_mat', delta: 53, unit: 'Cây', note: 'Dữ liệu nạp từ file Dự án PLG.xlsx (Chà là Ấn: 53/532 cây)', userId: 'u_admin', time: '2026-12-22 14:30' }
         ],
         vehicles: [
-          { id: 'v1', name: 'Xe cẩu tự hành 5T', plate: '68C-045.12', type: 'Cẩu / Nâng', defaultDriverId: 'u_tx1', status: 'san_sang' },
-          { id: 'v2', name: 'Xe ben chở đất 7T', plate: '68C-082.34', type: 'Vận chuyển', defaultDriverId: 'u_tx2', status: 'dang_chay' },
-          { id: 'v3', name: 'Xe bồn tưới cây 8m³', plate: '68C-091.88', type: 'Tưới tiêu', defaultDriverId: 'u_tx3', status: 'san_sang' },
-          { id: 'v4', name: 'Xe tải thùng 3.5T', plate: '68C-033.21', type: 'Vận chuyển', defaultDriverId: 'u_tx1', status: 'san_sang' },
-          { id: 'v5', name: 'Xe cuốc mini 03', plate: '68LA-0124', type: 'Đào hố', defaultDriverId: 'u_tx2', status: 'bao_duong' }
+          { id: 'v1', name: 'Xe cẩu tự hành 5T', plate: '68C-045.12', type: 'Cẩu / Nâng', defaultDriverId: '', status: 'san_sang' },
+          { id: 'v2', name: 'Xe ben chở đất 7T', plate: '68C-082.34', type: 'Vận chuyển', defaultDriverId: '', status: 'dang_chay' },
+          { id: 'v3', name: 'Xe bồn tưới cây 8m³', plate: '68C-091.88', type: 'Tưới tiêu', defaultDriverId: '', status: 'san_sang' },
+          { id: 'v4', name: 'Xe tải thùng 3.5T', plate: '68C-033.21', type: 'Vận chuyển', defaultDriverId: '', status: 'san_sang' },
+          { id: 'v5', name: 'Xe cuốc mini 03', plate: '68LA-0124', type: 'Đào hố', defaultDriverId: '', status: 'bao_duong' }
         ],
         bookings: [
           {
             id: 'bk1',
             code: 'LDX-2212-01',
             projectId: 'p1',
-            requesterId: 'u_gs1',
+            requesterId: 'u_loi',
             vehicleId: 'v1',
-            driverId: 'u_tx1',
+            driverId: '',
             date: '2026-12-22',
             startTime: '07:30',
             endTime: '11:30',
@@ -1791,16 +1812,16 @@
             purpose: 'Cẩu 18 cây giáng hương từ vườn ươm ra hố trồng',
             status: 'da_duyet',
             rejectReason: '',
-            approvedBy: 'u_cg',
+            approvedBy: 'u_admin',
             driverConfirmed: true
           },
           {
             id: 'bk2',
             code: 'LDX-2212-02',
             projectId: 'p2',
-            requesterId: 'u_gs1',
+            requesterId: 'u_loi',
             vehicleId: 'v3',
-            driverId: 'u_tx3',
+            driverId: '',
             date: '2026-12-22',
             startTime: '13:30',
             endTime: '16:30',
@@ -1815,9 +1836,9 @@
             id: 'bk3',
             code: 'LDX-2212-03',
             projectId: 'p3',
-            requesterId: 'u_gs2',
+            requesterId: 'u_tinh',
             vehicleId: 'v2',
-            driverId: 'u_tx2',
+            driverId: '',
             date: '2026-12-22',
             startTime: '08:00',
             endTime: '12:00',
@@ -1825,16 +1846,16 @@
             purpose: 'Chở 4 chuyến đất màu trồng cây bụi',
             status: 'da_duyet',
             rejectReason: '',
-            approvedBy: 'u_cg',
+            approvedBy: 'u_admin',
             driverConfirmed: false
           },
           {
             id: 'bk4',
             code: 'LDX-2312-01',
             projectId: 'p1',
-            requesterId: 'u_gs1',
+            requesterId: 'u_loi',
             vehicleId: 'v4',
-            driverId: 'u_tx1',
+            driverId: '',
             date: '2026-12-23',
             startTime: '07:00',
             endTime: '10:30',
@@ -1842,16 +1863,16 @@
             purpose: 'Vận chuyển cọc chống & dây buộc cây bóng mát',
             status: 'da_duyet',
             rejectReason: '',
-            approvedBy: 'u_cg',
+            approvedBy: 'u_admin',
             driverConfirmed: false
           },
           {
             id: 'bk5',
             code: 'LDX-2112-04',
             projectId: 'p4',
-            requesterId: 'u_gs2',
+            requesterId: 'u_tinh',
             vehicleId: 'v1',
-            driverId: 'u_tx1',
+            driverId: '',
             date: '2026-12-21',
             startTime: '13:00',
             endTime: '17:00',
@@ -1859,19 +1880,19 @@
             purpose: 'Hạ kiện cây dầu nhập bãi',
             status: 'hoan_thanh',
             rejectReason: '',
-            approvedBy: 'u_cg',
+            approvedBy: 'u_admin',
             driverConfirmed: true
           }
         ],
         notifications: [
           { id: 'n1', roleTarget: 'truong_co_gioi', title: 'Phiếu xe mới chờ duyệt', body: 'Nguyễn Minh Tuấn vừa đăng ký Xe bồn tưới cây (68C-091.88) cho Công viên Hoàng hôn Bãi Kem.', time: '10 phút trước', read: false },
-          { id: 'n2', roleTarget: 'tai_xe', userId: 'u_tx1', title: 'Lệnh điều xe ngày 23/12', body: 'LDX-2312-01: Xe tải thùng 3.5T đi Vườn ươm → DT975 (07:00–10:30).', time: '25 phút trước', read: false },
+          { id: 'n2', roleTarget: 'tai_xe', userId: '', title: 'Lệnh điều xe ngày 23/12', body: 'LDX-2312-01: Xe tải thùng 3.5T đi Vườn ươm → DT975 (07:00–10:30).', time: '25 phút trước', read: false },
           { id: 'n3', roleTarget: 'quan_ly_phong', title: 'Cảnh báo tiến độ Bãi Kem', body: 'Dự án Công viên Hoàng hôn Bãi Kem đang đạt khoảng 52%, cần rà soát trước hạn 30/12.', time: '1 giờ trước', read: false },
-          { id: 'n4', roleTarget: 'giam_sat', userId: 'u_gs1', title: 'Phiếu LDX-2212-01 đã duyệt', body: 'Trưởng bộ phận cơ giới đã duyệt Xe cẩu tự hành 5T (tài xế Phạm Văn Hùng).', time: '2 giờ trước', read: true }
+          { id: 'n4', roleTarget: 'giam_sat', userId: 'u_loi', title: 'Phiếu LDX-2212-01 đã duyệt', body: 'Trưởng bộ phận cơ giới đã duyệt Xe cẩu tự hành 5T (tài xế Phạm Văn Hùng).', time: '2 giờ trước', read: true }
         ],
         issues: [
-          { id: 'is1', userId: 'u_tx2', ref: 'Xe cuốc mini 03 (68LA-0124)', type: 'Kỹ thuật xe', desc: 'Rò rỉ dầu thủy lực nhẹ ở tay gầu, đề nghị bảo dưỡng trước khi điều động lại.', status: 'dang_xu_ly', time: '2026-12-21 15:40' },
-          { id: 'is2', userId: 'u_gs1', ref: 'Công viên Hoàng hôn Bãi Kem', type: 'Mặt bằng', desc: 'Đoạn C2 còn vướng vật tư nhà thầu xây dựng chưa giải phóng xong.', status: 'moi', time: '2026-12-22 08:50' }
+          { id: 'is1', userId: '', ref: 'Xe cuốc mini 03 (68LA-0124)', type: 'Kỹ thuật xe', desc: 'Rò rỉ dầu thủy lực nhẹ ở tay gầu, đề nghị bảo dưỡng trước khi điều động lại.', status: 'dang_xu_ly', time: '2026-12-21 15:40' },
+          { id: 'is2', userId: 'u_loi', ref: 'Công viên Hoàng hôn Bãi Kem', type: 'Mặt bằng', desc: 'Đoạn C2 còn vướng vật tư nhà thầu xây dựng chưa giải phóng xong.', status: 'moi', time: '2026-12-22 08:50' }
         ]
       };
     }
@@ -1910,7 +1931,7 @@
           if (cfg && typeof cfg.dbUrl === 'string' && cfg.dbUrl.trim()) return cfg;
         }
       } catch (e) {}
-      return { dbUrl: DEFAULT_FIREBASE_URL, nodePath: 'plg_landscape_v2', enabled: true };
+      return { dbUrl: DEFAULT_FIREBASE_URL, nodePath: 'plg_landscape_v3', enabled: true };
     }
 
     function saveFirebaseConfig(cfg) {
