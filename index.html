@@ -3253,28 +3253,40 @@ async function mapApi(path, method = 'GET', body) {
 function renderMapView(container) {
     if (container.querySelector('#mapView')) return; // giữ nguyên mức phóng khi dữ liệu đồng bộ
     const hide = getCurrentUser().role === 'admin' ? '' : 'hidden';
+    let savedKey = '';
+    try { savedKey = localStorage.getItem('plg_gkey') || ''; } catch (e) {}
     container.innerHTML = `
-        <div class="mp-bar">
-            <select id="mapProject" aria-label="Dự án" ${hide}>${state.projects.map(p => `<option>${escapeHtml(p.name)}</option>`).join('')}</select>
-            <input id="mapFile" type="file" accept="image/*,application/pdf" aria-label="Chọn bản vẽ" ${hide}>
-            <button type="button" id="mapSave" onclick="uploadMap()" ${hide}>Tải bản vẽ lên</button>
-        </div>
-        <div class="mp-bar">
-            <select id="mapSelect" aria-label="Bản vẽ" onchange="openMap(this.value)"></select>
-            <button type="button" onclick="zoomMap(1.3)" aria-label="Phóng to">+</button>
-            <button type="button" onclick="zoomMap(1/1.3)" aria-label="Thu nhỏ">−</button>
-            <button type="button" onclick="fitMap()">Vừa khung</button>
-            <button type="button" onclick="deleteMap()" ${hide}>Xóa</button>
-        </div>
-        <p id="mapMsg" role="status" style="font-size:13px;margin-bottom:8px"></p>
-        <div id="mapView"><img id="mapImg" class="hidden" alt="Bản vẽ dự án" draggable="false"></div>
-        <h3 style="font-weight:700;margin:20px 0 8px">Bình đồ cây và bồn cây XR</h3>
-        <div class="mp-bar">
-            <input id="geoKey" type="password" placeholder="Dán Google Maps API key" aria-label="Google Maps API key">
-            <button type="button" onclick="localStorage.setItem('plg_gkey', document.getElementById('geoKey').value.trim()); location.reload()">Dùng Google Maps</button>
-        </div>
-        <p id="geoMsg" role="status" style="font-size:13px;margin-bottom:8px"></p>
-        <div id="geoMap" style="height:70vh;border-radius:18px;background:#eee;position:relative;z-index:0"></div></div>`;
+        <section id="geoMapSection" style="margin-bottom:24px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                <h3 style="font-weight:700;margin:0">Bình đồ cây và bồn cây XR · Google Maps</h3>
+                <details style="font-size:12px">
+                    <summary style="cursor:pointer;color:#047857;font-weight:600">API key Google Maps (tùy chọn)</summary>
+                    <div class="mp-bar" style="margin-top:6px">
+                        <input id="geoKey" type="password" value="${escapeHtml(savedKey)}" placeholder="Dán Google Maps API key riêng" aria-label="Google Maps API key">
+                        <button type="button" onclick="try{localStorage.setItem('plg_gkey', document.getElementById('geoKey').value.trim());}catch(e){} location.reload()">Áp dụng</button>
+                    </div>
+                </details>
+            </div>
+            <p id="geoMsg" role="status" style="font-size:13px;margin-bottom:8px"></p>
+            <div id="geoMap" style="height:72vh;min-height:440px;border-radius:18px;background:#e5e7eb;position:relative;z-index:0;overflow:hidden"></div>
+        </section>
+        <section id="drawingMapSection">
+            <h3 style="font-weight:700;margin:20px 0 8px">Bản vẽ dự án (PDF / Ảnh)</h3>
+            <div class="mp-bar">
+                <select id="mapProject" aria-label="Dự án" ${hide}>${state.projects.map(p => `<option>${escapeHtml(p.name)}</option>`).join('')}</select>
+                <input id="mapFile" type="file" accept="image/*,application/pdf" aria-label="Chọn bản vẽ" ${hide}>
+                <button type="button" id="mapSave" onclick="uploadMap()" ${hide}>Tải bản vẽ lên</button>
+            </div>
+            <div class="mp-bar">
+                <select id="mapSelect" aria-label="Bản vẽ" onchange="openMap(this.value)"></select>
+                <button type="button" onclick="zoomMap(1.3)" aria-label="Phóng to">+</button>
+                <button type="button" onclick="zoomMap(1/1.3)" aria-label="Thu nhỏ">−</button>
+                <button type="button" onclick="fitMap()">Vừa khung</button>
+                <button type="button" onclick="deleteMap()" ${hide}>Xóa</button>
+            </div>
+            <p id="mapMsg" role="status" style="font-size:13px;margin-bottom:8px"></p>
+            <div id="mapView"><img id="mapImg" class="hidden" alt="Bản vẽ dự án" draggable="false"></div>
+        </section>`;
     bindMapGestures();
     showTrees();
     loadMapList();
@@ -3469,7 +3481,17 @@ async function showTrees() {
         } else {
             if (!el.isConnected || el._leaflet_id) return;
             const map = L.map(el, { preferCanvas: true, maxZoom: 21 });
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 18, attribution: 'Ảnh vệ tinh © Esri, Maxar' }).addTo(map);
+            const gHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], maxZoom: 21, maxNativeZoom: 20, attribution: '© Google Maps' });
+            const gSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], maxZoom: 21, maxNativeZoom: 20, attribution: '© Google Maps' });
+            const gRoad = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], maxZoom: 21, maxNativeZoom: 20, attribution: '© Google Maps' });
+            const gTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', { subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], maxZoom: 21, maxNativeZoom: 20, attribution: '© Google Maps' });
+            gHybrid.addTo(map);
+            const baseLayers = {
+                'Google Vệ tinh + Nhãn': gHybrid,
+                'Google Vệ tinh': gSat,
+                'Google Bản đồ đường': gRoad,
+                'Google Địa hình': gTerrain
+            };
             const layers = {};
             for (const [k, label, color, on] of BED_LAYERS) {
                 const g = L.layerGroup(BEDS[k].map(r => (k === 'bed' || k[0] === 's') ? L.polygon(r, { color, weight: 1, fillOpacity: 0.45 }) : L.polyline(r, { color, weight: 1, interactive: false })));
@@ -3477,7 +3499,7 @@ async function showTrees() {
                 layers[label] = g;
             }
             for (const [n, v] of Object.entries(TREES)) layers[`${n} (${v.length})`] = L.layerGroup(v.map(p => L.circleMarker(p, { radius: 3, weight: 0, fillOpacity: 1, fillColor: TREE_COLORS[n] || '#f00' }).bindPopup(`${n}<br>${p[0]}, ${p[1]}`))).addTo(map);
-            const ctl = L.control.layers(null, layers, { collapsed: false }).addTo(map);
+            const ctl = L.control.layers(baseLayers, layers, { collapsed: false }).addTo(map);
             let apec = [], clickCb;
             const draw = () => {
                 apec.forEach(g => { ctl.removeLayer(g); g.remove(); }); apec = [];
@@ -3488,7 +3510,7 @@ async function showTrees() {
             const pts = all.concat(draw()); if (pts.length) map.fitBounds(pts); else map.setView([10.1, 104], 12);
             apecBar(el, cb => clickCb = cb, draw);
         }
-        msg.textContent = `${all.length} cây. ${summary}.` + (key ? '' : ' Đang dùng ảnh Esri: nhập Google Maps API key ở ô trên để chuyển sang Google.');
+        msg.textContent = `${all.length} cây. ${summary}.` + (key ? ' (Google Maps JS API)' : ' (Google Maps · đổi lớp Vệ tinh / Đường phố / Địa hình trong bảng bên phải)');
     } catch (e) { msg.textContent = e.message; }
 }
 
