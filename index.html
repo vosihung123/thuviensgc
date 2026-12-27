@@ -2608,7 +2608,7 @@ function renderMapView(container) {
         <div class="mp-bar" ${hide ? 'style="display:none"' : ''}>
             <input id="geoKey" type="password" placeholder="Google Maps API key" aria-label="Google Maps API key">
             <select id="geoLon" aria-label="Kinh tuyến trục"><option value="104.5">KTT 104°30′ (Kiên Giang cũ)</option><option value="104.75">KTT 104°45′ (An Giang)</option><option value="107.75">KTT 107°45′ (Đà Nẵng cũ)</option></select>
-            <input id="geoFile" type="file" accept=".dxf" aria-label="Chọn file DXF">
+            <label style="font-size:13px;font-weight:600">File CAD (.dxf): <input id="geoFile" type="file"></label>
             <button type="button" onclick="uploadGeo()">Đưa DXF lên bản đồ</button>
         </div>
         <p id="geoMsg" role="status" style="font-size:13px;margin-bottom:8px"></p>
@@ -2752,6 +2752,7 @@ async function uploadGeo() {
     try {
         if (key) await mapApi('geo_config/key', 'PUT', key);
         if (!file) return key ? showGeo() : geoMsg('Chọn file DXF.');
+        if (!/\.dxf$/i.test(file.name)) return geoMsg(`"${file.name}" không phải file DXF. Trong CAD chọn Save As → DXF rồi chọn lại.`);
         geoMsg('Đang chuyển tọa độ…');
         if (!window.proj4) await loadScript('https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js');
         const def = `+proj=tmerc +lat_0=0 +lon_0=${lon} +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 +towgs84=-191.90441429,-39.30318279,-111.45032835,-0.00928836,0.01975479,-0.00427372,0.252906278 +units=m +no_defs`;
