@@ -3384,14 +3384,14 @@ function apecAB(){ try { return JSON.parse(localStorage.getItem('plg_apec_ab')) 
 function apecPoints(ab){
     const [a,b]=ab, ky=110600, kx=111320*Math.cos(a[0]*Math.PI/180);
     const dx=(b[1]-a[1])*kx, dy=(b[0]-a[0])*ky, d=Math.hypot(dx,dy), c=dx/d, s=dy/d;
-    return Object.entries(APEC).map(([n,v],i)=>[n,APEC_COLORS[i%6],v.map(([x,y])=>[a[0]+(x*s+y*c)/ky, a[1]+(x*c-y*s)/kx])]);
+    return Object.entries(APEC).map(([n,v],i)=>[n,v,APEC_COLORS[i%6]]).filter(([n])=>!mapDel().has('p:APEC')&&!mapDel().has('a:'+n)).map(([n,v,color])=>[n,color,v.map(([x,y])=>[a[0]+(x*s+y*c)/ky, a[1]+(x*c-y*s)/kx])]);
 }
 function apecBar(el,onClick,redraw){
     document.getElementById('apecBar')?.remove();
     const bar=document.createElement('div'); bar.id='apecBar'; bar.style.cssText='margin:6px 0;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center';
     const btn=document.createElement('button'), note=document.createElement('span'); btn.type='button'; btn.textContent=apecAB()?'Định vị lại Đại lộ APEC':'Định vị Đại lộ APEC';
     btn.style.cssText='padding:6px 12px;border-radius:8px;background:#047857;color:#fff';
-    const total=Object.values(APEC).flat().length;
+    const total=Object.entries(APEC).filter(([n])=>!mapDel().has('p:APEC')&&!mapDel().has('a:'+n)).flatMap(e=>e[1]).length;
     note.textContent=apecAB()?`${total} cây APEC (vị trí gần đúng, canh tay). A, B: ${apecAB().map(p=>p.join(', ')).join(' | ')}`:`${total} cây APEC chưa có vị trí trên bản đồ.`;
     let pts=null;
     btn.onclick=()=>{ pts=[]; note.textContent='Bấm điểm A: tim tuyến tại đầu TRÁI bản vẽ.'; };
@@ -3403,9 +3403,35 @@ function apecBar(el,onClick,redraw){
     });
     bar.append(btn,note); el.before(bar);
 }
+// --- XÓA / KHÔI PHỤC chủng loại và dự án trên bản đồ (lưu trên máy này) ---
+var MAP_DEL;
+function mapDel(){ if(!MAP_DEL){ try { MAP_DEL=new Set(JSON.parse(localStorage.getItem('plg_map_del'))||[]); } catch(e){ MAP_DEL=new Set(); } } return MAP_DEL; }
+function delBar(el){
+    document.getElementById('delBar')?.remove();
+    const del=mapDel(), box=document.createElement('details'); box.id='delBar'; box.style.cssText='margin:6px 0;font-size:13px';
+    box.open=!!window.delOpen; box.ontoggle=()=>window.delOpen=box.open;
+    const sum=document.createElement('summary'); sum.textContent='Xóa / khôi phục chủng loại, dự án'; sum.style.cursor='pointer'; box.append(sum);
+    const save=()=>{ try { localStorage.setItem('plg_map_del',JSON.stringify([...del])); } catch(e){} const fresh=el.cloneNode(false); el.replaceWith(fresh); showTrees(); };
+    const row=(key,label,project)=>{
+        const r=document.createElement('div'), t=document.createElement('span'), b=document.createElement('button'), off=del.has(key);
+        r.style.cssText='display:flex;justify-content:space-between;gap:12px;max-width:520px;padding:3px 0'+(project?';font-weight:600;margin-top:6px':';padding-left:14px');
+        t.textContent=label+(off?' (đã xóa)':''); b.type='button'; b.textContent=off?'Khôi phục':'Xóa'; b.style.color=off?'#047857':'#dc2626';
+        b.onclick=()=>{ if(off) del.delete(key); else { if(!confirm(`Xóa "${label}" khỏi bản đồ?`)) return; del.add(key); } save(); };
+        r.append(t,b); box.append(r);
+    };
+    row('p:XR','Dự án cây XR (cây, bồn, cây bụi)',true);
+    if(!del.has('p:XR')){ Object.entries(TREES).forEach(([n,v])=>row('t:'+n,`${n}: ${v.length}`)); BED_LAYERS.forEach(([k,label])=>row('b:'+k,label)); }
+    row('p:APEC','Dự án Đại lộ APEC',true);
+    if(!del.has('p:APEC')) Object.entries(APEC).forEach(([n,v])=>row('a:'+n,`${n}: ${v.length}`));
+    el.before(box);
+}
 var loadScript = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => { t.remove(); no(new Error('Không tải được bản đồ, kiểm tra mạng.')); }; document.head.appendChild(t); });
 async function showTrees() {
     const el = document.getElementById('geoMap'), msg = document.getElementById('geoMsg');
+    const del = mapDel(), xr = !del.has('p:XR');
+    const TREES = Object.fromEntries(Object.entries(window.TREES).filter(([n]) => xr && !del.has('t:' + n)));
+    const BED_LAYERS = window.BED_LAYERS.filter(([k]) => xr && !del.has('b:' + k));
+    delBar(el);
     const summary = Object.entries(TREES).map(([n, v]) => `${n}: ${v.length}`).join(', ');
     const all = Object.values(TREES).flat();
     let key = '';
@@ -3439,7 +3465,7 @@ async function showTrees() {
             apec.setStyle(f => ({ title: f.getProperty('n'), icon: { path: google.maps.SymbolPath.CIRCLE, scale: 3, fillColor: f.getProperty('color'), fillOpacity: 1, strokeWeight: 0 } }));
             apec.setMap(map); draw(); addCheck('Cây Đại lộ APEC', true, v => apec.setMap(v ? map : null));
             apecBar(el, cb => clickCb = cb, draw);
-            map.fitBounds(box);
+            if (!box.isEmpty()) map.fitBounds(box); else { map.setCenter({ lat: 10.1, lng: 104 }); map.setZoom(12); }
         } else {
             if (!el.isConnected || el._leaflet_id) return;
             const map = L.map(el, { preferCanvas: true, maxZoom: 21 });
@@ -3459,10 +3485,10 @@ async function showTrees() {
                 return apecPoints(ab).flatMap(([n, color, v]) => { const g = L.layerGroup(v.map(p => L.circleMarker(p, { radius: 3, weight: 0, fillOpacity: 1, fillColor: color }).bindPopup(n))).addTo(map); apec.push(g); ctl.addOverlay(g, `${n}: ${v.length}`); return v; });
             };
             map.on('click', e => clickCb?.(e.latlng.lat, e.latlng.lng));
-            map.fitBounds(all.concat(draw()));
+            const pts = all.concat(draw()); if (pts.length) map.fitBounds(pts); else map.setView([10.1, 104], 12);
             apecBar(el, cb => clickCb = cb, draw);
         }
-        msg.textContent = `${all.length} cây. ${summary}. 110 bồn cây, 425 mảng cây bụi zone 3.` + (key ? '' : ' Đang dùng ảnh Esri: nhập Google Maps API key ở ô trên để chuyển sang Google.');
+        msg.textContent = `${all.length} cây. ${summary}.` + (key ? '' : ' Đang dùng ảnh Esri: nhập Google Maps API key ở ô trên để chuyển sang Google.');
     } catch (e) { msg.textContent = e.message; }
 }
 
