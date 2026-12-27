@@ -3258,7 +3258,7 @@ function renderMapView(container) {
     container.innerHTML = `
         <section id="geoMapSection" style="margin-bottom:24px">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-                <h3 style="font-weight:700;margin:0">Bình đồ cây xanh XR &amp; Vỉa hè Zone 3 · Google Maps</h3>
+                <h3 style="font-weight:700;margin:0">Bình đồ cây xanh XR, Vỉa hè Zone 3 &amp; Miếu Sân Bay · Google Maps</h3>
                 <details style="font-size:12px">
                     <summary style="cursor:pointer;color:#047857;font-weight:600">API key Google Maps (tùy chọn)</summary>
                     <div class="mp-bar" style="margin-top:6px">
@@ -3406,12 +3406,38 @@ function apecBar(el,onClick,redraw){
     const total=Object.entries(APEC).filter(([n])=>!mapDel().has('p:APEC')&&!mapDel().has('a:'+n)).flatMap(e=>e[1]).length;
     note.textContent=apecAB()?`${total} cây APEC (vị trí gần đúng, canh tay). A, B: ${apecAB().map(p=>p.join(', ')).join(' | ')}`:`${total} cây APEC chưa có vị trí trên bản đồ.`;
     let pts=null;
-    btn.onclick=()=>{ pts=[]; note.textContent='Bấm điểm A: tim tuyến tại đầu TRÁI bản vẽ.'; };
+    btn.onclick=()=>{ window.activePlaceMode='apec'; pts=[]; note.textContent='Bấm điểm A: tim tuyến tại đầu TRÁI bản vẽ.'; };
     onClick((lat,lng)=>{
-        if(!pts) return; pts.push([+lat.toFixed(7),+lng.toFixed(7)]);
+        if(window.activePlaceMode!=='apec'||!pts) return; pts.push([+lat.toFixed(7),+lng.toFixed(7)]);
         if(pts.length<2){ note.textContent=`Bấm điểm B: tim tuyến tại đầu PHẢI bản vẽ (cách A khoảng ${Math.round(APEC_LEN)} m).`; return; }
         try { localStorage.setItem('plg_apec_ab',JSON.stringify(pts)); } catch(e) { APEC_AB=pts; }
-        pts=null; redraw(); apecBar(el,onClick,redraw);
+        pts=null; window.activePlaceMode=null; redraw(); apecBar(el,onClick,redraw);
+    });
+    bar.append(btn,note); el.before(bar);
+}
+// --- CÂY MIẾU SÂN BAY: tọa độ bản vẽ (m), gốc ở góc trái dưới (60.01 m × 58.19 m). Định vị bằng 2 điểm trên bản đồ ---
+var MSB={"Miếu SB · Sứ trắng (ST)":[[26.26,36.14],[23.79,33.66],[21.31,31.19],[18.83,28.71],[16.35,26.22],[8.14,23.63],[27.44,42.92],[34.03,36.33],[41.46,28.9],[48.05,22.31],[41.27,21.13],[36.32,16.16],[33.85,13.69],[31.36,11.21],[13.82,17.96],[23.1,8.67],[32.3,6.56],[38.8,18.65]],"Miếu SB · Sộp (SO)":[[11.34,50.72],[24.05,58.19],[38.31,49.45],[46.23,44.28],[51.32,40.18],[60.01,32.48],[33.54,52.76],[1.13,24.83],[7.9,17.27],[32.89,0.0],[26.82,47.43],[12.77,13.28],[42.31,12.12],[17.52,56.02]],"Miếu SB · Bồ đề (BĐ)":[[31.27,43.75],[48.9,26.41]],"Miếu SB · Dừa 7m (DU)":[[13.2,54.53],[2.9,20.6],[28.68,56.27],[46.08,16.45],[17.0,10.22],[43.03,47.19],[55.22,37.57],[57.3,28.8],[36.46,3.91],[39.43,7.68]],"Miếu SB · SL":[[22.08,42.28],[34.75,40.15],[45.73,29.48],[16.02,48.16]],"Miếu SB · Cau bụi vàng":[[6.32,24.79],[7.74,26.2],[9.16,27.61],[10.58,29.02],[12.0,30.43],[13.42,31.84],[14.84,33.25],[16.26,34.66],[17.68,36.06],[19.1,37.47],[20.51,38.88],[23.71,45.06],[29.51,45.73],[32.87,41.83],[47.82,28.24],[50.45,24.11],[50.92,21.33],[48.28,18.9],[44.36,14.51],[33.77,3.09],[19.68,7.76],[22.23,5.75],[24.7,3.69],[0.0,27.94],[4.63,18.72],[9.68,14.66],[14.85,10.85],[20.35,58.02],[31.09,54.99],[36.44,51.77],[41.25,48.27],[48.89,42.31],[57.82,35.6],[54.39,29.0],[13.0,49.09],[51.95,31.41],[49.33,33.92],[14.2,52.28],[53.42,38.46],[29.72,0.5]],"Miếu SB · Hồng lộc (hd)":[[18.58,43.11],[18.94,43.46],[19.29,43.82],[19.65,44.17],[20.0,44.52],[20.36,44.87],[20.71,45.23],[21.06,45.58],[21.42,45.93],[21.77,46.28],[22.13,46.64],[22.48,46.99],[22.84,47.34],[23.19,47.69],[23.55,48.05],[23.9,48.4],[24.26,48.75],[24.61,49.1],[24.97,49.46],[25.32,49.81],[25.67,50.16],[26.04,50.43],[26.44,50.56],[26.86,50.57],[27.27,50.46],[27.64,50.25],[27.93,49.94],[28.28,49.59],[28.63,49.24],[28.99,48.88],[29.34,48.53],[29.69,48.18],[30.05,47.82],[30.4,47.47],[30.75,47.12],[31.11,46.76],[31.46,46.41],[31.81,46.06],[32.17,45.7],[32.52,45.35],[32.88,45.0],[33.23,44.64],[33.58,44.29],[33.94,43.94],[34.29,43.58],[34.64,43.23],[35.0,42.88],[35.35,42.52],[35.7,42.17],[36.06,41.82],[36.41,41.46],[36.77,41.11],[37.12,40.76],[17.36,44.33],[17.72,44.68],[18.07,45.04],[18.43,45.39],[18.78,45.74],[19.14,46.09],[19.49,46.45],[19.85,46.8],[20.2,47.15],[20.55,47.51],[20.91,47.86],[21.26,48.21],[21.62,48.56],[21.97,48.92],[22.33,49.27],[22.68,49.62],[23.04,49.97],[23.39,50.33],[23.75,50.68],[24.1,51.03],[24.45,51.38],[24.85,51.72],[25.32,51.99],[25.83,52.17],[26.36,52.27],[26.9,52.28],[27.43,52.21],[27.94,52.04],[28.42,51.79],[28.85,51.47],[29.23,51.08],[29.58,50.73],[29.93,50.38],[30.29,50.02],[30.64,49.67],[30.99,49.32],[31.35,48.96],[31.7,48.61],[32.06,48.26],[32.41,47.9],[32.76,47.55],[33.12,47.2],[33.47,46.84],[33.82,46.49],[34.18,46.14],[34.53,45.78],[34.88,45.43],[35.24,45.08],[35.59,44.72],[35.95,44.37],[36.3,44.02],[36.65,43.66],[37.01,43.31],[37.36,42.95],[37.71,42.6],[38.07,42.25],[38.42,41.89],[47.14,33.29],[47.49,32.94],[47.84,32.58],[48.2,32.23],[48.55,31.88],[48.91,31.52],[49.26,31.17],[49.61,30.82],[49.97,30.46],[50.32,30.11],[50.67,29.76],[51.03,29.4],[51.38,29.05],[51.74,28.7],[52.09,28.34],[52.44,27.99],[52.8,27.64],[53.15,27.28],[53.5,26.93],[53.86,26.58],[45.82,31.99],[46.18,31.63],[46.53,31.28],[46.88,30.92],[47.24,30.57],[47.59,30.22],[47.94,29.86],[48.3,29.51],[48.65,29.16],[49.01,28.8],[49.36,28.45],[49.71,28.1],[50.07,27.74],[50.42,27.39],[50.77,27.04],[51.13,26.68],[51.48,26.33],[51.83,25.97],[52.19,25.62],[52.54,25.27]]}, MSB_LEN=60.01, MSB_AB=null;
+var MSB_COLORS=['#fb7185','#facc15','#22c55e','#38bdf8','#a78bfa','#f97316','#10b981'];
+function msbAB(){ try { return JSON.parse(localStorage.getItem('plg_msb_ab')) || MSB_AB; } catch (e) { return MSB_AB; } }
+function msbPoints(ab){
+    const [a,b]=ab, ky=110600, kx=111320*Math.cos(a[0]*Math.PI/180);
+    const dx=(b[1]-a[1])*kx, dy=(b[0]-a[0])*ky, d=Math.hypot(dx,dy)||1, c=dx/d, s=dy/d;
+    return Object.entries(MSB).map(([n,v],i)=>[n,v,MSB_COLORS[i%MSB_COLORS.length]]).filter(([n])=>!mapDel().has('p:MSB')&&!mapDel().has('m:'+n)).map(([n,v,color])=>[n,color,v.map(([x,y])=>[a[0]+(x*s+y*c)/ky, a[1]+(x*c-y*s)/kx])]);
+}
+function msbBar(el,onClick,redraw){
+    document.getElementById('msbBar')?.remove();
+    const bar=document.createElement('div'); bar.id='msbBar'; bar.style.cssText='margin:6px 0;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+    const btn=document.createElement('button'), note=document.createElement('span'); btn.type='button'; btn.textContent=msbAB()?'Định vị lại Miếu Sân Bay':'Định vị Miếu Sân Bay';
+    btn.style.cssText='padding:6px 12px;border-radius:8px;background:#be123c;color:#fff;font-weight:600';
+    const total=Object.entries(MSB).filter(([n])=>!mapDel().has('p:MSB')&&!mapDel().has('m:'+n)).flatMap(e=>e[1]).length;
+    note.textContent=msbAB()?`${total} cây Miếu Sân Bay (đã định vị). A, B: ${msbAB().map(p=>p.join(', ')).join(' | ')}`:`${total} cây Miếu Sân Bay chưa có vị trí trên bản đồ (DXF cục bộ mm, cần chọn 2 điểm A, B).`;
+    let pts=null;
+    btn.onclick=()=>{ window.activePlaceMode='msb'; pts=[]; note.textContent='Bấm điểm A: góc trái dưới khu Miếu Sân Bay.'; };
+    onClick((lat,lng)=>{
+        if(window.activePlaceMode!=='msb'||!pts) return; pts.push([+lat.toFixed(7),+lng.toFixed(7)]);
+        if(pts.length<2){ note.textContent=`Bấm điểm B: hướng trục phải bản vẽ (cách A khoảng ${Math.round(MSB_LEN)} m).`; return; }
+        try { localStorage.setItem('plg_msb_ab',JSON.stringify(pts)); } catch(e) { MSB_AB=pts; }
+        pts=null; window.activePlaceMode=null; redraw(); msbBar(el,onClick,redraw);
     });
     bar.append(btn,note); el.before(bar);
 }
@@ -3437,6 +3463,8 @@ function delBar(el){
     if(!del.has('p:Z3')){ BED_LAYERS.filter(([k])=>k.startsWith('z3')).forEach(([k,label])=>row('b:'+k,label)); }
     row('p:APEC','Dự án Đại lộ APEC',true);
     if(!del.has('p:APEC')) Object.entries(APEC).forEach(([n,v])=>row('a:'+n,`${n}: ${v.length}`));
+    row('p:MSB','Dự án Miếu Sân Bay (cây xanh)',true);
+    if(!del.has('p:MSB')) Object.entries(MSB).forEach(([n,v])=>row('m:'+n,`${n}: ${v.length}`));
     el.before(box);
 }
 var loadScript = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => { t.remove(); no(new Error('Không tải được bản đồ, kiểm tra mạng.')); }; document.head.appendChild(t); });
@@ -3474,12 +3502,18 @@ async function showTrees() {
             map.controls[google.maps.ControlPosition.RIGHT_TOP].push(panel);
             map.data.setStyle(f => ({ title: f.getProperty('n'), icon: { path: google.maps.SymbolPath.CIRCLE, scale: 3, fillColor: TREE_COLORS[f.getProperty('n')] || '#f00', fillOpacity: 1, strokeWeight: 0 } }));
             const apec = new google.maps.Data();
-            let clickCb; map.addListener('click', e => clickCb?.(e.latLng.lat(), e.latLng.lng()));
-            map.data.addListener('click', e => clickCb?.(e.latLng.lat(), e.latLng.lng()));
+            const clickCbs = []; const onMapClick = (lat, lng) => clickCbs.forEach(fn => fn(lat, lng));
+            map.addListener('click', e => onMapClick(e.latLng.lat(), e.latLng.lng()));
+            map.data.addListener('click', e => onMapClick(e.latLng.lat(), e.latLng.lng()));
             const draw = () => { apec.forEach(f => apec.remove(f)); const ab = apecAB(); if (!ab) return; for (const [n, color, v] of apecPoints(ab)) v.forEach(([lat, lng]) => { apec.add({ geometry: { lat, lng }, properties: { n, color } }); box.extend({ lat, lng }); }); };
             apec.setStyle(f => ({ title: f.getProperty('n'), icon: { path: google.maps.SymbolPath.CIRCLE, scale: 3, fillColor: f.getProperty('color'), fillOpacity: 1, strokeWeight: 0 } }));
             apec.setMap(map); draw(); addCheck('Cây Đại lộ APEC', true, v => apec.setMap(v ? map : null));
-            apecBar(el, cb => clickCb = cb, draw);
+            apecBar(el, cb => clickCbs.push(cb), draw);
+            const msbLayer = new google.maps.Data();
+            const drawMsb = () => { msbLayer.forEach(f => msbLayer.remove(f)); const ab = msbAB(); if (!ab) return; for (const [n, color, v] of msbPoints(ab)) v.forEach(([lat, lng]) => { msbLayer.add({ geometry: { lat, lng }, properties: { n, color } }); box.extend({ lat, lng }); }); };
+            msbLayer.setStyle(f => ({ title: f.getProperty('n'), icon: { path: google.maps.SymbolPath.CIRCLE, scale: 4, fillColor: f.getProperty('color'), fillOpacity: 1, strokeWeight: 0 } }));
+            msbLayer.setMap(map); drawMsb(); addCheck('Cây Miếu Sân Bay', true, v => msbLayer.setMap(v ? map : null));
+            msbBar(el, cb => clickCbs.push(cb), drawMsb);
             if (!box.isEmpty()) map.fitBounds(box); else { map.setCenter({ lat: 10.1, lng: 104 }); map.setZoom(12); }
         } else {
             if (!el.isConnected || el._leaflet_id) return;
@@ -3512,15 +3546,21 @@ async function showTrees() {
             }
             for (const [n, v] of Object.entries(TREES)) layers[`${n} (${v.length})`] = L.layerGroup(v.map(p => L.circleMarker(p, { radius: 3, weight: 0, fillOpacity: 1, fillColor: TREE_COLORS[n] || '#f00' }).bindPopup(`${n}<br>${p[0]}, ${p[1]}`))).addTo(map);
             const ctl = L.control.layers(baseLayers, layers, { collapsed: false }).addTo(map);
-            let apec = [], clickCb;
+            let apec = [], msbGrp = []; const clickCbs = [];
             const draw = () => {
                 apec.forEach(g => { ctl.removeLayer(g); g.remove(); }); apec = [];
                 const ab = apecAB(); if (!ab) return [];
                 return apecPoints(ab).flatMap(([n, color, v]) => { const g = L.layerGroup(v.map(p => L.circleMarker(p, { radius: 3, weight: 0, fillOpacity: 1, fillColor: color }).bindPopup(n))).addTo(map); apec.push(g); ctl.addOverlay(g, `${n}: ${v.length}`); return v; });
             };
-            map.on('click', e => clickCb?.(e.latlng.lat, e.latlng.lng));
-            const pts = all.concat(draw()); if (pts.length) map.fitBounds(pts); else map.setView([10.1, 104], 12);
-            apecBar(el, cb => clickCb = cb, draw);
+            const drawMsb = () => {
+                msbGrp.forEach(g => { ctl.removeLayer(g); g.remove(); }); msbGrp = [];
+                const ab = msbAB(); if (!ab) return [];
+                return msbPoints(ab).flatMap(([n, color, v]) => { const g = L.layerGroup(v.map(p => L.circleMarker(p, { radius: 4, weight: 1, color: '#111827', fillOpacity: 1, fillColor: color }).bindPopup(n))).addTo(map); msbGrp.push(g); ctl.addOverlay(g, `${n}: ${v.length}`); return v; });
+            };
+            map.on('click', e => clickCbs.forEach(fn => fn(e.latlng.lat, e.latlng.lng)));
+            const pts = all.concat(draw()).concat(drawMsb()); if (pts.length) map.fitBounds(pts); else map.setView([10.1, 104], 12);
+            apecBar(el, cb => clickCbs.push(cb), draw);
+            msbBar(el, cb => clickCbs.push(cb), drawMsb);
             if (z3Bounds.length) {
                 const zBtn = document.createElement('button');
                 zBtn.type = 'button';
